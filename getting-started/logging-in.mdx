@@ -1,26 +1,26 @@
 ---
 title: "Logging In & Security"
 description: "Request a free trial of UMS, sign in with your email and password or your organisation's single sign-on, set up two-factor authentication, and reset your password."
-ums_routes: ["/signup", "/onboarding-verify/[token]", "/login", "/password-reset", "/settings"]
+ums_routes: ["/signup", "/onboarding-verify/[token]", "/login", "/login/verify", "/setup-2fa", "/sso/callback", "/password-reset", "/settings"]
 ---
 
 ## Starting a free trial
 
-New to UMS? Click **Request a free trial** on the sign-in page, or open `ums.utilified.com/signup`.
+New to UMS? Below the sign-in form, **New to Utilified?** links to a free trial and, when online checkout is open, to **Buy a plan** (see [Choosing a Plan](/getting-started/choosing-a-plan)). For a trial, click the free-trial link there, or open `ums.utilified.com/signup`.
 
 <Steps>
   <Step title="Request a trial">
-    Enter your **Organisation name**, **Your name** and **Work email**, then click **Request a free trial**. The page confirms with **Request received**.
+    Enter your **Organisation name**, **Your name** and **Work email**, then click **Request a free trial**.
   </Step>
-  <Step title="Wait for approval">
-    The Utilified team reviews each request and emails you a link once it's approved. The link is valid for 7 days. Check spam or junk if it doesn't arrive.
+  <Step title="Check your email">
+    Most requests from an eligible work email are approved straight away: the page shows **Check your email** and a link to set your password is on its way. Otherwise the page shows **Request received**, and the Utilified team reviews your request within one business day. The link is valid for 7 days. Check spam or junk if it doesn't arrive.
   </Step>
   <Step title="Set your password">
-    Open the link, choose a **Password**, enter it again in **Confirm password**, tick **I agree to the Terms & Conditions** and click **Start my trial**. UMS signs you in.
+    Open the link, choose a **Password**, enter it again in **Confirm password**, tick **I agree to the Terms & Conditions** and click **Start my trial**. UMS signs you in. If another organisation already has your name, enter a different **Organisation name**.
   </Step>
 </Steps>
 
-If the link has expired, click **Request a new link** to go back to the request form. If it was already used, the sign-in page shows **Your account is ready. Sign in.** For limits and what's included, see [Free Trial](/getting-started/free-trial).
+If the link has expired, click **Send a new link** to have a fresh one emailed to you. If it was already used, the sign-in page shows **Your account is ready. Sign in.** If your organisation can't have a trial (for example it has had one before), the page says so and offers **Choose a plan** when online checkout is open, and a link to contact Utilified. For limits and what's included, see [Free Trial](/getting-started/free-trial).
 
 ## Signing in
 
@@ -41,7 +41,7 @@ Sign-in asks for your email first, then works out how you sign in.
   </Step>
 </Steps>
 
-Tick **Remember me** to stay signed in on this browser. If your organisation uses SSO but you need to sign in with a password, click **Sign in with a password instead**. To sign in as someone else from the password step, click **Use a different email**.
+Tick **Remember me** to stay signed in on this browser. To go straight to the password step, for example when your organisation uses SSO but you have a password, click **Sign in with a password instead** below **Continue**. To sign in as someone else from the password step, click **Use a different email**.
 
 If an SSO sign-in doesn't complete, UMS shows **Single sign-on did not finish** with the reason. Click **Back to sign in** to try again.
 
