@@ -24,6 +24,8 @@ Organisation (your company)
     └── Contact (people associated with the account)
 ```
 
+The tree shows the usual shape. A connection can be created without a site and added to one later with **Add to Site**, and a retail account can cover several connections.
+
 ## Core entities
 
 ### Account
@@ -36,19 +38,19 @@ A physical location where energy is consumed. Each site has an address and can c
 
 ### Connection
 
-An individual utility meter point. For electricity, this is identified by a **NMI** (National Meter Identifier). For gas, it is a **MIRN** (Meter Installation Reference Number). Each connection is linked to a site and can have multiple meters and registers.
+An individual utility meter point. For electricity, this is identified by a **NMI** (National Meter Identifier). For gas, it is a **MIRN** (Meter Installation Reference Number). A connection is usually linked to a site, and can have multiple meters and registers.
 
 ### Agreement
 
-An energy contract between an account and a supplier. Agreements have a type (electricity retail, gas retail, metering), start and end dates, and cover specific connections. They are the foundation for tariff rates and brokerage calculations.
+An energy contract between an account and a supplier. Agreements have a type (**Electricity Retail Agreement**, **Natural Gas Retail Agreement**, **Energy Retail Agreement**, **LPG Retail Agreement** or **Electricity Metering Agreement**), start and end dates, and cover specific connections. They are the foundation for tariff rates and brokerage calculations.
 
 ### Supplier
 
-An energy retailer or metering provider. Suppliers are linked to agreements and invoices. Common types are **RETAIL** (energy retailer) and **METER** (metering provider).
+An energy retailer or metering provider. Suppliers are linked to agreements and invoices. Common types are **Retailer** and **Metering Provider**. See [Supplier types](/suppliers#supplier-types).
 
 ### Retail Account
 
-The account reference that an energy retailer assigns to a connection. Retail accounts are the key link between your internal structure and the retailer's billing system — they are how incoming invoices get matched to the correct account and connection.
+The account reference that an energy retailer assigns to one or more connections. Retail accounts are the key link between your internal structure and the retailer's billing system — they are how incoming invoices get matched to the correct account and connection.
 
 ### Invoice
 
@@ -105,7 +107,7 @@ Agreement → Contract → Run → Revenue
 ### Validation pipeline
 
 ```text
-Invoice → Validation Rules → Pass / Fail / Review → Billing gaps
+Invoice → Validation Rules → Passed / Failed / Needs review → Billing gaps
 ```
 
 <Steps>
@@ -113,7 +115,7 @@ Invoice → Validation Rules → Pass / Fail / Review → Billing gaps
     Invoices are validated against tariff rates, connection data, and billing patterns.
   </Step>
   <Step title="Results are categorised">
-    Results are categorised as PASSED, FAILED, or FOR_REVIEW.
+    Results are categorised as **Passed**, **Failed**, **Needs review** or **Not validated**.
   </Step>
   <Step title="Issues are queued for review">
     **Invoices** › **Validations** lists runs that need attention, and **Invoices** › **Exceptions** lists invoices that need a decision.
