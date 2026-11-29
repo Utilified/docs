@@ -23,17 +23,17 @@ ums_routes:
 
 Open **Brokerage** from the **Billing** group in the sidebar.
 
-The Brokerage hub tracks the commission you earn on energy contracts. You record each brokerage contract, calculate its revenue in runs, then bill it: by invoice through Xero, or by accepting a supplier's statement (RCTI). The hub only appears for users with the Brokerage permission.
+The Brokerage hub tracks the commission you earn on energy contracts. You record each brokerage contract, calculate its revenue in runs, then bill it: by invoice through Xero, or by accepting a supplier's statement (RCTI). The hub only appears when your organisation's plan includes brokerage and you have the Brokerage permission. Users limited to assigned accounts can't use runs or invoices.
 
 ## Tabs and views
 
 | Tab | Route | Views | What it shows |
 | --- | --- | --- | --- |
 | **Overview** | `/brokerage` | — | Month-end to-dos, headline tiles, billed and forecast chart, renewals and retailers |
-| **Contracts** | `/brokerage/records` | **All**, **Active**, **Ended**, **Ready to close**, **Missing tariff**, **Pending**, **No revenue** | Brokerage contracts (records), one per agreement |
+| **Contracts** | `/brokerage/records` | **All**, **Active**, **Ended**, **Ready to close**, **Missing tariff**, **Pending**, **No revenue**, **Overlapping** | Brokerage contracts (records) |
 | **Revenue** | `/brokerage/revenue` | **Lines**, **Grouped**, **Coverage** | Revenue lines per connection and period |
 | **Runs** | `/brokerage/runs` | **All**, **Drafts**, **Awaiting approval**, **Committed**, **Failed** | Calculation runs |
-| **Invoices & RCTIs** | `/brokerage/invoices` | **Invoices**, **RCTIs**, **Supplier billing** | Invoices you raised, supplier statements, and how each supplier pays |
+| **Invoices & RCTIs** | `/brokerage/invoices` | **Invoices**, **RCTIs**, **Service fees**, **Supplier billing** | Invoices you raised, supplier statements, portal service fees, and how each supplier pays |
 | **Analytics** | `/brokerage/analytics` | — | Value at risk, growth and performance |
 
 ### Overview
@@ -46,7 +46,7 @@ The **Month end** panel lists what needs doing. Each item links to the view that
 - **Open gaps (last 3 months)**, with the value at risk
 - **Contracts ready to close**
 
-The tiles above it show **Billed this month** (recurring and once-off), **Forecast this month**, **Contracted balance** and **Outstanding receivables**. Below are the **Billed and forecast** chart, **Renewals in the next 6 months** and **Retailers** (billed over 12 months, unbilled, outstanding and RCTI variance per retailer).
+The tiles above it show **Billed this month** (recurring and once-off), **Forecast this month**, **Contracted balance** and **Outstanding receivables**, plus **Portal plans via brokerage** when there is data for it. Below are the **Billed and forecast** chart (which also plots the contracted balance), **Renewals in the next 6 months** and **Retailers** (billed over 12 months, unbilled, outstanding and RCTI variance per retailer).
 
 ### Contracts
 
@@ -65,11 +65,13 @@ The tiles above it show **Billed this month** (recurring and once-off), **Foreca
 | **Rate Type** / **Rate** | How commission is calculated |
 | **Expected Revenue** | The value you expect from the contract |
 
-The review views explain themselves in a banner. **Ready to close** lists ended contracts whose revenue is all invoiced, with a **Close** button on each row. **Missing tariff** lists contracts with no rate basis, which can't earn revenue until you add one, and adds **Rate Type** and **Agreement Type** filters.
+The review views explain themselves in a banner. **Ready to close** lists ended contracts whose revenue is all invoiced, with a **Close** button on each row. **Missing tariff** lists contracts with no rate basis, which can't earn revenue until you add one, and adds **Rate Type** and **Agreement Type** filters. **Overlapping** lists open records that share an agreement and some dates.
+
+An agreement can have only one open record (not Closed or Merged) for any date, though records can follow each other in time. UMS refuses a save that would create an overlap.
 
 ### Revenue
 
-- **Lines**: one row per revenue line, with **Agreement**, **Connection**, **Rate**, **Start**, **End**, **Quantity**, **Revenue**, **Status** and **Source**. Select rows to **Set Invoice ID**, **Mark Invoiced**, **Mark Actual**, **Dismiss adjustments** or **Delete**. Calculated and draft lines are read-only.
+- **Lines**: one row per revenue line, with **Agreement**, **Connection**, **Rate**, **Start**, **End**, **Quantity**, **Revenue**, **Invoice ID**, **Status** and **Source**. Select rows to **Set Invoice ID**, **Mark Invoiced**, **Unmark Invoiced**, **Mark Actual**, **Unmark Actual**, **Dismiss adjustments** or **Delete**. Calculated and draft lines are read-only. **Dismiss adjustments** applies only to unbilled adjustments that a committed run proposed. It needs brokerage admin access, and an approver if the run required approval.
 - **Grouped**: revenue grouped by external invoice ID, with total, actual and invoiced amounts and counts per invoice.
 - **Coverage**: each connection by month, filtered by **From**, **To**, **Retailer**, **Status** and **Reason**. Click a cell to open its **Revenue lines**, **Invoices** or **Meter reads**. When new data has landed for billed periods, **Rerun N backfilled periods** appears.
 
@@ -83,12 +85,14 @@ Columns include **State**, **Trigger**, **From**, **To**, **Started**, **Ended**
 
 - **Invoices**: columns **Invoice No.**, **Type** (Invoice or Credit note), **Provider**, **Recipient**, **Status**, **Errors**, **External Status**, **Subtotal**, **Tax**, **Total** and **Created**. The row menu has **View & reconcile** and, for a draft or authorised invoice, **Void invoice**.
 - **RCTIs**: **Supplier**, **RCTI number**, **Date**, **From**, **To**, **State**, **Rows**, **Paid**, **Expected**, **Variance** and **Variances**. Click a row to open the RCTI.
+- **Service fees**: portal service fees, filtered by **Month**, **Account** and **Status**.
 - **Supplier billing**: whether each supplier pays by **Invoice from Utilified** or **RCTI**, and whether to **Raise RCTI invoice in Xero**. Use **Add supplier** to set one.
 
 ### Analytics
 
 - Value at risk: **Ending within 3 months**, **Ending within 6 months** and **Ending within 12 months** (annualised commission), **Coverage gaps**, **Unbilled**, **Overdue receivables** and **RCTI short-payments**. Each tile links to the matching list.
 - **Growth**: earned commission for the last 24 months and the forecast for the next 24. Switch between **Contracted only** and **Assume retention**.
+- **Revenue by source**: monthly **Brokerage**, **Portal plans via brokerage** and **Service fees** revenue over the last 12 months.
 - Performance: **Retention (12 months)**, **New contracts (12 months)**, **New contracted value per month**, **Net growth per month**, **Top customers**, **Top retailers**, **Commission by contract**, **Contracted balance movement** and **Forecast vs actual**.
 
 ## Header actions
@@ -104,14 +108,14 @@ Every tab carries the same actions. The current tab's main action shows its labe
 | Import (icon; **Import** on Revenue) | — | Open **Brokerage import** |
 | Settings (icon) | — | Open **Brokerage settings** |
 | **Upload RCTI** | Invoices & RCTIs only | Import a supplier statement |
-| **Export CSV** | Revenue only | Download every revenue line |
+| **Export CSV** | Revenue only | Download revenue lines as a CSV |
 
 ## Contract detail
 
 Open a contract from **Contracts**. Its tabs are **Overview**, **Revenue**, **Agreement Connections** and **Settings**. Set the **Invoice Recipient** (Supplier or Account), dates, rate and **Tariff Rates** on **Settings**.
 
 - **New revenue** adds a revenue line to this contract.
-- **Run for this contract** (icon) starts a draft run of this contract up to today and opens it. Nothing goes live until the run is committed or approved. Users limited to assigned accounts don't see it.
+- **Run for this contract** (icon) asks you to confirm. Click **Start run** to start a draft run of this contract up to today and open it. Nothing goes live until the run is committed or approved. Users limited to assigned accounts don't see it.
 
 ## Run detail
 
@@ -120,7 +124,7 @@ A run's page shows its calculation status (**Raised**, **In progress**, **Comple
 | Run state | Actions |
 | --- | --- |
 | **Draft** | **Commit run**, or **Submit for approval** when the run needs approval; **Discard** |
-| **Awaiting approval** | **Approve**, **Reject** (approvers only) |
+| **Awaiting approval** | **Approve** (approvers); **Reject** (approvers, or whoever started or submitted the run) |
 | **Committed** | **Raise invoice** |
 | **Invoiced** | **View invoices** |
 | **Discarded**, **Failed** | **Retry calculation** |
@@ -152,7 +156,7 @@ Deleting an RCTI returns its rows to the calculated figures and removes rows it 
 | **Scheduled runs** | **Schedule Enabled**, **Day Of Month**, **Time**, **Timezone**: start a run every month |
 | **Approval** | **Approvers**, **Require Separate Approver**, **Dual Approval Threshold**, **Secondary approvers**, **Approval Reminder Days**, **Approval Escalation Days**, **Escalation approver**, **Manual Runs Require Approval** |
 
-Scheduled runs always wait for approval. Manual runs wait only when **Manual Runs Require Approval** is on. With no **Approvers** set, anyone with brokerage edit access can approve.
+Scheduled runs always wait for approval. Manual runs wait only when **Manual Runs Require Approval** is on. With no **Approvers** set, anyone with brokerage edit access can approve. Once a run has waited longer than **Approval Escalation Days**, the **Escalation approver** can also give its first approval. Only brokerage admins can save these settings.
 
 ## Statuses
 

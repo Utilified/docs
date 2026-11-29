@@ -58,11 +58,11 @@ You can see and change each supplier's method under **Invoices & RCTIs** → **S
   <Step title="Raise the invoice">
     If invoices weren't raised on approval, click **Raise invoice** on the committed run (or from **Invoices & RCTIs**). The **Raise invoice from unbilled revenue** wizard walks through:
 
-    1. **Select suppliers** (skipped when you start from a run)
+    1. **Select suppliers** (skipped when you start from a run, or the supplier is already chosen)
     2. **Unbilled revenue** — tick the lines to bill
-    3. **Adjust fields** — override the description or reference for this invoice only
-    4. **Billing contact** — the Xero contact to bill
-    5. **Preview & raise** — check the lines and totals, then click **Raise invoice**
+    3. **Adjust fields** — override the description, account code, tax type or reference for this invoice only
+    4. **Billing contact** — the Xero contact to bill (skipped when the recipient's linked contact is found, or there are several recipients)
+    5. **Preview & raise** — check the lines and totals, then click **Raise invoice — $X across N line items**
 
     The invoice is created as a draft in Xero. A negative total is raised as a credit note.
   </Step>
@@ -82,7 +82,7 @@ To see how the month landed against forecast, and what's at risk next, open the 
 A run calculates revenue for a set of contracts up to an end date. Start one in either of two ways:
 
 - **New run** on the **Runs** tab opens the **Brokerage Run** wizard.
-- **Run for this contract** (the icon on a contract's page) starts a draft run of that contract up to today and opens it straight away.
+- **Run for this contract** (the icon on a contract's page) asks you to confirm. Click **Start run** to start a draft run of that contract up to today and open it.
 
 <Steps>
   <Step title="Records">
@@ -130,17 +130,19 @@ When a supplier sends you a statement of what it is paying (a recipient-created 
     - **Amounts include GST** — turn on if the statement's amounts are GST-inclusive.
     - **Default charge type** — for rows that don't say whether they're metering, VAS or other.
 
-    Known formats (Yurika, Diamond, Mondo, Plus ES, SmartestEnergy, Synergy, ZEN) are recognised automatically, with their columns mapped for you.
+    Known formats (Yurika, Diamond, Mondo, Plus ES, SmartestEnergy, Synergy, ZEN and the Momentum broker commission report) are recognised automatically, with their columns mapped for you.
   </Step>
   <Step title="Check the preview">
     Each row is matched to a contract for that supplier, NMI and period:
 
     - **Update** — the statement fills in a calculated figure ("Fills in calculated $X with $Y"); the difference shows as a variance.
     - **Create** — no calculated line existed, so one is added.
-    - **Error** — fix and re-upload, or tick **Exclude** for that row.
+    - **Error** — fix and re-upload, or tick **Exclude** for that row. For example, a row that matches several contracts can't be placed.
     - A row on a contract set to bill the customer is still matched, with a warning to set its **Invoice Recipient** to **Supplier**.
 
     If a row overlaps revenue that's already billed, tick **Adjustment** (or **Mark N overlap(s) as adjustments**) to record it as the supplier's difference instead.
+
+    After you tick **Exclude** or **Adjustment**, click **Re-check N changes** before you import.
   </Step>
   <Step title="Accept">
     Click **Open RCTI**, then **Accept RCTI**:
@@ -172,11 +174,14 @@ Calculated revenue is read-only once a run is committed, so the original figure 
 
 ### Proposed adjustments from a run
 
-When a run recalculates a period you've already billed (for example, revised meter data arrived), it proposes the difference as a draft adjustment line. On the run's **Approval** tab, click **Review** on a recipient:
+When a run recalculates a period you've already billed (for example, revised meter data arrived), it proposes the difference as a draft adjustment line. Leave it in to bill the difference on the next invoice.
 
-- **Accept difference** keeps the billed amount and drops the line. Later runs won't propose it again unless the recalculated figure changes.
-- **Drop line** removes a draft line and returns its period to gaps.
-- Leave it in to bill the difference on the next invoice.
+While a run is awaiting approval, open its **Approval** tab and click **Review** on a recipient. Approvers can then use:
+
+- **Accept difference** to keep the billed amount and drop the line. Enter a **Reason**. Once the run is committed, later runs won't propose it again unless the recalculated figure changes.
+- **Drop line** to remove a draft line and return its period to gaps.
+
+A run that doesn't go through approval has no **Approval** tab. After you commit it, select the adjustment on the **Revenue** tab and click **Dismiss adjustments**. This needs brokerage admin access.
 
 ### Gaps
 
@@ -189,12 +194,12 @@ The **Revenue** tab's **Coverage** view shows each connection by month as **Bill
     On **Invoices & RCTIs**, click **View & reconcile** on the invoice.
   </Step>
   <Step title="Choose the fix">
-    - **Wrong amounts on a draft or unpaid invoice:** select the affected rows and click **Release selected**. This returns them to unbilled without voiding the invoice. Correct them with **Adjust or override**, then raise them again or add them back (below).
+    - **Wrong amounts on a draft or unpaid invoice:** select the affected rows and click **Release selected**. This returns them to unbilled without voiding the invoice or changing Xero. Remove those lines from the invoice in Xero before you raise the rows again, or you may bill them twice. Correct them with **Adjust or override**, then raise them again.
     - **The whole invoice is wrong:** use **Void invoice** from the row menu. This cancels it in Xero and releases every line.
     - **The invoice is paid:** lines can't be released. Raise a credit or a corrected line on the next invoice instead.
   </Step>
   <Step title="Tie corrected lines back to the original invoice (optional)">
-    If you've edited the invoice directly in Xero, select the corrected lines on the **Revenue** tab, click **Set Invoice ID** with the invoice number, then **Mark Invoiced**. They then show as invoiced and won't be raised again.
+    If you've already corrected a draft or authorised invoice directly in Xero, don't release its lines. Open the line from the **Revenue** tab and click **Adjust or override**. Enter the correction, tick **Already corrected on this invoice in Xero (n)**, where n is the invoice number, add a **Reason** and click **Save**. The adjustment joins that invoice, so it isn't raised again. The checkbox appears on **Invoiced (Xero)** lines.
   </Step>
 </Steps>
 
@@ -208,12 +213,13 @@ The **Revenue** tab's **Coverage** view shows each connection by month as **Bill
 | --- | --- | --- |
 | "Some revenue rows are not eligible (already billed, not actual, or not visible)" | The selection includes lines that can't be raised: already billed, placeholders, flagged for review, on hold, or waiting on an RCTI | Untick them. For an RCTI supplier, import its statement instead. |
 | **Raise invoice** offers nothing for a supplier | The supplier pays by RCTI | Import its statement under **Upload RCTI** and accept it. |
-| One statement became several invoices | Some contracts are set to bill the customer (**Account**) | Set their **Invoice Recipient** to **Supplier**, void the invoices in UMS, and raise again. |
-| "No contract with … covers NMI … on …" (RCTI preview) | No contract with that supplier covers the NMI and period | Check the contract's agreement includes the NMI for those dates, or that it's under the right supplier. |
-| "Overlaps existing revenue … for this connection" | The period is already covered | Tick **Adjustment** to record the difference, or exclude the row. |
+| "No contract with … covers … on … – …" (RCTI preview) | No contract with that supplier covers the NMI and period | Check the contract's agreement includes the NMI for those dates, or that it's under the right supplier. |
+| "Overlaps existing revenue … for this connection" (revenue import) | The period is already covered | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row. |
+| "… is already invoiced for this connection", "… is already on a statement …" or "… only partly overlaps …" (RCTI preview) | The row clashes with billed, statement or calculated revenue | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row, or correct the file and upload it again. |
 | "RCTI … from this supplier is already uploaded" | That RCTI number exists for the supplier | Delete the earlier RCTI (if not accepted) or use a different number. |
-| A line can't be edited or moved | It's calculated or draft revenue, or on a live invoice or accepted RCTI | Use **Adjust or override**; release or void the invoice first if needed. |
-| A supplier appears twice (e.g. a parent and its retail entity) | Supplier family | Choose the parent: it covers contracts under every entity in the family. |
+| A line can't be edited | Draft and committed calculated revenue is read-only, and lines on a live invoice or RCTI are locked | Correct a committed line with **Adjust or override**. |
+| A line can't be moved | It's draft revenue, an adjustment line or on any RCTI; it's invoiced and the new OppID bills a different party; or the new OppID doesn't cover the NMI for the period or already has revenue for it | Move the line an adjustment corrects instead. Otherwise fix the cause: for an RCTI that isn't accepted, delete it, move the line and upload it again. |
+| A supplier appears twice in **Select suppliers** (e.g. a parent and its retail entity) | Supplier family | Choose the parent: it covers contracts under every entity in the family. |
 
 ## Related
 

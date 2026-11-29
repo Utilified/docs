@@ -29,7 +29,7 @@ There are two places, and they work together:
 
 <Steps>
   <Step title="Open the Integrations section">
-    Go to **Settings → Integrations**. You'll see a **Xero** card with a connection status badge. (MYOB, QuickBooks, and NetSuite are listed as coming soon.)
+    Go to **Settings → Integrations**. You'll see a **Xero** section with a connection status badge. Xero is the accounting connection available today. If you use another system, click **Tell us** under **Need another accounting system?** (shown when Contact Utilified is available).
   </Step>
   <Step title="Authorise UMS in Xero">
     Click **Connect Xero**. You're sent to Xero to sign in and choose the organisation to connect. UMS requests access to invoices, contacts, and read-only access to your Xero settings.
@@ -55,6 +55,8 @@ Two fallbacks used for any line that doesn't get a value from the mapping below:
 
 - **Default account code** — the Xero sales account brokerage revenue posts to. Leave blank and UMS uses the platform default, `200`.
 - **Default tax type** — the Xero tax type applied to each line. Leave blank and UMS uses `OUTPUT`.
+
+Under **Portal service fees**, set **Service fee account code** (blank shows **Default account code**) and **Service fee tax type** (blank shows **Use plan GST setting**).
 
 ### How to build a custom description
 
@@ -127,7 +129,7 @@ These are the placeholders you can use in the description template. They resolve
 
 These resolve once per invoice rather than per line:
 
-- **Reference** — the Xero invoice reference. Can use a group field (see below) or any per-revenue field, or a literal value. Choose **No reference** to leave it off.
+- **Reference** — the Xero invoice reference. Can use a group field (see below) or any per-revenue field, or **Literal value**. Choose **Use default** to keep the default.
 - **Invoice Date** — defaults to today.
 - **Due Date** — defaults to the Xero contact's payment terms.
 
@@ -170,15 +172,15 @@ Start a raise with **Raise invoice** on **Brokerage** › **Invoices & RCTIs** (
     Override how brokerage data maps into invoice fields **for this raise only**.
 
     - **Description template** — type a template here to replace the saved one. The placeholder text shows your saved default; leave it blank to keep using that default. Same tokens as the table above.
-    - **Per-raise field overrides** — a table of **Field / Default / Override** for **Account code**, **Tax type**, and **Reference**. Leave a row on **Use default** to keep the saved connection mapping, or pick a source field or **Literal value**. Reference also offers **No reference**.
+    - **Per-raise field overrides** — a table of **Field / Default / Override** for **Account Code**, **Tax Type**, and **Reference**. Leave a row on **Use default** to keep the saved connection mapping, or pick a source field or **Literal value**. Reference also offers **No reference**.
 
     Tracking categories, invoice date, and due date can't be overridden per raise — change those in Settings.
   </Step>
   <Step title="Billing contact">
-    Choose the Xero contact this invoice bills against. UMS pre-selects the contact previously linked to that supplier, or you can search Xero contacts or **Create new contact**.
+    Choose the Xero contact this invoice bills against. UMS skips this step when it finds the recipient's linked contact, or when the raise covers several recipients. Each of several recipients uses its own linked contact, or one is matched or created. Otherwise, search Xero contacts or choose **Create new contact "name"**.
   </Step>
   <Step title="Preview & raise">
-    The preview renders every line exactly as it will appear in Xero, with your template applied. Check the descriptions here, then raise. The invoice is created in Xero as a **draft**.
+    The preview shows each line's **Description**, **Quantity**, **Unit amount**, **Line amount**, **Account** and **Tax**, with your template applied. A dash under **Account** or **Tax** means nothing is mapped, so your defaults (or `200` and `OUTPUT`) apply when you raise. The preview doesn't show tracking categories or dates. Check the descriptions here, then raise. The invoice is created in Xero as a **draft**.
   </Step>
 </Steps>
 
@@ -207,7 +209,7 @@ When a field is set in more than one place, UMS resolves it in this order — la
 | --- | --- |
 | No **Invoice field mapping** panel | Xero isn't connected, or the status is Expired/Revoked. Reconnect from **Settings → Integrations**. |
 | Part of a description is blank | The placeholder had no value for that revenue row. Check the preview and choose a field that's always populated, or fall back to a literal. |
-| Contact step blocks the raise | The selected revenue spans more than one recipient — a single Xero contact can't be applied. Split the raise by recipient. |
+| Contact step blocks the raise | UMS couldn't resolve the billing recipient, or no contact is chosen. Read the message and click **Retry**, or select a contact or **Create new contact "name"**. |
 | No **Integrations** section in Settings | The section is admin-only. Ask your organisation administrator. |
 | Tracking category missing | Only **active** Xero tracking categories are listed. Create or reactivate it in Xero, then reload Settings. |
 
