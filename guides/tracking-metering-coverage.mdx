@@ -17,7 +17,7 @@ Each row is one connection (NMI). The report includes connections that are:
 
 - Top-level, active, NEM electricity connections
 - Classified as large customers, or not yet classified
-- On an active electricity or energy retail agreement that has a brokerage record. Contracts with no brokerage record, such as a customer's direct contract, are left out unless you turn off **Brokered retail contracts only**.
+- On an active electricity or energy retail agreement that has a brokerage record. Contracts with no brokerage record, such as a customer's direct contract, are left out.
 
 The **coverage status** column says what to do next:
 
@@ -28,7 +28,7 @@ The **coverage status** column says what to do next:
 | `started_not_live`   | The metering agreement has started but no revenue has been received     | Ask the metering provider to confirm the install        |
 | `stopped`            | Revenue was received, but the last paid metering period ended more than 120 days ago | Chase the provider's supplier statements (RCTIs)        |
 | `live`               | Revenue is being received                                               | None                                                    |
-| `unclassified`       | The customer size is unknown and there's no metering agreement         | Set the connection's NMI classification                 |
+| `unclassified`       | The customer size is unknown and there's no metering agreement         | Set the connection's **Customer Class**                 |
 
 Other columns include the account, site, NMI, state, classification, annual consumption, retailer, retail agreement, and the retail account number with its status (for example `ACTIVE` or `INACTIVE`). They also include the metering provider and agreement, onboarding stage, metering start and in-service dates, revenue received and the last paid period.
 
@@ -42,29 +42,31 @@ Other columns include the account, site, NMI, state, classification, annual cons
   <Step title="Open Reports">
     Go to **Reports** and find **Metering Coverage**.
   </Step>
-  <Step title="Click Run and choose filters">
-    Filter by **Coverage status** (one or more), **Customer** (sub-accounts are included), **Metering provider**, **Active retail account only** or **Brokered retail contracts only** (on by default). Leave the other filters empty and turn off **Brokered retail contracts only** to see every row.
+  <Step title="Click Run">
+    Click **Run** on the report. The dialog has no filters: the report always covers every connection described above.
   </Step>
-  <Step title="Download the result">
-    Choose Excel, CSV or JSON. You'll get a notification when it's ready.
+  <Step title="Generate the report">
+    Click **Generate Report**. The output is a CSV file, and you get a notification when it finishes. See [Running reports](/guides/running-reports) for how to collect it.
   </Step>
 </Steps>
 
+To focus on one group of rows, filter the file on the **coverage status** column.
+
 ## Scheduling it
 
-Click **Schedule** on the report to receive it by email, choosing how often: daily, weekly, monthly or yearly. Create one schedule per audience, for example:
+Click **Schedule** on the report to receive it by email. Choose a **Format** (**CSV**, **Excel (XLSX)** or **JSON**), add the recipients, and choose how often: daily, weekly, monthly or yearly. A schedule has no filters, so every recipient gets all rows. Each team can filter by coverage status:
 
-- **Sales:** coverage status `no_metering`
-- **Operations:** coverage statuses `started_not_live` and `stopped`, filtered by metering provider if you forward each provider its own list
+- **Sales:** `no_metering`
+- **Operations:** `started_not_live` and `stopped`
 - **Management:** all statuses
 
 ## Keeping the report accurate
 
 The report is only as good as the data behind it. When you set up a new contract:
 
-- **Create the brokerage record** on the retail agreement. Without one, the connection is left out of the report unless you turn off **Brokered retail contracts only**.
+- **Create the brokerage record** on the retail agreement. Without one, the connection is left out of the report.
 - **Set the agreement's segment** (large market, small market or embedded network).
-- **Set the NMI classification** (large or small customer) on each connection. Without it, UMS uses the connection's **Customer Class** under **Settings** › **Eligibility Criteria**: **Large Business** and **Industrial** count as large, **Small Business** and **Residential** as small. Failing that, it estimates size from annual consumption against the state's large-customer threshold. With no consumption data either, a connection on a small-market contract is treated as a small customer, unless it has a metering agreement or a large-market contract. Anything else appears as `unclassified`.
+- **Set the Customer Class** on each connection, under **Settings** › **Eligibility Criteria**. **Large Business** and **Industrial** count as large, **Small Business** and **Residential** as small. Without it, UMS estimates size from annual consumption against the state's large-customer threshold. With no consumption data either, a connection on a small-market contract is treated as a small customer, unless it has a metering agreement or a large-market contract. Anything else appears as `unclassified`.
 
 Install dates fill in automatically as metering revenue is billed and supplier statements are accepted, so you don't need to enter them.
 

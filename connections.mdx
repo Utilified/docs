@@ -25,8 +25,9 @@ The Connections hub groups everything about metering and pricing into tabs.
 | **Meters**       | Every meter across your connections. See [Meters, registers and reads](/meters) |
 | **Tariffs**      | Tariff groups and their rates. See [Tariffs](/tariffs)                          |
 | **Outages**      | Network outages affecting your connections, now or soon                         |
-| **Data feeds**   | External data brought in for an account. See [Data feeds](/data-feeds)          |
+| **Data feeds**   | External data brought in for an account. Needs a plan that includes data feeds. See [Data feeds](/data-feeds) |
 
+{/* screenshot-stale */}
 <Frame>
   ![UMS Connections list showing connections in a data grid](/images/connections/connections-list.png)
 </Frame>
@@ -54,6 +55,8 @@ Use the view switch at the top of the grid to change the list:
 | **Status**          | Active or Inactive                                                  |
 | **Contestability**  | Whether the connection is contestable for metering                  |
 
+To keep a set of columns, sorting and filters, click **Views** › **Save current view**, name it and click **Save**. Saved views are personal to you.
+
 To follow up metering opportunities in more depth, see [Tracking metering coverage](/guides/tracking-metering-coverage).
 
 ### New Connection
@@ -74,16 +77,18 @@ When every identifier is matched, the tab reads **Nothing to set up**.
 
 **Outages** lists distributor outage notices that match your connections. Use the view switch to choose **Live**, **In progress**, **Upcoming** or **Recently ended**. The **In progress** and **Upcoming** views show a count.
 
-The grid shows each outage's **Network**, **Kind**, **Phase**, **Window**, **Sites affected**, **ETR** (estimated time of restoration) and **Cause**. Click a row to see the connections it affects.
+The grid shows each outage's **Network**, **Kind**, **Phase**, **Window**, **Sites affected**, **ETR** (estimated time of restoration) and **Cause**. Click a row to see the connections it affects. Each one shows how it was matched (**NMI**, **Street address**, **Outage area**, **Postcode** or **Operator confirmed**) and the match confidence (high, medium or low).
+
+**Live** lists in-progress and upcoming outages. **Recently ended** lists restored, cancelled and ended (unconfirmed) outages.
 
 | Phase                   | Meaning                                                  |
 | ----------------------- | -------------------------------------------------------- |
 | **Upcoming**            | A planned outage that hasn't started                     |
 | **In progress**         | The connection is off supply now                         |
 | **Restored**            | The distributor confirmed supply is back                 |
-| **Ended (unconfirmed)** | The window has passed but no restoration notice arrived  |
+| **Ended (unconfirmed)** | The window has passed but no restoration notice arrived. An outage with no end time moves here 24 hours after it starts |
 | **Cancelled**           | The distributor cancelled the outage                     |
-| **Unknown**             | The distributor hasn't given a start time                |
+| **Unknown**             | The distributor hasn't given a start time. None of the views list it |
 
 A connection with a current or upcoming outage also shows a banner on its **Overview** tab.
 
@@ -139,10 +144,24 @@ Pick a segment with the switch at the top of the tab.
 | **Meters**          | The connection's meters. See [Meters, registers and reads](/meters)                                                               |
 | **Sub-connections** | Submeters beneath this connection, such as a tenant or a generation asset. To add one, use the **Add Sub-Connection** header action, or the **Add Sub-Connection** button shown while there are none yet |
 | **Reads**           | A report of the connection's reads. Choose a date range, time aggregation, **Units** and **TOU**, then click **Get Report**. Click **Export** to download the reads as ZIP or XLSX, choosing a scope: **This connection only**, **Connection + sub-connections** (when it has sub-connections), or every connection on its site or account. A parent can turn on **Include sub-connections** |
-| **Data feeds**      | Metering feeds connected to this connection. **Alert routing** links to where you choose who hears about a failing feed           |
+| **Data feeds**      | Metering feeds connected to this connection. See [Metering data feeds](#metering-data-feeds)                                      |
 | **Usage analytics** | How the connection uses its utility and what drives its cost                                                                     |
 
 **Usage analytics** only appears when it's enabled for your organisation and you have access to analytics. The **Data feeds** segment also shows **SolisCloud access** and **Sungrow iSolarCloud access** panels to users with permission to manage inverter sign-ins.
+
+#### Metering data feeds
+
+Metering data feeds need a plan that includes data feeds. This applies to the **Data feeds** segment and to **Connect Data Feed**.
+
+The grid shows each feed's **Name**, **Provider**, **Status**, **Last Success**, **Errors** and **Poll Frequency**. The status is **OK**, **Pending first poll**, **Stale** (no successful fetch for more than two poll cycles), **Error** or **Paused**. **Alert routing** links to where you choose who hears about a failing feed.
+
+Each row's menu has these actions:
+
+| Action              | What it does                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| **Test Connection** | Checks the feed's credentials and connection, and shows the result                    |
+| **Fetch Now**       | Queues a fetch straight away. An inactive feed can't be fetched                       |
+| **Fetch History**   | Lists recent fetches with **Fetched**, **Status**, **Summary** and **Errors** columns |
 
 ### Invoices
 
@@ -168,11 +187,12 @@ The budgets set for this connection.
 
 | Section                      | What it's for                                                                                                  |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Connection Details**       | Edit the identifier, address, utility, namespace, loss factors and other details                               |
+| **Connection Details**       | Edit the identifier, address, utility, namespace, distribution and marginal loss factors, and active status    |
 | **Eligibility Criteria**     | Record eligibility details. Click **Edit**, change the values, then **Save**                                   |
 | **Cost Allocation Override** | A cost-centre split for payment files that overrides the site's split. Clear it to go back to the site's split |
 | **Custom Fields**            | Your organisation's own fields for the connection                                                              |
 | **Quantity constants**       | Fixed quantities, such as a contracted demand, applied to the connection's invoices. Click **Add Quantity Constant** |
+| **Change history**           | Who changed this connection's details, and when. Imports and automatic updates aren't recorded                 |
 | **Data management**          | **Archive connection** (sets it inactive) or **Delete connection** (can't be undone)                           |
 
 ### Sub-connections
