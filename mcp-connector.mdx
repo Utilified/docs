@@ -1,6 +1,6 @@
 ---
 title: "Connect Claude and other AI assistants"
-description: "Connect Claude or another AI assistant to UMS with the Utilified MCP server. Choose all available tools or only the groups you need, and control what it may change."
+description: "Connect Claude or another AI assistant to UMS with the Utilified MCP server, and control what it may change."
 ums_routes: []
 ---
 
@@ -10,25 +10,13 @@ The Utilified MCP server gives AI assistants live access to your portfolio. Each
   Connecting an assistant needs a plan with API access. Starter and the [free trial](/getting-started/free-trial) don't include it. Without it, the consent screen shows *"Your plan doesn't include API and AI-client access."* and doesn't connect the assistant.
 </Note>
 
-## Choose what to connect
+## The server URL
 
-Connect only the groups you work with. Fewer tools means faster, more accurate answers.
+Connect your assistant to this URL:
 
-| URL | What it covers |
-|---|---|
-| `https://mcp.ums.utilified.com/mcp/billing` | Invoices, validation, payment files, retail accounts, ledger transactions, inbox, brokerage |
-| `https://mcp.ums.utilified.com/mcp/portfolio` | Accounts, sites, connections, meters, tariffs, agreements, contacts, suppliers, documents, outages |
-| `https://mcp.ums.utilified.com/mcp/sustainability` | Emissions, budgets, forecasts, reports |
-| `https://mcp.ums.utilified.com/mcp/modelling` | Scenarios, proposals, load profiles, datasets, data sources, market data and events |
-| `https://mcp.ums.utilified.com/mcp/admin` | Users, CRM, alerts, notifications, exports, plans and, for organisation admins, the audit log |
-| `https://mcp.ums.utilified.com/mcp/automations` | Automations and their runs, the log of emails UMS has sent, and agreement submission packs |
-| `https://mcp.ums.utilified.com/mcp` | Everything above |
-
-Every group also includes search, account, site and supplier lookups, and the account, site and invoice overviews.
-
-<Note>
-  Groups only decide which tools the assistant loads. They don't limit what it can access: your UMS permissions and the access you grant when you sign in do that.
-</Note>
+```text
+https://mcp.ums.utilified.com/mcp
+```
 
 ## What the assistant can change
 
@@ -48,31 +36,28 @@ When you sign in, a consent screen lists what the assistant is asking for. Click
   <Step title="Open connectors">
     In Claude, open **Settings → Connectors → Add custom connector**.
   </Step>
-  <Step title="Paste a group URL">
-    Paste a URL from the table above, for example `https://mcp.ums.utilified.com/mcp/billing`.
+  <Step title="Paste the server URL">
+    Paste `https://mcp.ums.utilified.com/mcp`.
   </Step>
   <Step title="Sign in">
-    Sign in with your UMS account when prompted, and approve the consent screen. Repeat for each group you want.
+    Sign in with your UMS account when prompted, and approve the consent screen.
   </Step>
 </Steps>
 
 ## Add a connector in Claude Code
 
-Add each group you want from your terminal, then run `/mcp` inside Claude Code to sign in:
+Add the server from your terminal, then run `/mcp` inside Claude Code to sign in:
 
 ```bash
-claude mcp add --transport http ums-billing https://mcp.ums.utilified.com/mcp/billing
-claude mcp add --transport http ums-portfolio https://mcp.ums.utilified.com/mcp/portfolio
+claude mcp add --transport http ums https://mcp.ums.utilified.com/mcp
 ```
 
-## Moving from the full connector
+## If you connected a group URL
 
-If you already connected `https://mcp.ums.utilified.com/mcp`, it keeps working and still serves every tool. To switch to groups:
+Group URLs, such as `https://mcp.ums.utilified.com/mcp/billing`, no longer work. This covers the billing, portfolio, sustainability, modelling, admin and automations groups. To reconnect:
 
-1. Add a connector for each group you use, as above. Each group asks you to sign in once.
-2. Remove or turn off the full connector. Keeping both loads the same tools twice.
-
-Keep the full connector if you regularly ask questions that span every area, such as billing, sustainability and modelling in one conversation.
+1. Remove each group connector. In Claude Code, run `claude mcp remove <name>`.
+2. Add one connector for `https://mcp.ums.utilified.com/mcp`, as above, and sign in.
 
 ## Related
 
