@@ -16,7 +16,11 @@ Data feeds bring external data into UMS for an account. They are organised in th
 - **Data source** — where the feed's data comes from. A feed can have several sources.
 - **Data source file** — a file a source delivered, and how its processing went
 
-Processed files create [site data](/site-data) records, and each record links back to the file it came from.
+Depending on the file type and how its source is set up, a file is processed as an invoice or creates [site data](/site-data) records. A site data record created this way links back to its file.
+
+<Note>
+  Data feeds need a plan that includes them.
+</Note>
 
 ## Data feeds
 
@@ -28,7 +32,7 @@ Go to **Portfolio** › **Connections** › **Data feeds**. The grid lists every
 A feed's page shows the account as its subtitle and has three tabs:
 
 - **Overview** — **Feed information** (**Name**, **Description**, **Data type**, **Created** and **Last modified**), plus a link to the feed's data sources
-- **Data sources** — the sources attached to this feed
+- **Data sources** — a grid of data sources. The **Data Feed** column shows the feed each one belongs to
 - **Settings** — the feed's details and a **Danger zone** with **Delete data feed**
 
 Click **Add data source** to attach a new source, or **Edit** to change the feed.
@@ -39,6 +43,18 @@ The **Data sources** page (`/data-sources`) lists every data source across all f
 
 - Click **New Data Source** to create a source
 - Click **Files** to see every file delivered by any source
+
+The grid includes these columns:
+
+| Column          | What it is                                           |
+| --------------- | ---------------------------------------------------- |
+| **Name**        | The source's name                                    |
+| **Description** | The source's description                             |
+| **Data Feed**   | The feed the source belongs to                       |
+| **Origin**      | Where files come from: SFTP, API or Email            |
+| **Source ID**   | The path, email tag or API identifier for the source |
+
+UMS fetches new files from active SFTP sources once a day.
 
 A source's page shows its data feed and account as the subtitle, and has three tabs:
 
@@ -63,5 +79,5 @@ Click **Edit** to change the file's details.
 The processing status is one of **Pending**, **Processing**, **Completed** or **Failed**.
 
 <Tip>
-  If a file shows **Failed**, read the **Processing errors** panel to see what went wrong, fix the file, and upload it again.
+  If a file shows **Failed**, check the **Processing errors** panel to see what went wrong.
 </Tip>

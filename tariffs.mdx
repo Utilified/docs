@@ -45,6 +45,8 @@ The **Tariffs** tab lists every tariff group in your organisation.
 
 The grid also has an ID column and a hidden description column.
 
+To keep a set of columns, sorting and filters, click **Views** › **Save current view**.
+
 Click **New Tariff Group** to open the **Create tariff** wizard. See [Managing tariffs](/guides/managing-tariffs).
 
 ### Confirmation and source
@@ -92,7 +94,7 @@ Confirm and Reject only appear on a group that wasn't entered by hand or isn't c
 
 ### Banners
 
-- **Confirmed tariff**, **Unconfirmed tariff** or **Rejected tariff**: says where the rates came from and whether they've been checked. A hand-entered, confirmed group shows no banner.
+- **Confirmed tariff**, **Unconfirmed tariff** or **Rejected tariff**: says where the rates came from and whether they've been checked. When known, it also links to the **Source invoice** and shows a **Confidence** percentage. A hand-entered, confirmed group shows no banner.
 - **Tariff health**: lists errors and warnings in how the rates are set up that would make validation price invoices wrongly. Click **Show rate** to jump to the rate. Click **Hide** or **Show** to collapse the list.
 
 ### Rates tab
@@ -102,7 +104,22 @@ Switch between **Tree** (rates grouped under their version) and **Table**.
 - **New Version**: creates a version with a description, start date and optional end date.
 - **Add Rate**: adds a rate to a version. A group needs at least one version first.
 
-**New Version** and **Add Rate** don't appear on shared tariffs your organisation can't edit.
+In the **Tree** view, use the **Expand all** and **Collapse all** icons to open or close the tree. The other actions are icons too; hover to see their names.
+
+| On      | Action                  | What it does                                                                                       |
+| ------- | ----------------------- | -------------------------------------------------------------------------------------------------- |
+| Version | **Add Rate**            | Adds a rate to that version                                                                        |
+| Version | **Duplicate Period**    | Copies the version and its rates. The copy keeps the start date and has no end date                |
+| Version | **Copy to New Version** | Creates a new version with the same rates, from a **Start Date** and optional **End Date** you enter |
+| Version | **Bulk Adjust Rates**   | Changes every rate in the version by a percentage. Enter **Adjustment (%)**, negative to decrease, then click **Apply Adjustment** |
+| Rate    | **Add binding**         | Adds a quantity to the rate                                                                        |
+| Rate    | **Edit**                | Opens the rate for editing. You can also click the rate's value to change it in place              |
+| Rate    | **Duplicate**           | Copies the rate and its quantities                                                                 |
+| Rate    | **Delete**              | Deletes the rate and its quantity bindings. This can't be undone                                   |
+| Binding | **Edit binding**        | Changes the binding                                                                                |
+| Binding | **Remove binding**      | Removes the quantity from the rate                                                                 |
+
+**New Version**, **Add Rate** and the editing actions don't appear on shared tariffs your organisation can't edit.
 
 After you change a confirmed tariff's rates, UMS offers **Re-check affected validation runs**, because runs already priced with the tariff still use the old rates. Click **Later** to skip it.
 
