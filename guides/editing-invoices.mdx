@@ -71,6 +71,15 @@ The **More** menu beside **Reverse** and **Adjust** has more corrections:
 
 Deleting the invoice (from the **Danger zone**) removes it and everything derived from it.
 
+### Correct one connection's charges
+
+To correct a single connection rather than the whole invoice, open **Line items** › **By connection** and click the **Correction actions** icon on the connection's row:
+
+- **Reverse Line** nets that connection's charges to zero. Other lines on the invoice are unaffected.
+- **Adjust Line** applies a signed adjustment to just that connection. Enter a negative amount for a credit or a positive amount for an extra charge, and pick a **Reason**.
+- **Mark as rebill** marks the record as replacing an earlier bill for the same period. Pick the original from the same connection and retail account; its charges are netted off so only this bill is paid.
+- **Recompute from lines** sets the record's current charges and tax to what its line items add up to. A preview shows the before and after amounts, including the invoice's outstanding balance.
+
 ## Re-run validation
 
 After fixing an invoice, click **Validate this invoice** in the header, then **Run validation**. Check the result on the **Review** tab. See [Working the validation queue](/guides/invoice-validation).

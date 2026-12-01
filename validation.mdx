@@ -38,7 +38,7 @@ Click a run to open its review panel beside the queue. It shows the status, whet
 | Action | What it does |
 | --- | --- |
 | **Accept variance** | Accepts the run as billed. Tick **Record the variance as justifiable so validation learns from it** to teach validation. |
-| **Fix tariff** | Opens the tariff to correct. When the run uses several tariff groups, a menu asks which one; shared groups are marked **shared** and can't be picked. Disabled when you can't edit any of them. |
+| **Fix tariff** | Opens the **Fix tariff** drawer (see below). When the run uses several tariff groups, a menu asks which one; shared groups are marked **shared** and can't be picked. Disabled when you can't edit any of them. If the run has no tariff group, it opens the invoice's **Review** tab instead. |
 | **Hold payment** / **Release payment** | Holds the invoice out of payment files, or releases it. |
 | **Record billing error** | Records the variance as a billing error to dispute. Shown on failed or needs-review runs. |
 | **Re-run validation** | Runs validation again. |
@@ -46,10 +46,19 @@ Click a run to open its review panel beside the queue. It shows the status, whet
 
 Below the outcomes, the panel lists the billing errors already recorded on the invoice, each as a card with its next step.
 
+#### Fix tariff drawer
+
+The drawer lists the tariff's rates with **Billed**, **Derived** and **Corrected** values, and says whether the rates are confirmed. Change a rate in **Corrected**, then:
+
+- **Preview** prices this invoice with your edits and shows the status and variance before and after. Nothing is saved.
+- **Confirm and re-run** confirms the rates, saving any edits, and re-runs validation. You can use it without editing to confirm the rates as they are.
+- **Save without confirming** saves your edits but leaves the rates unconfirmed. It needs at least one edit.
+- **Open the full tariff** opens the tariff's own page.
+
 ### Actions
 
-- Select rows for **Accept selected**, **Re-run selected** or **Hold selected**. Each asks you to confirm.
-- **Run validation for these invoices** (header icon): re-runs every invoice the current view and filters match.
+- Select rows for **Accept selected**, **Re-run selected** or **Hold selected**. Accept and re-run ask you to confirm; hold applies straight away.
+- **Run validation for these invoices** (header icon): re-runs the invoices the current view and filters match, after you confirm. It queues at most 200 at a time, and the confirmation says so when more match.
 - **Billing errors** (header button): opens the billing errors tracker. See [Invoice exceptions](/invoice-exceptions#billing-errors).
 - **Keyboard shortcuts** (header icon): <kbd>j</kbd>/<kbd>k</kbd> to step through runs, <kbd>a</kbd> to accept, <kbd>f</kbd> to fix the tariff, <kbd>h</kbd> to hold or release, <kbd>r</kbd> to re-run, <kbd>Esc</kbd> to close the panel and <kbd>?</kbd> for the full list.
 

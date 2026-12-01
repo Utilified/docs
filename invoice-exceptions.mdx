@@ -19,7 +19,7 @@ The **Exceptions** strip counts open exceptions, the accounts they span and the 
 | **All** | Every type except legacy reviews. |
 | **Gaps** | Missing invoices for a period. |
 | **Variance** | Validation variances. |
-| **No match** | No retail account or connection match, or a low-confidence match. |
+| **No match** | No retail account or connection match, or a low-confidence retail account match. Low-confidence connection matches show only under **All**. |
 | **Duplicate** | Suspected duplicates. |
 | **Low confidence** | Low-confidence extraction. |
 | **Over threshold** | Amounts over your threshold. |
@@ -28,17 +28,25 @@ The **Exceptions** strip counts open exceptions, the accounts they span and the 
 
 You can also filter by **Root account** and **Connection**, and use **Group by** to group by **Retail account**, **Supplier**, **Client organisation**, **Age bucket** or **Billing month**. Once you group, **Sort by** orders the groups: **Count (high to low)**, **Count (low to high)**, **Oldest first** or **Label A → Z**. The **Views** rail on the left holds saved views, and below them the suppliers with the most open gaps. Click a supplier to scope the queue to it.
 
-Columns are **Exception**, **Type**, **Why queued**, **Age** and **Severity** (**Info**, **Warning** or **Blocker**).
+The full queue shows **Type**, **Why queued**, **Age** and **Severity** (**Info**, **Warning** or **Blocker**). While an exception is open beside the queue, the list narrows to a single **Exception** column.
+
+### Age and snoozed
+
+The age chips beside the filters count open exceptions by age: **Critical (60d+)**, **Amber (30–60)** and **Recent (&lt;30)**. Click one to show only that age band, and click it again to clear it. **Snoozed** counts snoozed exceptions; click it to include them in the queue.
+
+### Convert lines to ex-GST
+
+When invoices have open exceptions for lines read with GST included while a GST line also stands, **Convert lines to ex-GST** appears beside the filters with the number of invoices. It covers the open exceptions of that kind, whatever filters you've set. The dialog lists each invoice's line total and its ex-GST total. Click **Convert** (it shows the number of invoices) to convert them. Charges, GST and the amount payable don't change, and validation is re-queued. Any invoice that can't be converted stays in the list with the reason.
 
 ### Resolving an exception
 
 Click a row to open it beside the queue. The detail shows why it was queued and a layout for that type, with the resolve buttons at the bottom. The buttons depend on the type, for example **Accept**, **Dismiss**, **Merge**, **Upload invoice**, **Not expected**, **Snooze**, **Correct tariff**, **Dispute** or **Post to ledger**. **Dismiss** means the check is never raised on that invoice again.
 
-Hover a row for quick actions: **Upload**, **Not expected**, **Snooze**, **Acknowledge** and **Dismiss**. **Not expected** asks for a reason (**Account paused**, **One-off skip** or **Manual override**). **Snooze** asks how long (**1 week**, **2 weeks**, **Next month** or a date you pick).
+In the full queue, hover a row for quick actions: **Upload**, **Not expected**, **Snooze**, **Acknowledge** and **Dismiss**. **Not expected** asks for a reason (**Account paused**, **One-off skip** or **Manual override**). **Snooze** asks how long (**1 week**, **2 weeks**, **Next month** or a date you pick).
 
 **Upload** opens the **Uploads** tab scoped to the gap's retail account and period. Uploading the missing invoice closes the gap.
 
-Press <kbd>?</kbd> to open the **Keyboard shortcuts** sheet.
+Press <kbd>?</kbd>, or click **Keyboard shortcuts** in the header, to open the shortcuts sheet.
 
 ### Header actions
 
