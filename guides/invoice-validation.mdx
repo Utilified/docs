@@ -26,7 +26,7 @@ To validate a single invoice:
   **Validate this invoice** only appears if you can update validation.
 </Note>
 
-To re-run a whole set, open **Invoices** › **Validations**, narrow the queue to the invoices you want, and click **Run validation for these invoices**.
+To re-run a whole set, open **Invoices** › **Validations**, narrow the queue to the invoices you want, and click **Run validation for these invoices**. Confirm to queue them. It queues at most 200 at a time.
 
 ## Clear the queue
 
@@ -42,7 +42,7 @@ To re-run a whole set, open **Invoices** › **Validations**, narrow the queue t
   </Step>
   <Step title="Decide the outcome">
     - **Accept variance** if the charge is right. Tick **Record the variance as justifiable so validation learns from it** when the variance is legitimate.
-    - **Fix tariff** if the expected price was wrong, then **Re-run validation**.
+    - **Fix tariff** if the expected price was wrong. Correct the rate in the drawer, check the effect with **Preview**, then click **Confirm and re-run**.
     - **Hold payment** if the bill must not be paid yet.
     - **Record billing error** if the retailer overcharged or undercharged. See [Dispute a billing error](#dispute-a-billing-error).
   </Step>
@@ -51,11 +51,11 @@ To re-run a whole set, open **Invoices** › **Validations**, narrow the queue t
   </Step>
 </Steps>
 
-Clear **Awaiting tariff confirmation** the same way: check the tariff with **Fix tariff**, then re-run.
+Clear **Awaiting tariff confirmation** the same way: open **Fix tariff**, check the rates, and click **Confirm and re-run**.
 
 ### Bulk actions
 
-Select several rows and choose **Accept selected**, **Re-run selected** or **Hold selected**. Each asks you to confirm, and a banner reports what succeeded.
+Select several rows and choose **Accept selected**, **Re-run selected** or **Hold selected**. Accept and re-run ask you to confirm first; hold applies straight away. A message reports how many succeeded. If any failed, a banner stays above the queue; click **Show what failed** to see why.
 
 ## Dispute a billing error
 

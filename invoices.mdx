@@ -28,7 +28,7 @@ All six tabs need the Invoices permission.
   ![UMS Invoices list showing invoices in a data grid](/images/invoices/invoices-list.png)
 </Frame>
 
-The **Invoices** tab lists every invoice. The invoice number links to the invoice's detail page, and the **See Details** row action opens it too. Visible columns include **Supplier Account**, **Supplier**, **Account**, **Issued**, **Due**, **Charges**, **Tax**, **Previous Balance**, **Starting Balance**, **Payments**, **Other Charges Credits**, **Amount Due** and **Tags**. **Custom Fields** is hidden by default; add it from the column picker.
+The **Invoices** tab lists every invoice. The invoice number links to the invoice's detail page, and the **See Details** row action opens it too. Visible columns include **Invoice Number**, **Supplier Account**, **Supplier**, **Account**, **Issued**, **Due**, **Charges**, **Tax**, **Previous Balance**, **Starting Balance**, **Payments**, **Other Charges Credits**, **Amount Due** and **Tags**. **Custom Fields** is hidden by default; add it from the column picker.
 
 ### Views
 
@@ -67,7 +67,7 @@ The **Uploads** tab is where you upload invoice files and follow their extractio
   </Step>
 </Steps>
 
-On the [free trial](/getting-started/free-trial), if you open **Uploads** without coming from a client, UMS asks which client the bills are for before you can add files. Pick one in **Client**, or add a new client there and it's selected once saved. The sample client isn't offered, because it's read-only.
+On the [free trial](/getting-started/free-trial), UMS asks which client the bills are for before you can add files, unless you came from a billing gap's upload link. Pick one in **Client**, or click **Add client** to create one; it's selected once saved. The sample client isn't offered, because it's read-only.
 
 Other header actions:
 
@@ -90,7 +90,9 @@ The **Upload queue** strip shows **Success (24h)**, **Auto-pilot**, **In queue**
 
 Row actions are **View details** (opens the upload's detail page), **View invoice** (opens the invoice it created) and **Retry** (for failed or in-review uploads). To retry several at once, select them and click **Retry selected**. Uploads without an extraction record, such as CSV imports, are skipped.
 
-Upload statuses: **In progress**, **Importing**, **Needs review**, **Duplicate**, **Failed**, **Passed**, **Success**, **Excluded** and **Merged**.
+Upload statuses: **In progress**, **Importing**, **Needs review**, **Duplicate**, **Failed**, **Passed**, **Success**, **Excluded**, **Merged** and **Plan limit reached**.
+
+**Plan limit reached** means your organisation's plan didn't allow the file to be extracted. If you can change the plan, the row shows an **Upgrade** button; otherwise it reads *Ask your organisation admin to upgrade.* After upgrading, retry the upload to extract it.
 
 ### Upload detail
 
@@ -109,6 +111,8 @@ Header actions depend on the record's state:
 
 | Action | When it shows |
 | --- | --- |
+| **Upgrade** | The plan limit was reached. Disabled if you can't change the plan. |
+| **Retry processing (after upgrading)** | A directly uploaded file that reached the plan limit. Extracts it once you've upgraded. |
 | **Migrate to UMS** | Extraction has produced data. Creates the invoices. |
 | **Reprocess from inbox** | The file came from an email and isn't processing. Re-runs the whole email pipeline. Asks you to confirm, because it deletes the existing import records and OCR data. |
 | **Retry processing from scratch** | A directly uploaded file that failed or is in review. |
@@ -148,7 +152,7 @@ The page title is `Invoice #` and the invoice number. The supplier and account n
 
 | Tab | What it shows |
 | --- | --- |
-| **Overview** | Key figures, **Details**, **Payment files**, **Connection records**, **Tags & custom fields**, **Source documents**, **Corrections** (with the payment hold) and **Related**. |
+| **Overview** | Key figures, **Details**, **Payment files**, **Connection records**, **Tags & custom fields**, **Source documents**, **Corrections** (with the payment hold), **Related** and, when the invoice has a retail account, **Retail account ledger**. |
 | **Line items** | Line items. Switch between **All lines** and **By connection**. See [Editing invoices](/guides/editing-invoices). |
 | **Ledger** | The invoice's place in the retail account ledger: payments, adjustments and ledger rows to date. |
 | **Review** | The validation workspace: each line beside its finding, an **Exceptions** section, and a **Validation runs** link to the full run. The tab badge counts unresolved errors. |
@@ -164,7 +168,7 @@ The **Corrections** card on **Overview** reverses or adjusts the invoice and hol
 | Action | When it shows |
 | --- | --- |
 | **Show source document side-by-side** | The invoice has a source document and the window is at least 1400px wide. Docks the PDF beside the tabs and remembers your choice. |
-| **Validate this invoice** | You can update validation. Opens **Run validation**, **Re-run with Joule detectors** and **Tariff review from this invoice**. |
+| **Validate this invoice** | You can update validation. Opens **Run validation** and **Re-run with Joule detectors**. When the invoice has a retail account, it also offers **Tariff review for this account**, which starts a new scenario set up to review that account's tariffs. |
 | **Match Retail Accounts** | The invoice has no retail account. |
 | **Extract Quantity** | No line item has quantities yet. |
 | **Duplicate this invoice into a new draft** | Always. Opens a pre-filled create form without the invoice number, dated today. |

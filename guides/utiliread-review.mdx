@@ -13,11 +13,11 @@ ums_routes: ["/invoices/uploads", "/invoices/uploads/[id]"]
 
 When UtiliRead reads an uploaded document but isn't fully confident about one or more extracted fields, it flags the record for manual review instead of creating an invoice straight away. This guide walks through reviewing those records, resolving the flagged fields, and turning an approved extraction into a UMS invoice.
 
-Extraction records appear under **Invoices** › **Uploads** (see [Invoices](/invoices)). Records that arrive by email are triaged first in the [Inbox](/inbox); once an extraction becomes an invoice, it flows into [Invoice Validation](/validation).
+Extraction records appear under **Invoices** › **Uploads** (see [Invoices](/invoices)). Records that arrive by email are triaged first in the [Inbox](/inbox); once an extraction becomes an invoice, it flows into [Validation](/validation).
 
 ## Where review fits
 
-A UtiliRead record moves from **Queued** to **In progress** to **Success**, or to **Failed** if processing breaks. When extraction succeeds but confidence is low on key fields, the record lands in **Needs review** and waits for a person.
+A UtiliRead record moves from **Queued** to **In progress** to **Success**, or to **Failed** if processing breaks. When extraction succeeds but confidence is low on key fields, the record lands in **Needs review** and waits for a person. A record can also show **Duplicate**, or **Plan limit reached** when your organisation's plan didn't allow it to be extracted (see [Upload queue](/invoices#upload-queue)).
 
 <Note>
   Only records in **Needs review** (or with a past review) show a **Review** tab. A **Success** record needs no field resolution, so you can migrate it directly.
