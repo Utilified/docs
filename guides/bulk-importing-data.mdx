@@ -156,9 +156,9 @@ The required minimum per row is `account_name`, `connection_identifier`, `retail
 Back on the **History** tab, each import has a row menu:
 
 - **Download**: the original file you uploaded.
-- **Exceptions**: a CSV of the rows that failed, with the reason for each.
+- **Exceptions**: prepares a CSV of the rows that failed, with the reason for each, and shows a download link in a pop-up message at the bottom left of the screen.
 - **Result Data**: a CSV with every row's outcome.
-- **Refresh**: re-checks the status of an import in progress.
+- **Refresh**: re-runs the whole import, clearing its counts and exceptions. It starts straight away with no confirmation, and for some import types, such as **Retail Account Ledger Upload**, rows that already imported may be added again, so use it only on an import that failed or is stuck.
 
 <Note>
   Invalid files are skipped during upload rather than blocking the rest. Review the **Exceptions** report to see which rows were rejected and why, then fix and re-import just those rows.

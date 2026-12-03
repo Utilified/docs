@@ -44,7 +44,7 @@ Open a group to see its tabs:
 | **Overview** | The group's eligible invoices and the generate flow           |
 | **Invoices** | Invoices already batched on this group's payment files. Invoices the group is eligible to pay show on **Coverage** until a file batches them |
 | **Files**    | Payment files generated from this group                       |
-| **Coverage** | Which invoices the group covers, with **Eligible**, **Batched**, **Blocked**, **Excluded** and **Paid** counts. Click any count except **Paid** to filter the list |
+| **Coverage** | Every unpaid invoice on this group's account, including invoices issued outside the current run window, with **Eligible**, **Batched**, **Blocked**, **Excluded** and **Paid** counts. Click any count except **Paid** to filter the list |
 | **Settings** | Group configuration, including code assignments               |
 
 <Warning>
@@ -53,12 +53,12 @@ Open a group to see its tabs:
 
 ## Generating a payment file
 
+You can generate a file from a group or from the **Files** tab.
+
 <Steps>
   <Step title="Start the file">
-    On a group's **Overview** tab, click **Generate payment file**. You can also click **Generate payment file** on the **Files** tab.
-  </Step>
-  <Step title="Choose the options">
-    Select the **Payment Group**, the **File Format**, and how many days ahead to include under **Due within (days)**.
+    - **From a group**: on the group's **Overview** tab, choose a **Format** in the **Eligible invoices** panel, then click **Generate payment file** in the header. The file is generated straight away from the eligible invoices you've left ticked.
+    - **From the Files tab**: click **Generate payment file**. In the drawer, select the **Payment Group**, the **File Format**, and how many days ahead to include under **Due within (days)**.
   </Step>
   <Step title="Review and approve">
     Open the file to check it, then submit it for approval. Approvers see it under **Your approvals**.
@@ -73,7 +73,7 @@ Each payment file has four tabs: **Overview**, **Line items**, **Review** and **
 
 | Status                         | Meaning                                         |
 | ------------------------------ | ----------------------------------------------- |
-| **Created**                    | The file exists but has no invoices yet         |
+| **Created**                    | The file exists but hasn't been processed yet   |
 | **Invoices linked**            | Invoices have been added to the file            |
 | **Processed**                  | The file has been processed                     |
 | **Review raised**              | A review has been raised on the file            |

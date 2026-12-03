@@ -5,6 +5,7 @@ ums_routes:
   - "/import"
   - "/import/history"
   - "/import/new"
+  - "/import/batches/[id]"
 ---
 
 **Import** is where you bring large volumes of data into UMS at once. You upload files through the bulk upload wizard, or send them by email to trigger automatic imports. Every import is checked against a template before the data is committed, so you can catch errors before they reach your records.
@@ -75,9 +76,13 @@ Each row has a menu for reviewing the outcome:
 | Action          | What it does                                                                  |
 | --------------- | ----------------------------------------------------------------------------- |
 | **Download**    | Downloads the original file you uploaded                                      |
-| **Exceptions**  | Downloads a CSV of the rows that failed, each with its error type and message |
+| **Exceptions**  | Prepares a CSV of the rows that failed (**Row Number**, **Type**, **Message**, **Record**) and shows a download link in a pop-up message at the bottom left of the screen |
 | **Result Data** | Downloads a CSV with every row's outcome and any failure reason               |
-| **Refresh**     | Re-checks the status of an import in progress                                 |
+| **Refresh**     | Re-runs the whole import: clears its counts and exceptions and processes the file again |
+
+<Warning>
+  **Refresh** starts straight away, with no confirmation. It isn't available while an import is **Validating** or **Ready to review**. Because it processes the whole file again, rows that already imported may be added a second time for some import types, such as **Retail Account Ledger Upload**. Use it only on an import that failed or is stuck.
+</Warning>
 
 <Note>
   Invalid rows are reported, not silently dropped. Use **Exceptions** to see which rows were rejected and why, fix them, then import just those rows again.
