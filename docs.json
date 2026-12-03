@@ -53,8 +53,7 @@
           "meters",
           "tariffs",
           "data-feeds",
-          "solar-systems",
-          "solar-watch",
+          "solar",
           {
             "group": "Portfolio guides",
             "pages": [
@@ -176,6 +175,14 @@
     {
       "source": "/guides/running-brokerage-calculations",
       "destination": "/guides/brokerage-revenue-and-invoicing"
+    },
+    {
+      "source": "/solar-watch",
+      "destination": "/solar"
+    },
+    {
+      "source": "/solar-systems",
+      "destination": "/solar"
     }
   ],
   "logo": {
