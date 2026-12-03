@@ -31,6 +31,8 @@ The view switch above the grid filters the list:
 | **Expired**      | Agreements with status Expired                     |
 | **Draft**        | Agreements with status Draft                       |
 
+Every view hides archived agreements by default. Clear the filter in the grid to include them.
+
 | Column            | Description                                            |
 | ----------------- | ------------------------------------------------------ |
 | **Agreement**     | The agreement name. Click it to open the agreement     |
@@ -62,13 +64,15 @@ The grid shows each connection's **Stage**, account, connection, agreement, type
 
 | Stage          | Reached when                                                   |
 | -------------- | -------------------------------------------------------------- |
-| **Unsigned**   | No milestone yet: the agreement has no execution date          |
+| **Unsigned**   | No milestone reached yet                                       |
 | **Signed**     | The agreement's execution date is recorded                     |
 | **Submitted**  | A submitted date is recorded on the agreement connection       |
 | **Started**    | The connection's start date has passed                         |
 | **In service** | Metering: an in-service date is recorded. Retail: an invoice shows the supply is in service |
 | **Data**       | Meter data is arriving (metering agreements only)              |
 | **Live**       | The first brokerage revenue is recorded                        |
+
+A connection shows the furthest stage it has reached, even when an earlier milestone has no date. For example, a connection whose start date has passed shows **Started** even if the agreement has no execution date.
 
 A connection is flagged **Overdue** when it misses one of these rules: not submitted by 14 days before start, not in service 60 days after start, no data 30 days after in service (metering), or no brokerage revenue 60 days after data or in service.
 
@@ -90,7 +94,7 @@ UMS calculates an agreement's status from its dates. An operator can pin a statu
 | ------------- | -------------------------------------------------------- |
 | **Draft**     | No start, end or execution date recorded                 |
 | **Upcoming**  | The start date is in the future                          |
-| **Active**    | Inside the contract period                               |
+| **Active**    | Inside the contract period, or the agreement has an execution date and its dates don't make it upcoming or expired |
 | **Expired**   | The end date has passed                                  |
 | **Blocked**   | Pinned by an operator: something is stopping the contract |
 | **Cancelled** | Pinned by an operator: the contract was cancelled        |
@@ -104,7 +108,7 @@ Open an agreement to see its **Overview**, **Connections**, **Tariffs**, **Broke
 | **Extract from contract**         | Upload a signed contract or offer. Joule proposes a tariff for you to review before anything is created |
 | **New tariff**                    | Creates a tariff for this agreement. Shows on the **Tariffs** tab only |
 | **New Retail Account**            | Creates a retail account pre-filled from the agreement               |
-| **Add Document**                  | Attaches a document to the agreement                                 |
+| **Upload documents**              | Switches to the **Overview** tab and opens the file picker to attach documents to the agreement |
 | **Add a Connection**              | Links one connection to the agreement                                |
 | **Bulk Add Connections**          | Links many connections at once                                       |
 | **Merge Into This Agreement**     | Merges other agreements into this one                                |

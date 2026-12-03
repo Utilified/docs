@@ -57,9 +57,9 @@ The grid also shows whether invoice validation and gap checks are switched on fo
 | ---------------------------- | ------------------------------------------------------------- |
 | **New Retail Account**       | Opens a drawer to create a retail account                     |
 | **Update from CSV**          | Bulk-updates existing retail accounts from a spreadsheet      |
-| **Generate Retail Accounts** | Generates retail accounts for agreement connections on retail agreements that have none. New accounts start as **Draft** |
+| **Generate Retail Accounts** | Generates retail accounts for agreement connections on retail agreements that have none and start no later than 30 days from today. If an unlinked retail account already exists, UMS links it instead of creating a new one. New accounts start as **Drafted** on the **Review** step, where you can change the status |
 | **Merge Retail Accounts**    | Combines duplicate accounts (see below)                       |
-| **Merge Recommendations**    | Reviews system-suggested merges of likely duplicates          |
+| **Merge Recommendations**    | Lists accounts with the **Activation pending** status alongside any previous account UMS finds on the same connection. Tick **Merge** or **Close Previous** on each row, then click **Process Changes** |
 
 ### Creating a retail account
 
@@ -68,7 +68,7 @@ Click **New Retail Account** to open the drawer. Enter the retailer's account re
 Set validation, billing and payment file settings, such as match tolerance, expected billing frequency and payment terms, on the detail page's **Settings** tab. Switch gap checks on or off on its **Validation** tab.
 
 <Note>
-  A retail account links one connection to one retailer reference. When a connection transfers between retailers, a new retail account is created and the old one is closed, which keeps a full billing history per retailer.
+  A retail account links one connection to one retailer reference. When a connection transfers between retailers, keep a separate retail account per retailer so each keeps its own billing history: activate the new account (which closes the old one), close the old account yourself, or use **Close Previous** in **Merge Recommendations**.
 </Note>
 
 ## Statuses
@@ -114,7 +114,7 @@ The **Scenarios** card lists tariff-review [scenarios](/scenarios) for the accou
 | **Close account**                  | Closes the account on a date you choose. Hidden when it is already inactive  |
 | **Tender this**                    | Opens **Ready to tender** in the Utilified tender product in a new tab, with the account's connection selected. Only shown when your organisation runs energy tenders as a broker |
 
-Activating an account also closes any other active or pending accounts on the connection. Tick **Mark as Pending** to close those as **Deactivation pending** instead of **Inactive**. When closing, tick **Mark as Pending** to close this account as **Deactivation pending**.
+Activating an account also closes the other **Active**, **Activation pending**, **Deactivation pending**, **Suggested** and **Draft** accounts on the connection. Accounts whose open date is in the future are left as they are. Tick **Mark as Pending** to close those as **Deactivation pending** instead of **Inactive**. When closing, tick **Mark as Pending** to close this account as **Deactivation pending**.
 
 ## Merging retail accounts
 
@@ -136,7 +136,7 @@ When duplicate retail accounts exist for the same connection, merge them into a 
 </Steps>
 
 <Tip>
-  Use **Merge Recommendations** to let UMS surface likely duplicates instead of finding them by hand.
+  When a new account is **Activation pending**, use **Merge Recommendations** to see the previous account UMS finds on the same connection and merge or close it.
 </Tip>
 
 ## Related

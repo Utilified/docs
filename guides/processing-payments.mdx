@@ -72,7 +72,7 @@ Templates include **Xero Bills CSV**, **MYOB Service Purchases**, **NetSuite Ven
   <Step title="Check the eligible invoices">
     The **Eligible invoices** panel lists what this run will pay. Untick rows to leave them out of this run only; they stay eligible for future runs. If you ticked any blocked invoices to pay anyway, enter a reason for the override.
 
-    Click **What's excluded?** to open the group's **Coverage** tab, which shows every invoice the group is not paying and why. From there you can exclude an invoice from all future runs, or put it back in scope.
+    Click **What's excluded?** to open the group's **Coverage** tab. It lists every unpaid invoice on the group's account, including the eligible and batched ones, with the reason any invoice isn't being paid. From there you can exclude an invoice from all future runs, or put it back in scope. Excluding and including need permission to edit invoices.
   </Step>
 
   <Step title="Generate the file">
@@ -95,18 +95,18 @@ Templates include **Xero Bills CSV**, **MYOB Service Purchases**, **NetSuite Ven
 
 <Steps>
   <Step title="Open the file">
-    Open the new file from the **Files** tab. If its content is missing, click **Generate File Content**. Use **Refresh Content** to re-render a processed file after an underlying invoice changes; it doesn't change the status.
+    Open the new file from the **Files** tab. A **Created** file shows **Process**, and an **Invoices linked** file shows **Resume Processing**: click it to generate the file content and move the file to **Processed**. If a later file's content is missing, click **Generate File Content**; it's disabled once approval has started. Use **Refresh Content** to re-render a **Processed** or **Release ready** file after an underlying invoice changes; it doesn't change the status.
   </Step>
 
   <Step title="Submit for approval">
-    From **Processed** or **Release ready**, click **Submit for Approval**. To have the file checked first, click **Raise for Review**, then **Start Review**, **Mark Review Successful** and **Release for Approval**.
+    From **Processed** or **Release ready**, click **Submit for Approval**. To have the file checked first, click **Raise for Review** (shown only on **Processed** files), then **Start Review**, **Mark Review Successful** and **Release for Approval**. **Release for Approval** moves the file to **Release ready**; then click **Submit for Approval**.
   </Step>
 
   <Step title="Approve">
     The approver clicks **Approve** and can add a comment. Approvers also see the file under **Your approvals** on the Payments **Overview** tab.
 
     <Warning>
-      If the file total exceeds the group's dual-approval threshold, click **Escalate to Secondary Approval**. The secondary approver clicks **Grant Secondary Approval**, then the primary approver clicks **Final Approve**. Each approval records the approver and time.
+      If the file total exceeds the group's dual-approval threshold, or it's an ABA file in which a payee's bank details changed recently (whatever the amount), click **Escalate to Secondary Approval**. The secondary approver clicks **Grant Secondary Approval**, then the primary approver clicks **Final Approve**. Each approval records the approver and time.
     </Warning>
 
     {/* screenshot-stale */}
@@ -128,7 +128,7 @@ Templates include **Xero Bills CSV**, **MYOB Service Purchases**, **NetSuite Ven
   </Step>
 </Steps>
 
-**Hold** puts a file on hold at any point before payment; **Release Hold** returns it. While a file is unreleased, **Regenerate** rebuilds it and **Delete file** removes it.
+**Hold** puts a file on hold at any point before it's sent; **Release Hold** returns it. While a file is unreleased (**Created**, **Invoices linked**, **Processed**, **Review raised** or **On hold**) and has never been approved, sent or rejected, **Regenerate** rebuilds it and **Delete file** removes it. A held file can't be rebuilt or deleted once it has been submitted for approval.
 
 ## In-credit invoices and regeneration
 
