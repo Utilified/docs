@@ -50,7 +50,7 @@ The header shows the site name, a link to its account, the address, and a status
 
 | Tab             | Segments                                                                    | What it shows                                                        |
 | --------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| **Overview**    | None                                                                        | The site's active connections and a **Location** panel with a map     |
+| **Overview**    | None                                                                        | The site's active connections, a **Location** panel with a map and, for a site with solar, a **Solar** card with the last complete day's [energy flow](/solar#energy-flow-on-sites-and-accounts) |
 | **Connections** | None                                                                        | Every [connection](/connections) linked to the site                   |
 | **Usage**       | **Site data**, **Consumption**, **Usage analytics**, **Solar**, **Energy assets** | Site data records, consumption, analytics and installed equipment |
 | **Opportunities** | None                                                                      | A **Checklist** of what the site needs before a solar and battery study, with inline fixes such as **Set location**, **Pick a tariff**, **Detect roof** and **Import interval data**; the site's **Roof and ground areas**; and its **Studies**. Shown when you can view modelling. See [Scenarios](/scenarios). |
@@ -70,7 +70,9 @@ On the **Overview** tab, a banner appears when a network outage affects the site
 | **Solar**           | Solar generation for the site                                                    | The feature is enabled for your organisation and you have analytics access |
 | **Energy assets**   | Equipment installed at the site (see [Energy assets](#energy-assets))            | You have modelling access                          |
 
-The **Solar** segment starts with a card for each monitored system at the site, when [Solar systems](/solar-systems) is enabled for your organisation. Each card shows the system's status, capacity, provider, output now (with the time of the latest reading), generation today and the **Bills**, **Grid data** and **Solar data** chips. With modelling access, cards also show the inverter, ownership and evidence level. Below the cards, choose a period: **Today**, **12 months**, **3 months** or **30 days**. **Today** shows the day so far and its half-hourly profile only.
+The **Solar** segment shows the site's whole solar balance. It opens on **3 days**: the [energy flow](/solar#energy-flow-on-sites-and-accounts) beside a half-hourly chart of the last 3 days, then the site's energy balance and savings over 12 months. Use the arrows to step a day at a time, and click a half-hour to show it in the flow. Choose another period: **Today**, **12 months**, **3 months** or **30 days**. **Today** shows the day so far and its half-hourly profile only.
+
+Below the charts is a card for each monitored system at the site. Each card shows the system's status, capacity, provider, output now (with the time of the latest reading), generation today and the **Bills**, **Grid data** and **Solar data** chips, and links to the system's page on [Solar](/solar#system-page). With modelling access, cards also show the inverter, ownership and evidence level.
 
 ### Header actions
 

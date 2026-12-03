@@ -1,0 +1,200 @@
+---
+title: "Solar"
+description: "See every monitored solar system in one place: its health, output and how it compares with expected, then open a system to see where its energy went and what it saved."
+ums_routes:
+  - "/solar"
+  - "/solar/[connectionId]"
+---
+
+Solar brings every solar system UMS monitors into one list, whatever the inverter brand. It shows which systems need attention, what each is producing and how that compares with what it should produce. Open a system to see where its energy went, how it's performing and what it saved the site.
+
+Find it in the sidebar under **Portfolio** › **Solar**.
+
+<Note>
+  **Solar** needs access to analytics. Without it the page says **Solar isn’t enabled for you**.
+
+  Health findings come from a nightly scan that compares each system's output with what it should have produced and, where there are enough, with nearby systems. You see them when you have access to the Utilities module and the scan is included in your plan. Without them, the page shows each system's data and output, with no **Vs expected** figures, no **Needs attention** or **Snoozed** tabs, and no findings.
+</Note>
+
+## The fleet
+
+### Summary tiles
+
+The tiles above the list cover every system you can see, whatever tab or filter you choose.
+
+| Tile                      | Description                                                                 |
+| ------------------------- | --------------------------------------------------------------------------- |
+| **Systems**               | How many systems you monitor, with their combined size in kWp               |
+| **Today**                 | Generation so far today, on each site's local day                           |
+| **Last 30 days**          | Generation over the last 30 days, with the fleet's specific yield in kWh/kWp |
+| **Vs expected**           | Output as a share of expected, weighted by system size, over completed days only. The caption says how many systems were scored |
+| **Needs attention**       | How many systems are underperforming or not reporting. Click either count to filter the list to it |
+| **Est. saved this month** | Savings so far this month, estimated and ex GST. The caption says how many sites were priced |
+
+**Vs expected** and **Needs attention** need health findings. **Est. saved this month** is shown only to users who can see the whole organisation. Users limited to assigned accounts don't see it.
+
+Click **Generation, last 30 days** below the tiles to show the fleet's daily generation. A day some systems missed says how many reported.
+
+### Tabs
+
+| Tab                 | What it shows                                                         |
+| ------------------- | --------------------------------------------------------------------- |
+| **Needs attention** | Systems that are underperforming or not reporting, and not snoozed. It opens by default when it has any |
+| **All systems**     | Every system you can see                                              |
+| **Snoozed**         | Systems someone has snoozed                                           |
+
+Each tab shows its count. **Needs attention** and **Snoozed** need health findings.
+
+### The list
+
+Systems are listed worst first: by health, then the furthest below expected, then the largest. Click a system's name to open its [system page](#system-page), or the site to open the site.
+
+| Column                    | Description                                                                 |
+| ------------------------- | --------------------------------------------------------------------------- |
+| **System**                | The plant's name in the inverter provider's portal, or the feed's name when the provider gives none |
+| **Site**                  | The site the system is at                                                   |
+| **kWp**                   | The system's size, or **Not set**                                           |
+| **Health**                | The system's health (see below)                                             |
+| **30 days**               | A sparkline of daily generation over the last 30 days. Hover over a day for its kWh and kWh/kWp |
+| **Vs expected**           | Output as a share of expected over the completed days the nightly scan scored. Hover to see what expected is based on |
+| **Today**                 | Generation so far today                                                     |
+| **Est. saved this month** | The month's savings so far for the system's grid connection, estimated and ex GST. Shown only to users who can see the whole organisation. A dash's tooltip says why there's no figure |
+| **Latest output**         | Average output over the latest reading, with the time it was taken, for example `31 kW as of 2:30 pm` |
+| **Data**                  | An icon when the site is missing bills, grid data or solar data. Hover over it for the detail |
+
+**Provider**, **Specific yield (30d)**, **Last 30 days**, **Flagged since** and **Finding** are hidden by default. **Finding** shows on the **Needs attention** tab. Show any of them from the column menu.
+
+A dash means there's no data for that figure. It never stands for zero. A day with no reading is a gap in the sparkline, not a zero.
+
+<Info>
+  **Latest output** is the latest reading, not a reading taken as you look. Inverter feeds report every 5 to 30 minutes, and some send only the previous day's data, so their **Latest output** and **Today** stay empty.
+</Info>
+
+### Health
+
+Each system shows one **Health** chip. When more than one applies, the first in this list wins.
+
+| Health                  | Meaning                                                                     |
+| ----------------------- | --------------------------------------------------------------------------- |
+| **Not reporting**       | The feed is in error, has stopped fetching, or has sent no readings since before yesterday |
+| **Underperforming**     | The nightly scan found the system producing less than expected             |
+| **No output yesterday** | The system reported yesterday but produced nothing                          |
+| **Awaiting data**       | The feed is set up but no readings have arrived yet                         |
+| **On track**            | None of the above. A second line says whether it's **Producing** or **Idle** now |
+
+Hover over the chip to see the scan's finding, such as `29% below expected over 14 days`, or why the system couldn't be scored, such as **System size unknown**.
+
+A snoozed system keeps its health. It shows a snooze icon with the date the snooze ends, and it leaves **Needs attention** until then.
+
+### Filtering
+
+- Choose a **Provider** to show one inverter brand.
+- Choose a **Health** to show systems with that health.
+- Use the search box to find a system or site by name.
+
+### Row preview
+
+Expand a row to preview the system without leaving the list. One row opens at a time.
+
+- A chart of the last 30 days' generation. Where the nightly scan scored a day, expected output is drawn against it.
+- The **Finding**, the **Basis** that expected output was worked out on (peer-adjusted against nearby systems, or modelled only) and the **Last note**.
+- The **Bills**, **Grid data** and **Solar data** chips (see [Data held](#data-held)).
+- **Open system**, which opens the system page.
+
+## System page
+
+The system page shows one system in full. Open it from the system's name in the list, from **Open system** in a row preview, or from the system's card in a site's **Solar** view. **Back** returns you to where you came from.
+
+The header shows the system's name and health, with the time of its latest reading, then its site, size and provider.
+
+### Headline figures
+
+| Figure                    | Description                                                                 |
+| ------------------------- | --------------------------------------------------------------------------- |
+| **Output now**            | Average output over the latest reading, with the time it was taken          |
+| **Today**                 | Generation so far today                                                     |
+| **Vs expected (30 days)** | Output as a share of expected, and what expected is based on                |
+| **Performance ratio**     | Output against modelled output over completed months. Needs access to Modelling and a PV array declared in the site's [energy assets](/sites#energy-assets) |
+| **Self-consumption**      | How much of this month's solar the whole site used                          |
+| **Est. saved this month** | The whole site's savings so far this month, estimated and ex GST            |
+
+When a figure can't be worked out, it shows a dash and says why, for example **No grid interval data this month**.
+
+### Power
+
+The **Power** panel puts the energy flow beside a chart of the last 3 days in half-hours.
+
+The energy flow shows the system's **Solar**, the **Site** and the **Grid**, with the power on each path between them. It follows the half-hour you click on the chart. Before you click one, it shows the latest half-hour with generation. Moving dots show the direction of each flow. With reduced motion turned on in your device settings, they're replaced by arrows.
+
+The chart shows:
+
+- **Self-consumed (site)** and **Exported (site)**, stacked. Together they make up the site's generation.
+- **Grid import (site)**, as a line.
+- **Typical**, a dashed line: the system's usual output for each half-hour over its recent days. It isn't a forecast.
+
+Self-consumed, exported and grid import are the whole site's figures. Generation and **Typical** are this system's.
+
+Grid data usually arrives later than solar data. Where a half-hour has no grid reading, generation is drawn alone and the chart marks where grid data ends. The flow then shows solar only, with site and grid dashed. Click **Show last complete day** to see the flow for the last day with both, in kWh.
+
+Choose a **Range**:
+
+| Range         | What it shows                                                      |
+| ------------- | ------------------------------------------------------------------ |
+| **3 days**    | Half-hourly power, with the energy flow                            |
+| **7 days**    | Half-hourly power, with a slider to narrow the days shown          |
+| **30 days**   | Daily generation against expected                                  |
+| **12 months** | Monthly generation. Click a month to see its days                  |
+
+Use the arrows to step back or forward a day. Clicking a day in **30 days** or a month's days opens the 3 days around it.
+
+### Performance
+
+The **Performance** panel judges the system against what it should produce.
+
+- A one-sentence verdict from the nightly scan, for example `29% below peers since 14 Nov.`
+- The last 30 days' generation against expected. A shaded band runs from the point where the scan flags a system up to expected. Days below the band are tinted.
+- **Specific yield against the fleet**: this system's kWh per kWp over 30 days, against the middle half and median of your fleet. Use it to compare systems of different sizes.
+- With access to Modelling and a declared PV array, **Show monthly output and degradation** opens the array's monthly output against modelled output and its degradation.
+
+### Benefit to the site
+
+Two charts cover the last 12 months for the site as a whole: its grid connection's monthly energy balance and its monthly savings. Savings are estimated and ex GST. Lighter bars are estimated from invoices. Hover over a month to see how it was priced. The charts need grid interval data alongside the solar readings.
+
+### Data and follow-up
+
+The **Bills**, **Grid data** and **Solar data** chips show what UMS holds for the system's site (see [Data held](#data-held)).
+
+When the nightly scan has a finding for the system, you can also snooze it and add notes:
+
+- **Snooze** hides the system from **Needs attention** until a date. Pick **2 weeks**, **1 month** or **3 months**, or choose a date in **Snooze until** and click **Snooze**. The longest snooze is 180 days. A snoozed system shows **Unsnooze** instead.
+- **Notes** lists what others have found. Type in **Add a note** and click **Add note**.
+
+Snoozing and adding notes need permission to edit utilities. Without it, you see the snooze date and notes but not the controls.
+
+## Energy flow on sites and accounts
+
+The same energy flow appears elsewhere in UMS. It always shows a reading's time or a completed day, never a figure taken as you look.
+
+| Where                                  | What it shows                                                        |
+| -------------------------------------- | -------------------------------------------------------------------- |
+| A site's **Usage** tab, **Solar** view | The site's full flow beside its 3-day chart, then its benefit over 12 months, then a card for each system that links to its system page. **3 days** is the default period; you can also choose **Today**, **12 months**, **3 months** or **30 days**. See [Sites](/sites#usage-segments) |
+| A site's **Overview** tab              | A **Solar** card with the last complete day's flow in kWh: solar, site use and the grid, exported or imported. **View solar** opens the site's **Solar** view. Shown for sites with a monitored system, when you have access to analytics |
+| An account's **Overview** tab          | A **Solar** card with the flow summed over the account's sites with solar, for the last complete day they all have data for. When some sites' data stops earlier, it says how many sites are included, for example `3 of 4 sites, data to 1 Dec`. **View solar** opens the **Solar** page |
+
+In the customer portal, a site with solar shows a compact flow for the last whole day with grid data and a chart of the last 3 days in half-hours, when **Solar (opt-in)** is on. Portal users don't see health findings or **Vs expected**. See [Portal & custom domain](/settings/portal-domain).
+
+## Data held
+
+Three chips show what UMS holds for a system's site. Hover over or focus a chip to see the detail.
+
+| Chip           | Green                                      | Amber                               | Grey                            |
+| -------------- | ------------------------------------------ | ----------------------------------- | ------------------------------- |
+| **Bills**      | A bill for each of the last 12 months      | Bills for only some of those months | No bills, or no grid connection |
+| **Grid data**  | Grid interval data up to the last two days | The latest grid read is older       | No grid interval data           |
+| **Solar data** | A reading from yesterday or today, and the feed fetched in the last day | Readings or fetches are older | No generation data yet |
+
+## Related pages
+
+- [Data feeds](/data-feeds)
+- [Sites](/sites)
+- [Settings](/settings): connect an inverter portal under **Solar monitoring**
