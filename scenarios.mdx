@@ -1,6 +1,6 @@
 ---
 title: "Scenarios & Modelling"
-description: "Model tariff, power factor, demand, solar, battery and generator options for a site or retail account, work the autopilot's solar and battery opportunities, and screen a portfolio."
+description: "Model tariff, power factor, demand, solar, battery and generator options for a site or retail account, work the autopilot's solar, battery and tariff review opportunities, and screen a portfolio."
 ums_routes:
   - "/scenarios"
   - "/scenarios/new"
@@ -111,7 +111,14 @@ The header of **Model opportunities** has two more actions:
 
 ## Opportunities tab
 
-The assessment autopilot screens your sites for solar and battery, studies the promising ones, and queues them here. Click a row to open the opportunity's detail.
+The assessment autopilot screens your sites, studies or reviews the promising ones, and queues them here. There are two kinds:
+
+- **Solar & battery**: a solar and battery study, ranked by its first-year saving and NPV.
+- **Tariff review**: a cheaper network tariff, power factor correction or demand reset, ranked by the best option's annual saving. Tariff reviews only run when **Screen for tariff reviews** is on in [Settings](/settings).
+
+The autopilot screens on interval data where a site has it, and on validated invoices otherwise. It prefers 12 months of data and accepts 6. A **Limited data** chip marks an opportunity screened on less than a full year, so its figures are approximate. Hover over it, or open the detail, for why.
+
+Click a row to open the opportunity's detail. Each account's opportunities also appear on its [account page](/accounts#opportunities-tab).
 
 By default the list shows open opportunities: **New** or **Reviewed**, and not **Below threshold**. Clear the filters to see the rest. Click **Autopilot settings** to change the autopilot's thresholds, budget and scope in Settings.
 
@@ -119,12 +126,13 @@ By default the list shows open opportunities: **New** or **Reviewed**, and not *
 | ---------------- | --------------------------------------------------------- |
 | **Site**         | The site studied                                          |
 | **Account**      | The site's account                                        |
+| **Kind**         | **Solar & battery** or **Tariff review**                  |
 | **Stage**        | How far the autopilot has got (below)                     |
 | **Status**       | How far your team has got (below)                         |
-| **Best system**  | The recommended solar and battery system                  |
-| **NPV (ex-GST)** | Net present value of the best system                      |
+| **Best option**  | The recommended system, or the review's best option       |
+| **NPV (ex-GST)** | Net present value of the best system (solar and battery)  |
 | **Payback (yrs)**| Simple payback                                            |
-| **Year-1 saving**| Saving in the first year                                  |
+| **Annual saving**| Ex-GST. Solar and battery: the first year's saving. Tariff review: the best option's annual saving. |
 | **Why**          | Why the site was picked                                   |
 | **Found**        | When the opportunity was found                            |
 
@@ -133,11 +141,11 @@ By default the list shows open opportunities: **New** or **Reviewed**, and not *
 | Stage               | Meaning                                         |
 | ------------------- | ----------------------------------------------- |
 | **Screening**       | Being screened                                  |
-| **Queued**          | Waiting for a study                             |
-| **Studying**        | The study is running                            |
-| **Ready**           | The study is complete                           |
+| **Queued**          | Waiting for a study or review                   |
+| **Studying**        | The study or review is running                  |
+| **Ready**           | The study or review is complete                 |
 | **Below threshold** | Screened out by the autopilot's thresholds      |
-| **Failed**          | The screen or study failed                      |
+| **Failed**          | The screen, study or review failed              |
 
 A **Stale** chip means an input changed since the study was calculated. Open the study to recalculate it.
 
@@ -147,18 +155,23 @@ A **Stale** chip means an input changed since the study was calculated. Open the
 | ------------- | --------------------------------------------- |
 | **New**       | Not looked at yet                             |
 | **Reviewed**  | Someone has looked at it                      |
-| **Dismissed** | Not worth pursuing                            |
-| **Converted** | Turned into an assessment and draft proposal  |
+| **Deferred**  | Hidden until a set day, when it comes back as **New** |
+| **Closed**    | Not pursued, with a reason                    |
+| **Accepted**  | Turned into an assessment and draft proposal  |
 
 ### Actions
 
 From a row's menu or the detail:
 
-- **Convert to assessment** runs the tariff review and creates a draft proposal. A person always issues it. Shown for **Ready** opportunities with a completed study.
-- **Open study** and **Open proposal** open what the autopilot produced.
-- **Mark reviewed**, **Dismiss** and **Move back to new** change the status.
+- **Accept** creates an assessment and a draft proposal from the study or review. A person always issues it. Shown for **Ready** opportunities.
+- **Defer** hides the opportunity for **30 days**, **90 days**, **180 days** or **Until a date**, up to a year ahead. It comes back as **New** on that day.
+- **Close** keeps it for history, and the autopilot won't raise it again. Pick **Not viable**, **Client declined**, **Already done** or **Other**. **Other** needs a note.
+- **Open study** or **Open review**, and **Open proposal**, open what the autopilot produced.
+- **Mark reviewed** and **Move back to new** change the status.
 
-Changing the status needs edit access to Solar & Battery Modelling. Converting also needs edit access to Proposals.
+For a tariff review, the detail shows the annual saving and spend, what it was **Based on** (**Interval data** or **Invoices**), and the **Review options** it compared.
+
+Changing the status needs edit access to Solar & Battery Modelling. Accepting also needs edit access to Proposals.
 
 ## Portfolio tab
 

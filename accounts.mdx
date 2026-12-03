@@ -56,9 +56,10 @@ The header shows the account name, its icon and an **Active** or **Inactive** st
 | **Connections**| None                                                              | The account's [connections](/connections)                         |
 | **Invoices**   | **Invoices**, **Retail accounts**, **Completeness**, **Inbox**    | [Invoices](/invoices), [retail accounts](/retail-accounts), billing completeness, and the account's email inbox |
 | **Agreements** | None                                                              | The account's [agreements](/agreements)                           |
+| **Opportunities** | None                                                           | The autopilot's savings [opportunities](#opportunities-tab) for the account and its associated accounts |
 | **Settings**   | None                                                              | Account settings (see below)                                      |
 
-The **Inbox** segment only appears when the account has an email address. The **Sites** segment has a **Bulk Upload Sites** button that opens a site import scoped to the account.
+The **Opportunities** tab only appears when your role can view Solar & Battery Modelling. The **Inbox** segment only appears when the account has an email address. The **Sites** segment has a **Bulk Upload Sites** button that opens a site import scoped to the account.
 
 ### Header actions
 
@@ -76,6 +77,22 @@ The **Inbox** segment only appears when the account has an email address. The **
 - **Solar**: for an account with solar and when you have access to analytics, the [energy flow](/solar#energy-flow-on-sites-and-accounts) summed over its sites with solar for the last complete day.
 - Details panel: **Annual utility cost**, a **Needs attention** list (expiring agreements, retail accounts rolling off or on, unread inbox items), **Budgets**, **Account details** (email, ABN, entity type, parent account, created date) and **Associated accounts**.
 - **People**: the account's contacts, with an option to add one.
+- **Opportunities**: how many opportunities are open and ready, their indicative annual saving (ex-GST), and the best three, each with **Accept**, **Defer** and **Close**. A **Limited data** chip marks one screened on less than a year of data. Click **View all** to open the **Opportunities** tab. The card only shows when the account has open opportunities and your role can view Solar & Battery Modelling.
+
+### Opportunities tab
+
+The [assessment autopilot](/scenarios#opportunities-tab)'s opportunities for this account and its associated accounts: solar and battery studies, and tariff reviews (a cheaper network tariff, power factor correction or demand reset). It shows open opportunities by default. Turn on **Show deferred and closed** to see the rest.
+
+The columns and statuses match **Scenarios** › **Opportunities**. Click a row to open its detail, or use the row's menu:
+
+| Action | What it does |
+| --- | --- |
+| **Accept** | Creates an assessment and a draft proposal from the study or review. A person always issues the proposal. Shown when the opportunity is **Ready**. |
+| **Defer** | Hides it from the open list for **30 days**, **90 days**, **180 days** or **Until a date** (up to a year ahead). It comes back as **New** on that day. |
+| **Close** | Keeps it for history, and the autopilot won't raise it again. Pick a reason: **Not viable**, **Client declined**, **Already done** or **Other**. **Other** needs a note. |
+| **Move back to new** | Reopens a deferred or closed opportunity |
+
+Deferring, closing and moving back need edit access to Solar & Battery Modelling. Accepting also needs edit access to Proposals.
 
 ### Settings tab
 
