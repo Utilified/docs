@@ -9,7 +9,7 @@ Select **Reports** in the **Insights** group of the sidebar, then the **Dashboar
 Dashboards let you build views of spend and usage and publish them to the white-label portal for the accounts they are for. Custom measures add your own formulas for any dashboard to use.
 
 <Note>
-  The **Dashboards** and **Custom measures** tabs only appear when your role includes the dashboards permission. Creating, duplicating and deleting dashboards each need the matching permission.
+  The **Dashboards** and **Custom measures** tabs only appear when your role includes the dashboards permission. Creating, duplicating and deleting dashboards each need the matching permission. Editing and publishing a dashboard, and adding, editing and deleting custom measures, need permission to update dashboards. Without it, a dashboard opens read-only and the **Custom measures** tab has no **New measure** button.
 </Note>
 
 ## The dashboards list
@@ -32,7 +32,7 @@ The grid shows each dashboard's **Name**, **Status**, **Audience** (how many acc
     Leave **Start with a standard layout** ticked to begin with a set of spend blocks, or untick it to start empty.
   </Step>
   <Step title="Add blocks">
-    Click a block button above the canvas (see [Block types](#block-types)). Drag a block to move it, or use the arrow keys (Shift+arrows to resize). Click **Edit block** to set its **Title**, measures, comparison, filters and other options.
+    Click a block button above the canvas (see [Block types](#block-types)). Drag a block to move it, or use the arrow keys (Shift+arrows to resize). Click **Edit block** to set its **Title**, measures, the dimension (**X axis** on line, area and bar charts, **Rows** on other blocks except KPI), comparison, filters and other options. A text block has a **Text (Markdown)** field instead of measures and a dimension.
   </Step>
   <Step title="Set the audience">
     Click **Settings** and choose the **Audience**. Portal users of these accounts, and of every account beneath them, see the dashboard once published.
@@ -42,7 +42,7 @@ The grid shows each dashboard's **Name**, **Status**, **Audience** (how many acc
   </Step>
 </Steps>
 
-Changes save automatically while you edit.
+Changes save automatically while you edit. If your latest changes can't be saved when you leave the page, UMS asks **Leave without saving?** so you can stay and try again.
 
 ## Block types
 
@@ -67,6 +67,7 @@ Changes save automatically while you edit.
 | **Compare with**         | KPI                          | **No comparison**, **Previous period** or **Same period last year** |
 | **Orientation**          | Bar chart                    | **Automatic**, **Vertical** or **Horizontal**                       |
 | **Split into series by** | Line, area and bar charts    | Splits each measure into one series per dimension value             |
+| **Stack the series**     | Line, area and bar charts    | Stacks the split series; available once **Split into series by** is set |
 | **Sort**                 | Table and ranking            | **Largest first** or **Smallest first**, or for a table, by its row dimension |
 | **Limit**                | Table and ranking            | How many rows to show                                               |
 | **Block filters**        | All except Text              | Filters that apply to this block only                               |
@@ -98,7 +99,7 @@ Click **New measure** and fill in:
 
 You can't change a measure's **Key** after you create it.
 
-The grid lists each measure's **Name**, **Key**, **Formula**, **Format** and **Unit**, with a **Delete** row action.
+The grid lists each measure's **Name**, **Key**, **Formula**, **Format** and **Unit**, with a **Delete** row action. Click a measure's name to edit it. A measure that a dashboard or another formula still uses can't be deleted.
 
 ## Related guides
 

@@ -37,14 +37,20 @@ Every tab also has a **Reference data** button in the header. See [Reference dat
 
 ## Overview
 
-The **Overview** tab opens with KPI cards:
+The **Overview** tab shows one reporting period at a time, starting with your most recent. It opens with KPI cards:
 
-- **Total Emissions**: emissions for your most recent reporting period, in tCO2-e
-- **Active Periods**: reporting periods that aren't **Locked**
-- **Sites**: the sites you have access to
-- **Open Review Items**: data-quality issues awaiting attention
+- **Total emissions**: the period's Scope 1, Scope 2 (location-based) and Scope 3 emissions, in tCO2-e
+- **Open periods**: reporting periods that aren't **Locked**, with a link showing how many you have in total
+- **Active sites**: the active sites you have access to
+- **Open review items**: the period's review items that are still open
 
-Once you have data, the **Emissions by scope (latest period)**, **Emissions trend by scope** and **Emission reduction targets** charts appear below the cards.
+Below the cards:
+
+- **Emissions by scope**, titled with the period's name: the period's emissions split by scope. When you have more than one period, choose another in the **Period** picker. Click **Open period** to open it.
+- **Emissions trend by scope (Scope 2 location-based)**: emissions by scope across your recent periods
+- **Reduction targets**, titled with the period's name: progress against your targets for the period
+
+If you have no reporting periods yet, a get-started message appears above the cards, with a **Set up** button that opens the **Reporting periods** tab.
 
 ## Reporting periods
 
@@ -77,7 +83,7 @@ A reporting period moves through **Open**, **Collecting data**, **Calculating**,
 
 The **Reports** tab shows one panel per framework the period applies to. A period with no frameworks set uses NGER, NPI, ASRS S2 and the GHG Protocol. Each panel has a **Ready** or **Not ready** chip, a checklist and a button for each of the framework's reports, such as **Generate NGER Corporate Report**.
 
-Each check passes, warns or fails, with a short detail when it doesn't pass:
+Each check passes, warns or fails, usually with a short detail such as a count:
 
 | Check                                          | Fails or warns when                                                         |
 | ---------------------------------------------- | --------------------------------------------------------------------------- |
