@@ -26,18 +26,18 @@ Reports is where you run the standard report library, schedule reports for email
 | ------------------- | ---------------------- | ------------------------------------------------------------------------------------- |
 | **Library**         | `/reports`             | Every standard report you can run, as cards with **Run** and **Schedule**             |
 | **Schedules**       | `/reports/schedules`   | Recurring report schedules and their recipients                                        |
-| **History**         | `/reports/history`     | Every report run, with its status and file                                            |
+| **History**         | `/reports/history`     | Recent report runs, with their status and file                                        |
 | **Custom reports**  | `/reports/custom`      | Tabular reports you design and publish to the portal                                   |
 | **Dashboards**      | `/dashboards`          | Portal dashboards. See [Dashboards](/dashboards).                                      |
 | **Custom measures** | `/dashboards/measures` | Your own formulas for dashboards. See [Custom measures](/dashboards#custom-measures). |
 
 <Note>
-  **Custom reports** only appears when your role includes the custom reports permission. **Dashboards** and **Custom measures** need the dashboards permission.
+  **Custom reports** only appears when your role includes the custom reports permission. Custom reports must also be included in your plan. If they aren't, opening the tab shows an upgrade prompt. **Dashboards** and **Custom measures** need the dashboards permission.
 </Note>
 
 ## Library
 
-The **Library** tab lists the reports available to you under **Available reports**. Each card shows the report's name and description, a **Parameters Required** chip if it needs filters, and **Run** and **Schedule** buttons. Both buttons are disabled on an inactive report.
+The **Library** tab lists the reports available to you under **Available reports**. Each card shows the report's name and description, a **Parameters Required** chip if it needs filters, and **Run** and **Schedule** buttons.
 
 <Frame>
   ![UMS Reports page listing available pre-built reports](/images/reports/reports-list.png)
@@ -96,6 +96,7 @@ The reports under **Brokerage** only appear when your role includes the brokerag
 | Report                                       | What it shows                                                                                    |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | **Brokerage Revenue Report**                 | Revenue records with supplier, account, connection and billing details                           |
+| **Revenue by source**                        | Live revenue by month, client account, agreement type and source                                 |
 | **Brokerage Revenue Forecast**               | Projected revenue from active brokerage records and historical usage                             |
 | **Contracted Revenue Detail**                | Expected, billed and remaining contracted revenue per brokerage record                            |
 | **Contracted Revenue Movement**              | Monthly movement in contracted revenue from new contracts, billing and write-offs                |
@@ -165,7 +166,7 @@ Clicking **Schedule** on a Library card opens the same form with the report alre
 
 ## History
 
-The **History** tab lists every run, newest first. Filter it with the search box (report name or user), **Status** (**All**, **Completed**, **Pending**, **Failed**) and **From** / **To** dates.
+The **History** tab lists recent runs, newest first. Alongside report runs, it includes **Invoice Batch Export** jobs and custom reports exported in the background. Filter it with the search box (report name or user), **Status** (**All**, **Completed**, **Pending**, **Failed**) and **From** / **To** dates.
 
 Each row shows the report, who requested it and when, the file format, and its status. A failed run shows its reason. Row actions:
 
@@ -196,7 +197,9 @@ The **Custom reports** tab holds tabular reports you design and publish to your 
 
 Your changes save automatically while you edit. If a change can't be saved when you leave the page, UMS asks **Leave without saving?** so you can stay and try again.
 
-**Export** downloads the report as **Excel (XLSX)** or **CSV**. Once a report is published to at least one audience account, **Schedule** sends it to recipients on a schedule for one of those accounts.
+**Export** saves the report as **Excel (XLSX)** or **CSV**. Click **Download** to get the file straight away, or **Export in background** to have it generated for you; the file appears on the **History** tab and you're notified. A report too large to download can only be exported in the background.
+
+Once a report is published to at least one audience account, **Schedule** sends it to recipients on a schedule. Enter a **Schedule name**, choose the **Account** (each run sends that account's rows and those of every account beneath it), pick a **Format** of **Excel (XLSX)** or **CSV**, add the **Email Addresses** to send to, and set how often it runs.
 
 ## Related guides
 
