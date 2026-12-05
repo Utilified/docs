@@ -87,6 +87,8 @@ Switch between the actual period and **Annualised** figures with the toggle abov
 | **Cost by connection and tariff**     | Every connection against every tariff, with the cheapest per connection highlighted |
 | **Opportunities**                     | Power factor correction and demand reset results: **Opportunity**, **Connection**, **On tariff**, **Annual saving**, **Payback**, **Notes** |
 
+Each heading names its GST basis, for example **Current cost (inc GST)**. **Current cost by category** and the opportunity savings have no GST figures, so they're always ex GST. See [How GST is shown](#how-gst-is-shown).
+
 **Some figures are incomplete** lists charges left out for missing data.
 
 ### Scenarios
@@ -101,6 +103,7 @@ Lists each costed item: its **Type**, **Opportunity**, **Tariff Group**, **Categ
 
 | Action            | When it shows                        | What it does                                   |
 | ----------------- | ------------------------------------ | ---------------------------------------------- |
+| **Show ex GST**   | Completed                            | Switches figures to ex GST. Reads **Show inc GST** while they're ex GST. See [How GST is shown](#how-gst-is-shown) |
 | **Export report** | Completed                            | Downloads a branded PDF report                 |
 | **Clone**         | Completed                            | Copies the review as a new draft               |
 | **Recalculate**   | Completed                            | Runs the calculation again                     |
@@ -133,5 +136,16 @@ A solar and battery study, run from **Model opportunities**, opens with these ta
 - **Edit assumptions** and **Save as preset** (Assumptions): change the study's inputs, or save them for later studies.
 - **Clone to edit** (header and Assumptions): starts a new study from these settings.
 - **Recalculate** (header) and **Run again** (header, when failed).
+- **Show ex GST** or **Show inc GST** (header, when completed): switches the GST basis of the figures. See [How GST is shown](#how-gst-is-shown).
 
 **Edit assumptions**, **Record installation** and the header's **Clone to edit**, **Recalculate** and **Run again** need edit access to Modelling and Solar & Battery Modelling. **Save as preset** needs edit access to Modelling and create access to Solar & Battery Modelling.
+
+## How GST is shown
+
+Tariff review and solar and battery figures show inc GST by default. Each figure is labelled with its basis.
+
+To see figures ex GST, click **Show ex GST** in the page header. Click **Show inc GST** to switch back. The choice is held in the page link (`?gst=ex`), so a link you share opens on the same view. It stays as you switch tabs, but it isn't saved: the page opens inc GST next time.
+
+- A figure with no GST information stays ex GST and is labelled so. On a tariff review, if any compared tariff has no GST figure, the whole comparison stays ex GST and reads *inc GST not available: a tariff has no GST figure*.
+- Unit rates show their own basis, whichever view you pick.
+- Some solar and battery figures aren't subject to GST, such as after-company-tax figures, finance rows, incentives and market earnings. They always show ex GST and are labelled so. Demand charges on the bills also stay ex GST.
