@@ -40,18 +40,18 @@ Every view hides archived agreements by default. Clear the filter in the grid to
 | **Status**        | Lifecycle status (see below)                           |
 | **Start** / **End** | The contract period                                  |
 | **Account**       | The account the agreement belongs to                   |
-| **Supplier**      | The retailer or metering provider                      |
-| **Supplier Type** | The supplier's type                                    |
+| **Supplier**      | The energy supplier or metering provider               |
+| **Supplier type** | The supplier's type                                    |
 
 ### Header actions
 
 | Action               | What it does                                                         |
 | -------------------- | -------------------------------------------------------------------- |
-| **Add agreement**    | Opens a drawer to create an agreement                                |
-| **Merge Agreements** | Merges duplicate agreements into one root agreement. The merge cannot be undone |
+| **New agreement**    | Opens a drawer to create an agreement                                |
+| **Merge agreements** | Merges duplicate agreements into one root agreement. The merge cannot be undone |
 
 <Tip>
-  For a walkthrough of creating an agreement and adding its connections, see [Managing Agreements](/guides/managing-agreements).
+  For a walkthrough of creating an agreement and adding its connections, see [Managing agreements](/guides/managing-agreements).
 </Tip>
 
 ## Pipeline tab
@@ -101,25 +101,25 @@ UMS calculates an agreement's status from its dates. An operator can pin a statu
 
 ## Agreement detail
 
-Open an agreement to see its **Overview**, **Connections**, **Tariffs**, **Brokerage**, **Activity** and **Settings** tabs. **Activity** shows who changed the agreement's details, and when. The header links to the account and supplier.
+Open an agreement to see its **Overview**, **Connections**, **Tariffs**, **Brokerage**, **Activity** and **Details** tabs. **Details** holds the agreement's editable fields; it was called **Settings**. **Activity** shows who changed the agreement's details, and when. The header links to the account and supplier. Every header action shows its label.
 
 | Action                            | What it does                                                         |
 | --------------------------------- | -------------------------------------------------------------------- |
 | **Extract from contract**         | Upload a signed contract or offer. Joule proposes a tariff for you to review before anything is created |
 | **New tariff**                    | Creates a tariff for this agreement. Shows on the **Tariffs** tab only |
-| **New Retail Account**            | Creates a retail account pre-filled from the agreement               |
+| **New retail account**            | Creates a retail account pre-filled from the agreement               |
 | **Upload documents**              | Switches to the **Overview** tab and opens the file picker to attach documents to the agreement |
-| **Add a Connection**              | Links one connection to the agreement                                |
-| **Bulk Add Connections**          | Links many connections at once                                       |
-| **Merge Into This Agreement**     | Merges other agreements into this one                                |
+| **Add connection**                | Links one connection to the agreement                                |
+| **Bulk add connections**          | Links many connections at once                                       |
+| **Merge into this agreement**     | Merges other agreements into this one                                |
 | **Tender this**                   | Opens **Ready to tender** in the Utilified tender product in a new tab, with the agreement's connections selected. Only shown when your organisation runs energy tenders as a broker |
-| **Add a Brokerage Record**        | Creates a brokerage record for this agreement. Only appears when your plan includes brokerage |
+| **Add brokerage record**          | Creates a brokerage record for this agreement. Only appears when your plan includes brokerage |
 
-See [Managing Agreements](/guides/managing-agreements) for how to use each one.
+See [Managing agreements](/guides/managing-agreements) for how to use each one.
 
 ## Related
 
-- [Managing Agreements](/guides/managing-agreements): create agreements and add connections and tariffs
-- [Retail Accounts](/retail-accounts): the retailer references agreements link to
+- [Managing agreements](/guides/managing-agreements): create agreements and add connections and tariffs
+- [Retail accounts](/retail-accounts): the supplier account references agreements link to
 - [Tariffs](/tariffs): the rates attached to agreements
 - [Brokerage](/brokerage): commission records billed on agreements

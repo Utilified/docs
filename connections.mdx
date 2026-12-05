@@ -21,7 +21,7 @@ The Connections hub groups everything about metering and pricing into tabs.
 | Tab              | What it's for                                                                   |
 | ---------------- | ------------------------------------------------------------------------------- |
 | **Connections**  | Every connection in your organisation                                           |
-| **Needs setup**  | Identifiers found on invoices that match no connection yet                      |
+| **Needs setup**  | Connection IDs found on invoices that match no connection yet                   |
 | **Meters**       | Every meter across your connections. See [Meters, registers and reads](/meters) |
 | **Tariffs**      | Tariff groups and their rates. See [Tariffs](/tariffs)                          |
 | **Outages**      | Network outages affecting your connections, now or soon                         |
@@ -45,13 +45,13 @@ Use the view switch at the top of the grid to change the list:
 
 | Column              | Description                                                         |
 | ------------------- | ------------------------------------------------------------------- |
-| **Identifier**      | The `NMI`, `MIRN` or meter reference. Click it to open the connection |
+| **Connection ID**   | The `NMI` for electricity, the `MIRN` for gas, or the meter reference. Click it to open the connection |
 | **Address**         | The connection's address                                            |
 | **Utility**         | Electricity, gas or water                                           |
 | **Namespace**       | The identifier market, for example `AU_DEFAULT`                     |
 | **Site**            | The site the connection belongs to                                  |
 | **Contribution**    | How a sub-connection rolls into its parent                          |
-| **Sub-Connections** | The number of active sub-connections                                |
+| **Sub-connections** | The number of active sub-connections                                |
 | **Status**          | Active or Inactive                                                  |
 | **Contestability**  | Whether the connection is contestable for metering                  |
 
@@ -59,9 +59,9 @@ To keep a set of columns, sorting and filters, click **Views** › **Save curren
 
 To follow up metering opportunities in more depth, see [Tracking metering coverage](/guides/tracking-metering-coverage).
 
-### New Connection
+### New connection
 
-Click **New Connection** to open the **Create New Connection** drawer. The form is grouped into sections: **Connection Information** (identifier, address, utility and namespace; all but the address are required), **Hierarchy**, **Loss Factors**, **Annual Usage**, **Dates** and **Additional Data**. The drawer doesn't ask for a site. Link one afterwards with **Add to Site** on the connection's page.
+Click **New connection** to open the **New connection** drawer. The form is grouped into sections: **Connection Information** (identifier, address, utility and namespace; all but the address are required), **Hierarchy**, **Loss Factors**, **Annual Usage**, **Dates** and **Additional Data**. The drawer doesn't ask for a site. Link one afterwards with **Add to site** on the connection's page.
 
 For a step-by-step walkthrough, see [Managing connections](/guides/managing-connections).
 
@@ -69,7 +69,7 @@ For a step-by-step walkthrough, see [Managing connections](/guides/managing-conn
 
 When invoice extraction reads a connection identifier that matches no connection in UMS, it lands on **Needs setup**. Each row shows the identifier, its namespace, the suggested utility, how many invoices it appears on and the address if one was read. The tab shows a count of rows waiting.
 
-Click **Create connection** on a row to open a form pre-filled from the invoice. Check the identifier, namespace and utility, add an address, and optionally pick a site. Where the invoice gave a distributor or loss factor codes, the form shows them so you can set loss factors after creating the connection. Saving creates the connection and links it to the invoices that mentioned it.
+Click **Create connection** on a row to open a form pre-filled from the invoice. Check the **Connection ID**, **Namespace** and **Utility**, add a **Connection address**, and optionally pick a site. Where the invoice gave a distributor or loss factor codes, the form shows them so you can set loss factors after creating the connection. Saving creates the connection and links it to the invoices that mentioned it.
 
 When every identifier is matched, the tab reads **Nothing to set up**.
 
@@ -94,7 +94,7 @@ A connection with a current or upcoming outage also shows a banner on its **Over
 
 ## Connection detail
 
-Click a connection's identifier to open it. The header shows the identifier and an **Active** or **Inactive** status. Beneath it are the address (only when it differs from the site name), a link to the site and the utility.
+Click a connection's ID to open it. The header shows the connection ID and an **Active** or **Inactive** status. Beneath it are the address (only when it differs from the site name), a link to the site and the utility.
 
 {/* screenshot-stale */}
 <Frame>
@@ -116,20 +116,20 @@ Click a connection's identifier to open it. The header shows the identifier and 
 
 | Action                     | What it does                                                                               |
 | -------------------------- | ------------------------------------------------------------------------------------------ |
-| **Add to Site**            | Links the connection to a [site](/sites) in the **Add Connection to Site** drawer           |
-| **Add Sub-Connection**     | Creates a submeter beneath this connection                                                 |
-| **Connect Data Feed**      | Connects an external metering feed, such as an inverter API, to the connection             |
-| **New Meter**              | Adds a physical meter to the connection                                                    |
-| **New Retail Account**     | Records the retailer's account reference so invoices match this connection                 |
+| **Add to site**            | Links the connection to a [site](/sites) in the **Add connection to site** drawer           |
+| **Add sub-connection**     | Creates a submeter beneath this connection                                                 |
+| **Connect data feed**      | Connects an external metering feed, such as an inverter API, to the connection             |
+| **New meter**              | Adds a physical meter to the connection                                                    |
+| **New retail account**     | Records the supplier's account reference so invoices match this connection                 |
 | **Tender this**            | Opens **Ready to tender** in the Utilified tender product in a new tab, with this connection selected. Only shown when your organisation runs energy tenders as a broker |
 
-Only **Add to Site** and **Tender this** show a label. The others are icon buttons; hover to see their names. Actions that don't fit sit under **More**.
+Every action shows its label. Actions that don't fit sit under **More**.
 
 ### Overview
 
 - Consumption chart: reads over the last 12 months, with drill-down. Download the visible data as CSV from the chart. For a full export, use **Metering** › **Reads**.
 - **Billing and contract**: the active retail account and its status, the supplier, and the current energy and metering agreements. Links to **All retail accounts** and **All agreements** open the **Accounts** tab. A sub-connection doesn't show this panel.
-- **Details**: identifier, utility, namespace, the annual estimate, loss factors when set, and the parent or sub-connection count.
+- **Details**: connection ID, utility, namespace, the annual estimate, loss factors when set, and the parent or sub-connection count.
 - **Sites**: the sites the connection is linked to.
 - **Location**: the site on a map.
 
@@ -142,8 +142,8 @@ Pick a segment with the switch at the top of the tab.
 | Segment             | What it shows                                                                                                                     |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | **Meters**          | The connection's meters. See [Meters, registers and reads](/meters)                                                               |
-| **Sub-connections** | Submeters beneath this connection, such as a tenant or a generation asset. To add one, use the **Add Sub-Connection** header action, or the **Add Sub-Connection** button shown while there are none yet |
-| **Reads**           | A report of the connection's reads. Choose a date range, time aggregation, **Units** and **TOU**, then click **Get Report**. Click **Export** to download the reads as ZIP or XLSX, choosing a scope: **This connection only**, **Connection + sub-connections** (when it has sub-connections), or every connection on its site or account. A parent can turn on **Include sub-connections** |
+| **Sub-connections** | Submeters beneath this connection, such as a tenant or a generation asset. To add one, use the **Add sub-connection** header action, or the **Add sub-connection** button shown while there are none yet |
+| **Reads**           | A report of the connection's reads. Choose a date range, time aggregation, **Units** and **TOU**, then click **Get Report**. Click **Export** to open **Export connection data** and download the reads as ZIP or XLSX, choosing **Units**, **Time of use** and a scope: **This connection only**, **Connection + sub-connections** (when it has sub-connections), or every connection on its site or account. A parent can turn on **Include sub-connections** |
 | **Data feeds**      | Metering feeds connected to this connection. See [Metering data feeds](#metering-data-feeds)                                      |
 | **Usage analytics** | How the connection uses its utility and what drives its cost                                                                     |
 
@@ -151,17 +151,17 @@ Pick a segment with the switch at the top of the tab.
 
 #### Metering data feeds
 
-Metering data feeds need a plan that includes data feeds. This applies to the **Data feeds** segment and to **Connect Data Feed**.
+Metering data feeds need a plan that includes data feeds. This applies to the **Data feeds** segment and to **Connect data feed**.
 
-The grid shows each feed's **Name**, **Provider**, **Status**, **Last Success**, **Errors** and **Poll Frequency**. The status is **OK**, **Pending first poll**, **Stale** (no successful fetch for more than two poll cycles), **Error** or **Paused**. **Alert routing** links to where you choose who hears about a failing feed.
+The grid shows each feed's **Name**, **Provider**, **Status**, **Last successful fetch**, **Errors** and **Poll frequency**. The status is **OK**, **Pending first poll**, **Stale** (no successful fetch for more than two poll cycles), **Error** or **Paused**. **Alert routing** links to where you choose who hears about a failing feed.
 
 Each row's menu has these actions:
 
 | Action              | What it does                                                                          |
 | ------------------- | ------------------------------------------------------------------------------------- |
-| **Test Connection** | Checks the feed's credentials and connection, and shows the result                    |
-| **Fetch Now**       | Queues a fetch straight away. An inactive feed can't be fetched                       |
-| **Fetch History**   | Lists recent fetches with **Fetched**, **Status**, **Summary** and **Errors** columns |
+| **Test connection** | Checks the feed's credentials and connection, and shows the result                    |
+| **Fetch now**       | Queues a fetch straight away. An inactive feed can't be fetched                       |
+| **Fetch history**   | Lists recent fetches with **Fetched**, **Status**, **Summary** and **Errors** columns |
 
 ### Invoices
 
@@ -181,26 +181,26 @@ Pick a segment with the switch at the top of the tab.
 
 ### Budgets
 
-The budgets set for this connection.
+The budgets set for this connection. A spend budget's metric is labelled **Spend (inc GST)**: it tracks spend including GST, as billed.
 
 ### Settings
 
 | Section                      | What it's for                                                                                                  |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Connection Details**       | Edit the identifier, address, utility, namespace, distribution and marginal loss factors, and active status    |
-| **Eligibility Criteria**     | Record eligibility details. Click **Edit**, change the values, then **Save**                                   |
-| **Cost Allocation Override** | A cost-centre split for payment files that overrides the site's split. Clear it to go back to the site's split |
-| **Custom Fields**            | Your organisation's own fields for the connection                                                              |
+| **Connection details**       | Edit the connection ID, address, utility, namespace, distribution and marginal loss factors, and active status    |
+| **Eligibility criteria**     | Record eligibility details. Click **Edit**, change the values, then **Save**                                   |
+| **Cost allocation override** | A cost-centre split for payment files that overrides the site's split. Clear it to go back to the site's split |
+| **Custom fields**            | Your organisation's own fields for the connection                                                              |
 | **Quantity constants**       | Fixed quantities, such as a contracted demand, applied to the connection's invoices. Click **Add Quantity Constant** |
 | **Change history**           | Who changed this connection's details, and when. Imports and automatic updates aren't recorded                 |
-| **Data management**          | **Archive connection** (sets it inactive) or **Delete connection** (can't be undone)                           |
+| **Danger zone**              | **Archive connection** (sets it inactive) or **Delete connection** (can't be undone)                           |
 
 ### Sub-connections
 
 A sub-connection gets its site, retail accounts and agreements through its parent. On a sub-connection's page:
 
 - The **Accounts** and **Budgets** tabs are hidden.
-- **Add to Site**, **Add Sub-Connection** and **New Retail Account** are hidden.
+- **Add to site**, **Add sub-connection** and **New retail account** are hidden.
 - **Metering** has no **Sub-connections** segment, because a sub-connection can't have its own.
 - **Overview** shows **Sub-connection of** with a link to the parent, and the **Contribution**.
 

@@ -8,13 +8,13 @@ ums_routes:
   - "/agreements/[id]"
 ---
 
-Tariffs define the rate structures that energy retailers charge. Invoice validation and brokerage calculations depend on them. For every column, tab and action, see [Tariffs](/tariffs).
+Tariffs define the rate structures that energy suppliers charge. Invoice validation and brokerage calculations depend on them. For every column, tab and action, see [Tariffs](/tariffs).
 
 ## Starting a tariff
 
 You can start the **Create tariff** wizard from two places:
 
-- **Portfolio** › **Connections** › **Tariffs**: click **New Tariff Group**.
+- **Portfolio** › **Connections** › **Tariffs**: click **New tariff group**.
 - An [agreement](/agreements): open its **Tariffs** tab and click **New tariff**. The wizard links the tariff to that agreement and its supplier.
 
 {/* screenshot-stale */}
@@ -58,13 +58,13 @@ You can start the **Create tariff** wizard from two places:
 
 <Steps>
   <Step title="Assign it to a retail account">
-    On the tariff group, click **Add to Retail Account**. Choose the retail account, an optional connection and the start date, then click **Assign tariff**. To replace the account's current tariff, pick it under **Replaces** and click **Switch tariff**.
+    On the tariff group, click **Add to retail account**. Choose the retail account, an optional connection and the start date, then click **Assign tariff**. To replace the account's current tariff, pick it under **Replaces** and click **Switch tariff**.
   </Step>
   <Step title="Add a new version when rates change">
-    On the **Rates** tab, click **New Version** and enter the description, start date and optional end date. Then click **Add Rate** to add the new rates. To start from an existing version's rates instead, use its **Copy to New Version** icon in the **Tree** view, then edit the rates.
+    On the **Rates** tab, click **New version**. In the **New tariff version** dialog, enter the description, start date and optional end date, then click **Create version**. Then click **Add rate** to add the new rates. To start from an existing version's rates instead, use its **Copy to New Version** icon in the **Tree** view, then edit the rates.
   </Step>
   <Step title="Confirm derived tariffs">
-    A tariff UMS derives from an invoice starts unconfirmed. Validations that use it raise an unconfirmed-tariff discrepancy until you check the rates and click the confirm icon (**Confirm these rates are correct**) in the header.
+    A tariff UMS derives from an invoice starts unconfirmed. Validations that use it raise an unconfirmed-tariff discrepancy until you check the rates and click **Confirm rates** in the header.
   </Step>
 </Steps>
 

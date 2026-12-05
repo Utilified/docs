@@ -8,13 +8,14 @@ Go to **Accounts** in the sidebar. The **Accounts** hub has tabs for **Accounts*
 
 Accounts represent the businesses or entities you manage energy for. Each account is the top-level container for its sites, connections, agreements, invoices and contacts. An account can have associated (child) accounts, for example the entities in a group.
 
+{/* screenshot-stale */}
 <Frame>
   ![UMS Accounts list showing accounts in a data grid](/images/accounts/accounts-list.png)
 </Frame>
 
 ## Accounts list
 
-Tiles above the grid show **Active Accounts**, **New Accounts** (this month and this year) and **Expiring Agreements** (within the next 90 days).
+Tiles above the grid show **Active accounts**, **New accounts** (this month and this year) and **Expiring agreements** (within the next 90 days).
 
 The grid opens on active, top-level accounts. Click the expand control on a row to show its associated accounts. Click an account name, or **See Details**, to open it.
 
@@ -24,25 +25,26 @@ The grid shows the **Account** column by default. Add other columns from the gri
 | ----------------------- | ---------------------------------------------- |
 | **Account**             | The account name                               |
 | **Tax ID**              | The account's ABN or other tax ID              |
-| **Entity Type**         | The legal entity type                          |
-| **Annual Cost**         | Annual utility cost for the account            |
-| **Next Expiry**         | The nearest agreement end date                 |
+| **Entity type**         | The legal entity type                          |
+| **Annual cost**         | Annual utility cost for the account            |
+| **Next expiry**         | The nearest agreement end date                 |
 | **Sites**               | Active sites                                   |
 | **Connections**         | Active connections                             |
-| **Associated Accounts** | Active child accounts                          |
+| **Associated accounts** | Active child accounts                          |
 | **Status**              | **Active** or **Inactive**                     |
 
 ### Actions
 
 | Action             | What it does                                                                                     |
 | ------------------ | ------------------------------------------------------------------------------------------------ |
-| **Add account**    | Opens a drawer to create an account                                                              |
+| **New account**    | Opens a drawer to create an account                                                              |
 | **Guided setup**   | Creates an account, then opens guided onboarding to load its sites, connections, agreements and invoices |
 
 See [Creating accounts](/guides/creating-accounts).
 
 ## Account detail page
 
+{/* screenshot-stale */}
 <Frame>
   ![UMS account detail page with a tabbed interface](/images/accounts/account-detail.png)
 </Frame>
@@ -65,29 +67,29 @@ The **Opportunities** tab only appears when your role can view Solar & Battery M
 
 | Action                                 | What it does                                                                                     |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| **Launch Onboarding with Joule** (Joule icon) | Opens guided onboarding for this account                                                  |
-| **New**                                | Opens a menu: **New Associated Account**, **New Contact**, **New Site**, **New Retail Account**, **New Connection**, **New Agreement** |
-| **View in portal** (eye icon)          | Previews the account as a portal user sees it. Only shown when your organisation has a customer portal. |
+| **Set up with Joule**                  | Opens guided onboarding for this account                                                         |
+| **New**                                | Opens a menu: **New associated account**, **New contact**, **New site**, **New retail account**, **New connection**, **New agreement** |
+| **View in portal**                     | Previews the account as a portal user sees it. Only shown when your organisation has a customer portal. |
 
 ### Overview tab
 
-- Stats: **Active Sites**, **Connections**, **Agreements**, **Retail Accounts** and **Inbox Unread**, plus a data coverage score with **Site**, **Retail** and **Tariff** percentages. Aim for a score of 75 or more.
+- Stats: **Active sites**, **Connections**, **Agreements**, **Retail accounts** and **Unread inbox**, plus a data coverage score with **Site**, **Retail** and **Tariff** percentages. Aim for a score of 75 or more.
 - **Site locations**: a map of the account's sites and those of its associated accounts.
 - **Invoice spend trend**: invoiced spend for the last 12 months.
 - **Solar**: for an account with solar and when you have access to analytics, the [energy flow](/solar#energy-flow-on-sites-and-accounts) summed over its sites with solar for the last complete day.
-- Details panel: **Annual utility cost**, a **Needs attention** list (expiring agreements, retail accounts rolling off or on, unread inbox items), **Budgets**, **Account details** (email, ABN, entity type, parent account, created date) and **Associated accounts**.
+- Details panel: **Annual utility cost**, a **Needs attention** list (expiring agreements, retail accounts rolling off or on, unread inbox items), **Budgets** (spend is shown including GST, with any **Unallocated spend (inc GST)**), **Account details** (email, ABN, entity type, parent account, created date) and **Associated accounts**.
 - **People**: the account's contacts, with an option to add one.
 - **Opportunities**: how many opportunities are open and ready, their indicative annual saving (ex-GST), and the best three, each with **Accept**, **Defer** and **Close**. A **Limited data** chip marks one screened on less than a year of data. Click **View all** to open the **Opportunities** tab. The card only shows when the account has open opportunities and your role can view Solar & Battery Modelling.
 
 ### Opportunities tab
 
-The [assessment autopilot](/scenarios#opportunities-tab)'s opportunities for this account and its associated accounts: solar and battery studies, and tariff reviews (a cheaper network tariff, power factor correction or demand reset). It shows open opportunities by default. Turn on **Show deferred and closed** to see the rest.
+The [assessment autopilot](/scenarios#opportunities-tab)'s opportunities for this account and its associated accounts: solar and battery scenarios, and tariff reviews (a cheaper network tariff, power factor correction or demand reset). It shows open opportunities by default. Turn on **Show deferred and closed** to see the rest.
 
 The columns and statuses match **Scenarios** › **Opportunities**. Click a row to open its detail, or use the row's menu:
 
 | Action | What it does |
 | --- | --- |
-| **Accept** | Creates an assessment and a draft proposal from the study or review. A person always issues the proposal. Shown when the opportunity is **Ready**. |
+| **Accept** | Creates an assessment and a draft proposal from the scenario or review. A person always issues the proposal. Shown when the opportunity is **Ready**. |
 | **Defer** | Hides it from the open list for **30 days**, **90 days**, **180 days** or **Until a date** (up to a year ahead). It comes back as **New** on that day. |
 | **Close** | Keeps it for history, and the autopilot won't raise it again. Pick a reason: **Not viable**, **Client declined**, **Already done** or **Other**. **Other** needs a note. |
 | **Move back to new** | Reopens a deferred or closed opportunity |
@@ -98,16 +100,16 @@ Deferring, closing and moving back need edit access to Solar & Battery Modelling
 
 | Section                  | What you can do                                                                                   |
 | ------------------------ | ------------------------------------------------------------------------------------------------- |
-| **Account Details**      | Edit **Account name**, **Tax ID**, **Website**, **Tax URL**, **Company type** and **Parent account** |
-| **Account Icon**         | Set the icon shown beside the account name. Click **Upload icon** to upload one. When the account has a **Website**, click **Refetch** to fetch the icon from it again; after an upload, the button reads **Use website icon**. |
-| **Email Configuration**  | Set or generate the **Account Email Address** used to import invoices by email                    |
-| **Data Feeds**           | List the account's [data feeds](/data-feeds) and click **Create Data Feed** to add one            |
-| **Portal Access**        | Manage **Portal users** and choose which portal features and sites they can reach                 |
-| **Gap Check Settings**   | Turn on **Default Gap Check for New Retail Accounts**, or click **Enable for All Associated Accounts** or **Disable for All Associated Accounts**. Set **Retail accounts opened from** first to change only retail accounts opened on or after that date. |
-| **Onboarding Tools**     | Click **Launch Onboarding with Joule** to open guided onboarding                                  |
-| **Custom Fields**        | Store organisation-defined fields against the account                                             |
+| **Account details**      | Edit **Account name**, **Tax ID**, **Website**, **Tax URL**, **Company type** and **Parent account** |
+| **Account icon**         | Set the icon shown beside the account name. Click **Upload icon** to upload one. When the account has a **Website**, click **Refetch** to fetch the icon from it again; after an upload, the button reads **Use website icon**. |
+| **Email configuration**  | Set or generate the **Account Email Address** used to import invoices by email                    |
+| **Data feeds**           | List the account's [data feeds](/data-feeds) and click **New data feed** to add one in a drawer   |
+| **Portal access**        | Manage **Portal users** and choose which portal features and sites they can reach. Opt-in features include **Invoice upload (opt-in)**, which lets portal users upload PDF bills for the account. Their uploads join your [upload queue](/invoices#upload-queue) marked **Uploaded by customer**, and count towards your plan's extraction allowance |
+| **Gap check settings**   | Turn on **Default gap check for new retail accounts**, or click **Enable for all associated accounts** or **Disable for all associated accounts**. Set **Retail accounts opened from** first to change only retail accounts opened on or after that date. |
+| **Onboarding tools**     | Click **Launch Onboarding with Joule** to open guided onboarding                                  |
+| **Custom fields**        | Store organisation-defined fields against the account                                             |
 | **Change history**       | Who changed this account's details, and when                                                      |
-| **Data management**      | **Archive account** (set it inactive) or **Delete account** (permanent)                            |
+| **Danger zone**          | **Archive account** (set it inactive) or **Delete account** (permanent)                            |
 
 ## The sample client
 
@@ -116,7 +118,7 @@ On the [free trial](/getting-started/free-trial), your organisation starts with 
 - It carries a **Sample** chip in the accounts list and on its page.
 - It's read-only. Its page reads *"This is a sample client so you can explore. It's read-only."* If you try to change it, UMS says *"The sample client is read-only. Add your own client to try this."*
 - It doesn't count toward your trial limits.
-- It can't be archived, only deleted. Click **Delete it** under its name to open its **Settings** tab, then use **Delete account** under **Data management**.
+- It can't be archived, only deleted. Click **Delete it** under its name to open its **Settings** tab, then use **Delete account** under **Danger zone**.
 
 ## Related guides
 

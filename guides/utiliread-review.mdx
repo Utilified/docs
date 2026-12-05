@@ -25,17 +25,17 @@ A UtiliRead record moves from **Queued** to **In progress** to **Success**, or t
 
 ## Open the review queue
 
-Go to **Invoices** › **Uploads**. The **Upload queue** strip counts records in **Needs review** and **Failed**, and the grid lists every upload.
+Go to **Invoices** › **Uploads**. The **Upload queue** strip counts records in **Needs review** and **Failed**, and the grid lists every upload. Files a customer uploaded through the white-label portal carry an **Uploaded by customer** chip; choose **Portal** under **Type** to see only those.
 
 <Steps>
   <Step title="Filter to records needing attention">
-    Click the **Needs Review** filter. It shows uploads that failed, are in review or look like duplicates. Open one with the status **Needs review**.
+    Click the **Needs review** filter. It shows uploads that failed, are in review or look like duplicates. Open one with the status **Needs review**.
   </Step>
   <Step title="Open the record">
     Click the row. The detail page title reads `Upload #id`, with the file name underneath.
   </Step>
   <Step title="Compare extracted data to the source">
-    The **Overview** tab shows the source document beside the extracted metadata. Use the zoom and rotate controls to read the original. Cross-check the values in the **Invoices**, **Connections**, **Line items** and **Raw Output** tabs against the document. To correct a value before you migrate, double-click its cell on the **Invoices** or **Line items** tab. See [Editing extracted data](/invoices#editing-extracted-data).
+    The **Overview** tab shows the source document beside the extracted metadata. Use the zoom and rotate controls to read the original. Cross-check the values in the **Invoices**, **Connections**, **Line items** and **Raw output** tabs against the document. To correct a value before you migrate, double-click its cell on the **Invoices** or **Line items** tab. See [Editing extracted data](/invoices#editing-extracted-data).
   </Step>
 </Steps>
 
@@ -86,7 +86,7 @@ Approval confirms the data; it does not yet create the invoice. To do that, migr
 </Steps>
 
 <Tip>
-  Need the extracted data outside UMS? Use **Export to CSV** in the detail header to download the result as `utiliread-<id>.csv`.
+  Need the extracted data outside UMS? Use **Export CSV** in the detail header to download the result as `utiliread-<id>.csv`.
 </Tip>
 
 ## Accuracy and processing stats

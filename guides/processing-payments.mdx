@@ -95,18 +95,18 @@ Templates include **Xero Bills CSV**, **MYOB Service Purchases**, **NetSuite Ven
 
 <Steps>
   <Step title="Open the file">
-    Open the new file from the **Files** tab. A **Created** file shows **Process**, and an **Invoices linked** file shows **Resume Processing**: click it to generate the file content and move the file to **Processed**. If a later file's content is missing, click **Generate File Content**; it's disabled once approval has started. Use **Refresh Content** to re-render a **Processed** or **Release ready** file after an underlying invoice changes; it doesn't change the status.
+    Open the new file from the **Files** tab. A **Created** file shows **Process**, and an **Invoices linked** file shows **Resume Processing**: click it to generate the file content and move the file to **Processed**. If a later file's content is missing, click **Generate file content**; it's disabled once approval has started. Use **Refresh content** to re-render a **Processed** or **Release ready** file after an underlying invoice changes; it doesn't change the status.
   </Step>
 
   <Step title="Submit for approval">
-    From **Processed** or **Release ready**, click **Submit for Approval**. To have the file checked first, click **Raise for Review** (shown only on **Processed** files), then **Start Review**, **Mark Review Successful** and **Release for Approval**. **Release for Approval** moves the file to **Release ready**; then click **Submit for Approval**.
+    From **Processed** or **Release ready**, click **Submit for approval**. To have the file checked first, click **Raise for review** (shown only on **Processed** files), then **Start review** and **Mark review successful**. Once the review has passed, click **Submit for approval**; it moves the file to **Release ready**. Then click **Submit for approval** again to send it to the approver.
   </Step>
 
   <Step title="Approve">
     The approver clicks **Approve** and can add a comment. Approvers also see the file under **Your approvals** on the Payments **Overview** tab.
 
     <Warning>
-      If the file total exceeds the group's dual-approval threshold, or it's an ABA file in which a payee's bank details changed recently (whatever the amount), click **Escalate to Secondary Approval**. The secondary approver clicks **Grant Secondary Approval**, then the primary approver clicks **Final Approve**. Each approval records the approver and time.
+      If the file total exceeds the group's dual-approval threshold, or it's an ABA file in which a payee's bank details changed recently (whatever the amount), click **Escalate to secondary approval**. The secondary approver clicks **Grant secondary approval**, then the primary approver clicks **Final approve**. Each approval records the approver and time.
     </Warning>
 
     {/* screenshot-stale */}
@@ -124,11 +124,11 @@ Templates include **Xero Bills CSV**, **MYOB Service Purchases**, **NetSuite Ven
   </Step>
 
   <Step title="Mark the payment as made">
-    After your bank or ERP confirms the transfer, click **Mark Payment Made**. If the payment is rejected, click **Mark Rejected**, or **Record Rejections** to log which lines failed. From **Payment rejected**, **Reissue Rejected Lines** creates a new file containing only the rejected invoices.
+    After your bank or ERP confirms the transfer, click **Mark payment made**. If the payment is rejected, click **Mark rejected**, or **Record rejections** to log which lines failed. From **Payment rejected**, **Reissue rejected lines** creates a new file containing only the rejected invoices.
   </Step>
 </Steps>
 
-**Hold** puts a file on hold at any point before it's sent; **Release Hold** returns it. While a file is unreleased (**Created**, **Invoices linked**, **Processed**, **Review raised** or **On hold**) and has never been approved, sent or rejected, **Regenerate** rebuilds it and **Delete file** removes it. A held file can't be rebuilt or deleted once it has been submitted for approval.
+**Hold** puts a file on hold at any point before it's sent. The **Hold payment file** dialog needs a reason; leaving it empty shows an error on the field. **Release hold** returns the file. While a file is unreleased (**Created**, **Invoices linked**, **Processed**, **Review raised** or **On hold**) and has never been approved, sent or rejected, **Regenerate** rebuilds it and **Delete file** removes it. A held file can't be rebuilt or deleted once it has been submitted for approval.
 
 ## In-credit invoices and regeneration
 

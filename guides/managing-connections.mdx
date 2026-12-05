@@ -22,17 +22,17 @@ A connection is an individual utility meter point: an electricity `NMI`, a gas `
 
 <Steps>
   <Step title="Open the create drawer">
-    Go to **Portfolio** › **Connections**. On the **Connections** tab, click **New Connection** to open the **Create New Connection** drawer.
+    Go to **Portfolio** › **Connections**. On the **Connections** tab, click **New connection** to open the **New connection** drawer.
 
     {/* screenshot-stale */}
     <Frame>
-      ![The Create Connection drawer with the identifier, utility, and namespace fields](/images/connections/connection-create.png)
+      ![The New connection drawer with the connection ID, utility and namespace fields](/images/connections/connection-create.png)
     </Frame>
   </Step>
   <Step title="Fill in the connection information">
     In **Connection Information**, enter:
 
-    - The identifier *(required)*: the `NMI` for electricity, the `MIRN` for gas, or the meter reference for water.
+    - The connection ID *(required)*: the `NMI` for electricity, the `MIRN` for gas, or the meter reference for water.
     - The connection address.
     - The utility *(required)*.
     - The namespace *(required)*, for example `AU_DEFAULT`.
@@ -45,27 +45,27 @@ A connection is an individual utility meter point: an electricity `NMI`, a gas `
     - **Dates**: when the connection was established or abolished.
   </Step>
   <Step title="Save">
-    Click **Save**. The drawer closes and the connection appears in the list. Click its identifier to open it.
+    Click **Save**. The drawer closes and the connection appears in the list. Click its **Connection ID** to open it.
   </Step>
 </Steps>
 
 <Tip>
-  If an invoice has already mentioned the identifier, create the connection from **Needs setup** instead. Click **Create connection** on its row: the form is pre-filled from the invoice, and saving links those invoices to the new connection.
+  If an invoice has already mentioned the connection ID, create the connection from **Needs setup** instead. Click **Create connection** on its row: the form is pre-filled from the invoice, and saving links those invoices to the new connection.
 </Tip>
 
 ## Linking, metering and retail accounts
 
-The connection page's header actions handle the remaining relationships. Only **Add to Site** shows a label; hover over the icon buttons to see their names.
+The connection page's header actions handle the remaining relationships. Each action shows its label.
 
 <Steps>
   <Step title="Link the connection to a site">
-    Click **Add to Site** to open the **Add Connection to Site** drawer. Choose the [site](/sites) and save. The connection's location then appears on the **Overview** tab.
+    Click **Add to site** to open the **Add connection to site** drawer. Choose the [site](/sites) and save. The connection's location then appears on the **Overview** tab.
   </Step>
   <Step title="Add meters and registers">
-    Click **New Meter** to add a physical meter. Open the meter and click **New Register** to add its measurement channels. See [Meters, registers and reads](/meters).
+    Click **New meter** to add a physical meter. Open the meter and click **New Register** to add its measurement channels. See [Meters, registers and reads](/meters).
   </Step>
   <Step title="Attach a retail account">
-    Click **New Retail Account** to record the retailer's account reference for this connection. Incoming [invoices](/invoices) are matched to the connection through it. See [Retail accounts](/retail-accounts).
+    Click **New retail account** to record the supplier's account reference for this connection. Incoming [invoices](/invoices) are matched to the connection through it. See [Retail accounts](/retail-accounts).
   </Step>
 </Steps>
 
@@ -78,7 +78,7 @@ A sub-connection is a submeter beneath a connection, such as a tenant's supply o
     Open the connection the submeter sits beneath.
   </Step>
   <Step title="Add the sub-connection">
-    Click **Add Sub-Connection** in the header. If the connection has no sub-connections yet, you can also go to **Metering** › **Sub-connections** and click **Add Sub-Connection** there. Enter the identifier, utility and namespace, set how it contributes to the parent, and save.
+    Click **Add sub-connection** in the header. If the connection has no sub-connections yet, you can also go to **Metering** › **Sub-connections** and click **Add sub-connection** there. Enter the connection ID, utility and namespace, set how it contributes to the parent, and save.
   </Step>
 </Steps>
 
@@ -91,4 +91,4 @@ A sub-connection takes its site, retail accounts and agreements from its parent,
 
 ## Archiving or deleting a connection
 
-Go to **Settings**. Under **Data management**, click **Archive connection** to set it inactive, or **Delete connection** to remove it. A deleted connection can't be recovered.
+Go to **Settings**. Under **Danger zone**, click **Archive connection** to set it inactive, or **Delete connection** to remove it. A deleted connection can't be recovered.

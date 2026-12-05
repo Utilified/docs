@@ -12,6 +12,7 @@ The **Inbox** is where emails sent by energy retailers land. Each account has it
 
 Click **Inbox** in the unlabelled group at the top of the sidebar, under **Home**.
 
+{/* screenshot-stale */}
 <Frame>
   ![The UMS Inbox with its status filters, message list and preview pane](/images/navigation/inbox.png)
 </Frame>
@@ -42,18 +43,18 @@ The Inbox is a split view: a filterable list on the left, the selected message o
 
 | Tab              | Shows                                                                 |
 | ---------------- | --------------------------------------------------------------------- |
-| **Needs Review** | Received, failed, no data match, or processed with errors             |
+| **Needs review** | Received, failed, no data match, or processed with errors             |
 | **Skipped**      | Messages classified as a non-invoice type                             |
 | **Duplicates**   | Messages that duplicate an invoice already in UMS                     |
 | **Unmatched**    | Mail no account claimed, and mail held for failing the sender check   |
-| **In Progress**  | Messages being processed                                              |
+| **In progress**  | Messages being processed                                              |
 | **Processed**    | Messages processed successfully                                       |
 | **Archived**     | Archived and excluded messages                                        |
 | **All**          | Every message                                                         |
 
 Above the list, filter by **Account** and **Type**, or use **Search**.
 
-Each row shows the subject (bold when unread), sender, received date and chips for the type, status and pipeline outcome, for example `2 invoices`, `OCR failed` or `OCR review`. Tick rows to **Exclude** or **Archive** them in bulk. The list refreshes every 30 seconds, and **Load more** pages through older messages.
+Each row shows the subject (bold when unread), sender, received date and chips for the type, status and pipeline outcome, for example `2 invoices`, `OCR failed` or `OCR review`. Tick rows to **Exclude** or **Archive** them in bulk. The list refreshes every 30 seconds; click **Refresh** in the page header to refresh it now. **Load more** pages through older messages.
 
 Keyboard shortcuts: `j`/`k` (or the arrow keys) move through the list, `a` archives, `x` excludes, `r` reprocesses, and `Enter` marks the selected message read.
 
@@ -83,6 +84,8 @@ Keyboard shortcuts: `j`/`k` (or the arrow keys) move through the list, `a` archi
 Selecting a message opens its sender, recipient, date and linked account, the email body, its attachments and the pipeline result, including any duplicates detected and invoices created. Click the type chip to change the classification, or the status chip to change the status.
 
 The toolbar has **Forward to me**, **Reprocess** (when the message can be reprocessed), **Mark Excluded**, **Archive**, **Refresh** and **Close**.
+
+A message opened on its own page (`/inbox/[id]`) has two header actions: **Forward email** and **Reprocess with OCR**.
 
 <Info>
   The same inbox appears on an account's detail page as the **Inbox** view of its **Invoices** tab, scoped to that account. The view shows only when the account has an inbox email address.
