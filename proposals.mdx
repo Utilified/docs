@@ -19,30 +19,28 @@ The list shows each proposal's **Title**, **Site**, **Status**, **Issued** date 
 
 ## Creating a proposal
 
+A new proposal is drafted from a run in **Model opportunities**, the same screen as a [new scenario](/scenarios#new-scenario).
+
 <Steps>
-  <Step title="Start an assessment">
-    Click **New proposal**. UMS opens the **New assessment** wizard.
+  <Step title="Start the run">
+    Click **New proposal**. UMS opens **Model opportunities** with **Draft a proposal from the results** already ticked.
   </Step>
   <Step title="Choose the site">
-    On the **Site** step, select the site to assess. UMS skips this step when the site is already chosen.
+    Under **Where**, pick the **Site**. Proposals are drafted for a site, so the option is unavailable for a retail account.
   </Step>
-  <Step title="Set the assessment details">
-    On the **Assessment** step, choose the **Template** and the **Assumptions**.
-
-    Enter a **Proposal title**, or leave it blank to use the suggested one. You can change it in the editor.
-
-    For the **Baseline period**, keep the default period or pick **Choose dates** and set **From** and **To**.
+  <Step title="Choose what to explore">
+    Tick the measures to model, or pick a **Quick start**. Enter a **Name (optional)** if you like.
   </Step>
-  <Step title="Create it">
-    **What happens when you create it** summarises what the assessment will do. Click **Create assessment**. UMS opens the draft proposal for you to review before anything is issued.
+  <Step title="Run it">
+    Click **Run**. UMS runs the scenarios and opens the draft proposal for you to review before anything is issued.
   </Step>
 </Steps>
 
 ### Starting from a study
 
-You can also start a proposal from a completed tariff review or solar and battery study. On its **Overview**, click **Create proposal**. The wizard opens with that study attached and lists it under **What happens when you create it**.
+You can also start a proposal from a completed tariff review or solar and battery study. On its **Overview**, click **Create proposal**. UMS drafts the proposal from that study as it is, without running anything new, and opens it.
 
-When a tariff review is attached, the proposal reuses its saved assumptions and results. **Assumptions** is hidden and the baseline period is fixed to the review's period.
+If the study isn't on a site, UMS asks **Which site is the proposal for?** Pick the **Site**, then click **Draft proposal**.
 
 ## Editing a proposal
 
@@ -54,11 +52,13 @@ Click a row in the list to open the proposal editor. The editor has three panes:
 
 On narrower screens the panes become tabs: **Sections**, **Preview** and **Edit section**.
 
+A draft shows its figures inc GST. Click **Show ex GST** in the header to see them ex GST, and **Show inc GST** to switch back. An issued proposal shows the GST basis it was issued with.
+
 Changes save automatically. The readiness bar shows **Saving** or **Saved**. If a save fails, it shows the error. Click **Retry**.
 
 Joule can draft narrative text from the proposal's figures. Select a section and click **Draft with Joule**. Once Joule has drafted a section, the button reads **Regenerate with Joule**. To draft every section at once, click **Draft all with Joule** in the readiness bar. Wait for the analysis to finish before you ask it to draft. If you have already written text in a section, UMS asks before replacing it.
 
-The **Tariff options**, **Power factor and demand** and **Solar and battery** sections list their costed options under **Options shown**. Tick the options the section presents. At least one stays shown.
+The **Tariff options**, **Power factor and demand** and **Solar and battery** sections list their costed options under **Options shown**. Tick the options the section presents. At least one stays shown. When **Solar and battery** presents more than one system, **Featured system** picks the one that leads the summary, the charts and the return. It starts on **The study's recommendation**.
 
 ## Issuing a proposal
 
