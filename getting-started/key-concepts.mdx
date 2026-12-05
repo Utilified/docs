@@ -1,5 +1,5 @@
 ---
-title: "Key Concepts"
+title: "Key concepts"
 description: "Understand the UMS data model — the account hierarchy, core entities, invoice and brokerage workflows, utility types, and common terminology."
 ---
 
@@ -15,7 +15,7 @@ Organisation (your company)
     ├── Site (physical location)
     │   └── Connection (utility meter — NMI, MIRN)
     │       ├── Meter → Register → Reads (consumption data)
-    │       └── Retail Account (retailer's account reference)
+    │       └── Retail account (supplier's account reference)
     ├── Agreement (energy contract with a supplier)
     │   ├── Agreement Connections (which meters are covered)
     │   └── Tariff Group → Tariff → Tariff Rates
@@ -24,7 +24,7 @@ Organisation (your company)
     └── Contact (people associated with the account)
 ```
 
-The tree shows the usual shape. A connection can be created without a site and added to one later with **Add to Site**, and a retail account can cover several connections.
+The tree shows the usual shape. A connection can be created without a site and added to one later with **Add to site**, and a retail account can cover several connections.
 
 ## Core entities
 
@@ -38,7 +38,7 @@ A physical location where energy is consumed. Each site has an address and can c
 
 ### Connection
 
-An individual utility meter point. For electricity, this is identified by a **NMI** (National Meter Identifier). For gas, it is a **MIRN** (Meter Installation Reference Number). A connection is usually linked to a site, and can have multiple meters and registers.
+An individual utility meter point. For electricity, this is identified by a **NMI** (National Meter Identifier). For gas, it is a **MIRN** (Meter Installation Reference Number). Where a screen lists connections of more than one utility, the column is called **Connection ID**, with a tooltip naming the NMI or MIRN. A connection is usually linked to a site, and can have multiple meters and registers.
 
 ### Agreement
 
@@ -46,11 +46,19 @@ An energy contract between an account and a supplier. Agreements have a type (**
 
 ### Supplier
 
-An energy retailer or metering provider. Suppliers are linked to agreements and invoices. Common types are **Retailer** and **Metering Provider**. See [Supplier types](/suppliers#supplier-types).
+A company that supplies or meters a utility, such as an energy retailer, a network or a metering provider. UMS calls them all suppliers. Suppliers are linked to agreements and invoices. Common supplier types are **Retailer** and **Metering Provider**. See [Supplier types](/suppliers#supplier-types).
 
-### Retail Account
+### Retail account
 
-The account reference that an energy retailer assigns to one or more connections. Retail accounts are the key link between your internal structure and the retailer's billing system — they are how incoming invoices get matched to the correct account and connection.
+The account reference that a supplier assigns to one or more connections. Retail accounts are the key link between your internal structure and the supplier's billing system — they are how incoming invoices get matched to the correct account and connection.
+
+### Data feed
+
+A named feed that brings external data into UMS for one account and one data type. Its data sources deliver files by SFTP, API or email. See [Data feeds](/data-feeds).
+
+### Scenario
+
+A model of what a site or retail account could save, such as a tariff review or a solar and battery assessment. See [Scenarios](/scenarios).
 
 ### Invoice
 
@@ -70,7 +78,7 @@ Email arrives → Inbox → UtiliRead (OCR) → Invoice created → Validation �
 
 <Steps>
   <Step title="Emails arrive in the Inbox">
-    Emails from energy retailers arrive in the **Inbox**.
+    Emails from energy suppliers arrive in the **Inbox**.
   </Step>
   <Step title="UtiliRead extracts the data">
     **UtiliRead** extracts data from PDF attachments using OCR.

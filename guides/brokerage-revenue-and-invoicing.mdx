@@ -1,6 +1,6 @@
 ---
 title: "Brokerage revenue and invoicing"
-description: "The month-end brokerage workflow in UMS: run and approve revenue, raise invoices to retailers, process supplier statements (RCTIs), correct revenue, and handle retailer disputes."
+description: "The month-end brokerage workflow in UMS: run and approve revenue, raise invoices to suppliers, process supplier statements (RCTIs), correct revenue, and handle supplier disputes."
 ums_routes:
   [
     "/brokerage/runs",
@@ -17,25 +17,25 @@ ums_routes:
   ]
 ---
 
-This guide follows brokerage revenue from calculation to a paid invoice, and covers what to do when a figure is wrong or a retailer disputes an invoice. Everything here lives under **Billing** → **Brokerage**.
+This guide follows brokerage revenue from calculation to a paid invoice, and covers what to do when a figure is wrong or a supplier disputes an invoice. Everything here lives under **Billing** → **Brokerage**.
 
 <Info>
-  The Brokerage hub has six tabs: **Overview**, **Contracts**, **Revenue**, **Runs**, **Invoices & RCTIs** and **Analytics**. The header actions, such as **New run**, **Raise invoice**, import and settings, are available from every tab. Off their own tab they show as icons; hover to see the name.
+  The Brokerage hub has six tabs: **Overview**, **Contracts**, **Revenue**, **Runs**, **Invoices & RCTIs** and **Analytics**. The header actions, such as **New run**, **Raise invoice**, **Import** and **Settings**, are available from every tab, each with its label.
 </Info>
 
 ## How revenue gets billed
 
-Each contract (brokerage record, identified by its **OppID** — the external ID) earns revenue for each connection (NMI or MIRN) and period. That revenue is billed in one of two ways, set per supplier:
+Each contract (brokerage record, identified by its **Opportunity ID** — the external ID) earns revenue for each connection (NMI or MIRN) and period. That revenue is billed in one of two ways, set per supplier:
 
 | Supplier pays by | What you do | Typical suppliers |
 | --- | --- | --- |
-| **Invoice from Utilified** | Run revenue, then **Raise invoice** into Xero | Most retailers |
+| **Invoice from Utilified** | Run revenue, then **Raise invoice** into Xero | Most energy suppliers |
 | **RCTI** (a statement the supplier sends you) | Import the supplier's statement and **Accept** it | Metering providers, such as Metering Dynamics (Yurika) |
 
 You can see and change each supplier's method under **Invoices & RCTIs** → **Supplier billing**. Metering providers default to RCTI.
 
 <Note>
-  Every contract also has an **Invoice Recipient** (contract **Settings** tab): **Supplier** or **Account**. To bill the retailer, set it to **Supplier**. A contract set to **Account** is invoiced to the customer on its own invoice.
+  Every contract also has an **Invoice recipient** (contract **Settings** tab): **Supplier** or **Account**. To bill the supplier, set it to **Supplier**. A contract set to **Account** is invoiced to the customer on its own invoice.
 </Note>
 
 ## The monthly workflow
@@ -82,7 +82,7 @@ To see how the month landed against forecast, and what's at risk next, open the 
 A run calculates revenue for a set of contracts up to an end date. Start one in either of two ways:
 
 - **New run** on the **Runs** tab opens the **Brokerage Run** wizard.
-- **Run for this contract** (the icon on a contract's page) asks you to confirm. Click **Start run** to start a draft run of that contract up to today and open it.
+- **Run for this contract** on a contract's page asks **Start a run for this contract?**. Click **Start run** to start a draft run of that contract up to today and open it.
 
 <Steps>
   <Step title="Records">
@@ -103,11 +103,11 @@ A run calculates revenue for a set of contracts up to an end date. Start one in 
   </Step>
 </Steps>
 
-On the run's page, **Overview** shows the run's totals and the **If committed** preview, **Revenue** lists its draft lines and **Records** lists the contracts it covered. From a draft you can **Commit run** (or **Submit for approval**) or **Discard** it. **Retry calculation** starts a new draft over the same contracts and dates. To analyse revenue outside UMS, use **Export CSV** on the **Revenue** tab.
+On the run's page, **Overview** shows the run's totals and the **If committed** preview, **Revenue** lists its draft lines and **Records** lists the contracts it covered. From a draft you can **Commit run** (or **Submit for approval**) or **Discard** it. Each asks you to confirm: **Commit this run?** with **Commit run**, or **Discard this run?** with **Discard run**. **Retry calculation** starts a new draft over the same contracts and dates. To analyse revenue outside UMS, use **Export CSV** on the **Revenue** tab.
 
 ### Approvals
 
-Approval rules live in **Brokerage settings**: click the settings icon in the Brokerage header. In the **Approval** section:
+Approval rules live in **Brokerage settings**: click **Settings** in the Brokerage header. In the **Approval** section:
 
 - Scheduled runs (**Scheduled runs** section) always wait for approval. Manual runs wait only when **Manual Runs Require Approval** is on.
 - **Approvers** can approve a run. Leave it empty to let anyone with brokerage edit access approve.
@@ -138,7 +138,7 @@ When a supplier sends you a statement of what it is paying (a recipient-created 
     - **Update** — the statement fills in a calculated figure ("Fills in calculated $X with $Y"); the difference shows as a variance.
     - **Create** — no calculated line existed, so one is added.
     - **Error** — fix and re-upload, or tick **Exclude** for that row. For example, a row that matches several contracts can't be placed.
-    - A row on a contract set to bill the customer is still matched, with a warning to set its **Invoice Recipient** to **Supplier**.
+    - A row on a contract set to bill the customer is still matched, with a warning to set its **Invoice recipient** to **Supplier**.
 
     If a row overlaps revenue that's already billed, tick **Adjustment** (or **Mark N overlap(s) as adjustments**) to record it as the supplier's difference instead.
 
@@ -162,14 +162,14 @@ Calculated revenue is read-only once a run is committed, so the original figure 
 
 | To... | Use | Notes |
 | --- | --- | --- |
-| Set a line to the retailer's figure | **Adjust or override** → **Corrected total** | Enter the amount (and optionally **Quantity**, e.g. kWh). UMS records the difference. |
+| Set a line to the supplier's figure | **Adjust or override** → **Corrected total** | Enter the amount (and optionally **Quantity**, e.g. kWh). UMS records the difference. |
 | Cancel a line (already paid, duplicate) | **Adjust or override** → **Corrected total** of `0` | The line nets to zero and won't be billed again. |
 | Add or remove a set amount | **Adjust or override** → **Difference** | Negative reduces, positive adds. |
-| Put a line on the right contract | **Move to another OppID** | The amount, and any invoice or payment, stay as they are. |
-| Remove a line that shouldn't exist | Delete (bin icon) | Only lines not on a live invoice or RCTI. |
+| Put a line on the right contract | **Move to another opportunity ID** (enter the **New opportunity ID**) | The amount, and any invoice or payment, stay as they are. |
+| Remove a line that shouldn't exist | **Delete**, then **Delete record** to confirm | Only lines not on a live invoice or RCTI. |
 
 <Warning>
-  If you move a line but the old OppID still covers that NMI for the period, UMS asks you to confirm. End or remove the NMI on the old OppID's agreement afterwards, or a later run will bill the period there again.
+  If you move a line but the old opportunity ID still covers that NMI for the period, UMS asks you to confirm. End or remove the NMI on the old opportunity ID's agreement afterwards, or a later run will bill the period there again.
 </Warning>
 
 ### Proposed adjustments from a run
@@ -187,14 +187,14 @@ A run that doesn't go through approval has no **Approval** tab. After you commit
 
 The **Revenue** tab's **Coverage** view shows each connection by month as **Billed**, **Calculated**, **RCTI**, **Gap** or **Excluded**, with the reason for each gap: not installed, no invoice, no meter data, missing tariff rate, account inactive, or not yet run. Fix the cause, then rerun.
 
-## When a retailer disputes an invoice
+## When a supplier disputes an invoice
 
 <Steps>
   <Step title="Find the lines">
     On **Invoices & RCTIs**, click **View & reconcile** on the invoice.
   </Step>
   <Step title="Choose the fix">
-    - **Wrong amounts on a draft or unpaid invoice:** select the affected rows and click **Release selected**. This returns them to unbilled without voiding the invoice or changing Xero. Remove those lines from the invoice in Xero before you raise the rows again, or you may bill them twice. Correct them with **Adjust or override**, then raise them again.
+    - **Wrong amounts on a draft or unpaid invoice:** select the affected rows and click **Release selected**, then confirm with **Release rows**. This returns them to unbilled without voiding the invoice or changing Xero. Remove those lines from the invoice in Xero before you raise the rows again, or you may bill them twice. Correct them with **Adjust or override**, then raise them again.
     - **The whole invoice is wrong:** use **Void invoice** from the row menu. This cancels it in Xero and releases every line.
     - **The invoice is paid:** lines can't be released. Raise a credit or a corrected line on the next invoice instead.
   </Step>
@@ -218,7 +218,7 @@ The **Revenue** tab's **Coverage** view shows each connection by month as **Bill
 | "… is already invoiced for this connection", "… is already on a statement …" or "… only partly overlaps …" (RCTI preview) | The row clashes with billed, statement or calculated revenue | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row, or correct the file and upload it again. |
 | "RCTI … from this supplier is already uploaded" | That RCTI number exists for the supplier | Delete the earlier RCTI (if not accepted) or use a different number. |
 | A line can't be edited | Draft and committed calculated revenue is read-only, and lines on a live invoice or RCTI are locked | Correct a committed line with **Adjust or override**. |
-| A line can't be moved | It's draft revenue, an adjustment line or on any RCTI; it's invoiced and the new OppID bills a different party; or the new OppID doesn't cover the NMI for the period or already has revenue for it | Move the line an adjustment corrects instead. Otherwise fix the cause: for an RCTI that isn't accepted, delete it, move the line and upload it again. |
+| A line can't be moved | It's draft revenue, an adjustment line or on any RCTI; it's invoiced and the new opportunity ID bills a different party; or the new opportunity ID doesn't cover the NMI for the period or already has revenue for it | Move the line an adjustment corrects instead. Otherwise fix the cause: for an RCTI that isn't accepted, delete it, move the line and upload it again. |
 | A supplier appears twice in **Select suppliers** (e.g. a parent and its retail entity) | Supplier family | Choose the parent: it covers contracts under every entity in the family. |
 
 ## Related

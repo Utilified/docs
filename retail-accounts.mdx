@@ -1,6 +1,6 @@
 ---
-title: "Retail Accounts"
-description: "Manage retailer account references in UMS, link them to your connections, and understand how incoming invoices are matched to the right account."
+title: "Retail accounts"
+description: "Manage supplier account references in UMS, link them to your connections, and understand how incoming invoices are matched to the right account."
 ums_routes:
   - "/retail-accounts"
   - "/retail-accounts/[id]"
@@ -10,7 +10,7 @@ ums_routes:
   - "/retail-accounts/merge-recommendations"
 ---
 
-Retail accounts are the account references that energy retailers assign to your [connections](/connections). They link your internal account structure to the retailer's billing system, and they are how incoming [invoices](/invoices) get matched to the correct [account](/accounts) and connection.
+Retail accounts are the account references that energy suppliers assign to your [connections](/connections). They link your internal account structure to the supplier's billing system, and they are how incoming [invoices](/invoices) get matched to the correct [account](/accounts) and connection.
 
 ## Where to find it
 
@@ -22,7 +22,7 @@ Open **Accounts** in the **Portfolio** group of the sidebar, then select the **R
 
 {/* screenshot-stale */}
 <Frame>
-  ![UMS Retail Accounts list showing retailer account references](/images/retail-accounts/retail-accounts-list.png)
+  ![UMS Retail accounts list showing supplier account references](/images/retail-accounts/retail-accounts-list.png)
 </Frame>
 
 ## Retail accounts list
@@ -38,15 +38,15 @@ The view switch above the grid filters the list:
 
 | Column                 | Description                                                    |
 | ---------------------- | -------------------------------------------------------------- |
-| **Account ID**         | The retailer's account reference. Click it to open the account |
-| **Supplier**           | The retailer that issued the account                           |
+| **Account ID**         | The supplier's account reference. Click it to open the account |
+| **Supplier**           | The supplier that issued the account                           |
 | **Account**            | Your internal account the retail account belongs to            |
 | **Status**             | Lifecycle status (see below)                                   |
-| **Connection**         | The linked connection identifier (NMI or MIRN)                 |
-| **Match Tolerance**    | Allowable variance when matching invoice values in validation  |
-| **Billing Freq.**      | How often the retailer is expected to bill (used by gap checks) |
-| **Next Bill Expected** | When the next bill is due to arrive                            |
-| **Opened** / **Closed** | When the account opened and closed with the retailer          |
+| **Connection**         | The linked connection ID (NMI or MIRN)                         |
+| **Match tolerance**    | Allowable variance when matching invoice values in validation  |
+| **Billing frequency**  | How often the supplier is expected to bill (used by gap checks) |
+| **Next bill expected** | When the next bill is due to arrive                            |
+| **Opened** / **Closed** | When the account opened and closed with the supplier          |
 | **Created** / **Edited** | When the record was created and last changed in UMS          |
 
 The grid also shows whether invoice validation and gap checks are switched on for each account.
@@ -55,20 +55,20 @@ The grid also shows whether invoice validation and gap checks are switched on fo
 
 | Action                       | What it does                                                  |
 | ---------------------------- | ------------------------------------------------------------- |
-| **New Retail Account**       | Opens a drawer to create a retail account                     |
+| **New retail account**       | Opens a drawer to create a retail account                     |
 | **Update from CSV**          | Bulk-updates existing retail accounts from a spreadsheet      |
-| **Generate Retail Accounts** | Generates retail accounts for agreement connections on retail agreements that have none and start no later than 30 days from today. If an unlinked retail account already exists, UMS links it instead of creating a new one. New accounts start as **Drafted** on the **Review** step, where you can change the status |
-| **Merge Retail Accounts**    | Combines duplicate accounts (see below)                       |
-| **Merge Recommendations**    | Lists accounts with the **Activation pending** status alongside any previous account UMS finds on the same connection. Tick **Merge** or **Close Previous** on each row, then click **Process Changes** |
+| **Generate retail accounts** | Generates retail accounts for agreement connections on retail agreements that have none and start no later than 30 days from today. If an unlinked retail account already exists, UMS links it instead of creating a new one. New accounts start as **Drafted** on the **Review** step, where you can change the status |
+| **Merge retail accounts**    | Combines duplicate accounts (see below)                       |
+| **Merge recommendations**    | Lists accounts with the **Activation pending** status alongside any previous account UMS finds on the same connection. Tick **Merge** or **Close previous** on each row, then click **Process Changes** |
 
 ### Creating a retail account
 
-Click **New Retail Account** to open the drawer. Enter the retailer's account reference and link the supplier, account and connection. You can also set a parent retail account, the open and close dates and the status.
+Click **New retail account** to open the drawer. Enter the supplier's account reference and link the supplier, account and connection. You can also set a parent retail account, the open and close dates and the status.
 
 Set validation, billing and payment file settings, such as match tolerance, expected billing frequency and payment terms, on the detail page's **Settings** tab. Switch gap checks on or off on its **Validation** tab.
 
 <Note>
-  A retail account links one connection to one retailer reference. When a connection transfers between retailers, keep a separate retail account per retailer so each keeps its own billing history: activate the new account (which closes the old one), close the old account yourself, or use **Close Previous** in **Merge Recommendations**.
+  A retail account links one connection to one supplier reference. When a connection transfers between suppliers, keep a separate retail account per supplier so each keeps its own billing history: activate the new account (which closes the old one), close the old account yourself, or use **Close previous** in **Merge recommendations**.
 </Note>
 
 ## Statuses
@@ -91,14 +91,14 @@ The list and the detail page header label the same statuses slightly differently
   ![A retail account detail page with its tabbed interface and details panel](/images/retail-accounts/retail-account-detail.png)
 </Frame>
 
-The header shows the retailer's account reference, a status chip and links to its account, supplier and connection.
+The header shows the supplier's account reference, a status chip and links to its account, supplier and connection.
 
 | Tab            | What it shows                                                                                   |
 | -------------- | ----------------------------------------------------------------------------------------------- |
-| **Overview**   | **Retail Account Details**, a **Validation** summary and, if you have Modelling access, a **Scenarios** card |
+| **Overview**   | **Retail account details**, a **Validation** summary and, if you have Modelling access, a **Scenarios** card |
 | **Invoices**   | **Calendar** (billing-period calendar) and **Grid** (invoice list with a document preview) views |
-| **Validation** | Validation and gap-check state, and open gaps. **Run Validation** asks for a **Period From** and **Period To**, then **Generate** runs it. The badge counts open items |
-| **Ledger**     | Charges and payments with the outstanding balance. Add a **Payment**, **Adjustment** or **Opening Balance** row and click **Add**. **Set opening balance** records a starting balance |
+| **Validation** | Validation and gap-check state, and open gaps. **Run validation** opens **Generate a validation invoice**, which asks for a **Period from** and **Period to**. Click **Generate invoice** to run it. The badge counts open items |
+| **Ledger**     | Charges and payments with the outstanding balance. Add a **Payment**, **Adjustment** or **Opening balance** row and click **Add row**. **Set opening balance** records a starting balance. To remove a row, confirm **Delete this invoice row?** with **Delete row** |
 | **Agreements** | **Agreements** view: linked [agreement](/agreements) connections. **Tariffs** view: [tariff](/tariffs) assignments, with **Assign / switch tariff** |
 | **Settings**   | Account details, validation and billing settings, payment file settings and the change history |
 
@@ -109,12 +109,12 @@ The **Scenarios** card lists tariff-review [scenarios](/scenarios) for the accou
 | Action                             | What it does                                                                 |
 | ---------------------------------- | ---------------------------------------------------------------------------- |
 | **Assign tariff**                  | Opens the **Tariffs** view of the **Agreements** tab and the assign/switch tariff dialog |
-| **New Associated Retail Account**  | Creates a retail account linked under this one                               |
+| **New associated retail account**  | Creates a retail account linked under this one                               |
 | **Activate**                       | Activates the account. Hidden when it is already active                      |
 | **Close account**                  | Closes the account on a date you choose. Hidden when it is already inactive  |
 | **Tender this**                    | Opens **Ready to tender** in the Utilified tender product in a new tab, with the account's connection selected. Only shown when your organisation runs energy tenders as a broker |
 
-Activating an account also closes the other **Active**, **Activation pending**, **Deactivation pending**, **Suggested** and **Draft** accounts on the connection. Accounts whose open date is in the future are left as they are. Tick **Mark as Pending** to close those as **Deactivation pending** instead of **Inactive**. When closing, tick **Mark as Pending** to close this account as **Deactivation pending**.
+Activating an account also closes the other **Active**, **Activation pending**, **Deactivation pending**, **Suggested** and **Draft** accounts on the connection. Accounts whose open date is in the future are left as they are. Tick **Mark as pending** to close those as **Deactivation pending** instead of **Inactive**. When closing, tick **Mark as pending** to close this account as **Deactivation pending**.
 
 ## Merging retail accounts
 
@@ -122,7 +122,7 @@ When duplicate retail accounts exist for the same connection, merge them into a 
 
 <Steps>
   <Step title="Select">
-    Click **Merge Retail Accounts**. Choose the root account to keep, then add the accounts to merge into it.
+    Click **Merge retail accounts**. Choose the root account to keep, then add the accounts to merge into it.
   </Step>
   <Step title="Review">
     Click **Review**. Check the root and the accounts being merged, each with its supplier reference and open and close dates.
@@ -136,7 +136,7 @@ When duplicate retail accounts exist for the same connection, merge them into a 
 </Steps>
 
 <Tip>
-  When a new account is **Activation pending**, use **Merge Recommendations** to see the previous account UMS finds on the same connection and merge or close it.
+  When a new account is **Activation pending**, use **Merge recommendations** to see the previous account UMS finds on the same connection and merge or close it.
 </Tip>
 
 ## Related

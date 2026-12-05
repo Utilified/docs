@@ -58,12 +58,13 @@ The drawer lists the tariff's rates with **Billed**, **Derived** and **Corrected
 ### Actions
 
 - Select rows for **Accept selected**, **Re-run selected** or **Hold selected**. Accept and re-run ask you to confirm; hold applies straight away.
-- **Run validation for these invoices** (header icon): re-runs the invoices the current view and filters match, after you confirm. It queues at most 200 at a time, and the confirmation says so when more match.
-- **Billing errors** (header button): opens the billing errors tracker. See [Invoice exceptions](/invoice-exceptions#billing-errors).
-- **Keyboard shortcuts** (header icon): <kbd>j</kbd>/<kbd>k</kbd> to step through runs, <kbd>a</kbd> to accept, <kbd>f</kbd> to fix the tariff, <kbd>h</kbd> to hold or release, <kbd>r</kbd> to re-run, <kbd>Esc</kbd> to close the panel and <kbd>?</kbd> for the full list.
+- **Run validation**: re-runs the invoices the current view and filters match, after you confirm. It queues at most 200 at a time, and the confirmation says so when more match.
+- **Billing errors**: opens the billing errors tracker. See [Invoice exceptions](/invoice-exceptions#billing-errors).
+- **Keyboard shortcuts**: <kbd>j</kbd>/<kbd>k</kbd> to step through runs, <kbd>a</kbd> to accept, <kbd>f</kbd> to fix the tariff, <kbd>h</kbd> to hold or release, <kbd>r</kbd> to re-run, <kbd>Esc</kbd> to close the panel and <kbd>?</kbd> for the full list.
 
 ## Overview dashboard
 
+{/* screenshot-stale */}
 <Frame>
   ![UMS validation dashboard showing pass rates and quality stats](/images/validation/validation-dashboard.png)
 </Frame>
@@ -77,7 +78,7 @@ The **Overview** tab is the Invoices landing page. Tiles link to the tab that ho
 | **Data quality** | **Unresolved issues**, **Invoice gaps**, **Duplicates & overlaps** and **Incomplete invoices**, plus **Completeness** and **Most common missing fields**. |
 | **Upload performance** | **Extraction success**, **In queue**, **Failed**, **Needs review**, **Auto-Pilot processed** and **Auto-Pilot exceptions**. |
 
-**Bulk update retail account validation settings** (header icon) changes validation settings across many retail accounts at once.
+**Bulk validation settings** in the header changes validation settings across many retail accounts at once.
 
 ## Validation run detail
 
@@ -90,7 +91,7 @@ Open a run from **Validation runs** on an invoice's **Review** tab. The page tit
 | **AI Analysis** | **Run AI Analysis**, **Re-run with Fresh Data** and **Error Analysis**, with the result and its confidence score. |
 | **Dispute** | **Billing errors** recorded against the invoice, and **Generate Dispute Letter** to draft a letter you can edit, copy or download. Available for failed or needs-review runs. |
 
-Header actions: **Accept as billed** (failed or needs-review runs), **Re-run AI analysis**, **Export Report** (a PDF) and **Refresh**.
+Header actions: **Accept as billed** (failed or needs-review runs), **Re-run AI analysis**, **Export report** (a PDF) and **Refresh**.
 
 If AI analysis or **Generate Dispute Letter** fails, UMS shows an error message rather than a success message. Try again, or contact Utilified if it keeps failing.
 
