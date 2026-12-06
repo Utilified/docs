@@ -37,7 +37,7 @@ Reports is where you run the standard report library, schedule reports for email
 
 ## Library
 
-The **Library** tab lists the reports available to you under **Available reports**. Each card shows the report's name and description, a **Parameters Required** chip if it needs filters, and **Run** and **Schedule** buttons.
+The **Library** tab lists the reports available to you under **Available reports**. Each card shows the report's name and description, a **Parameters required** chip if it needs filters, and **Run** and **Schedule** buttons.
 
 <Frame>
   ![UMS Reports page listing available pre-built reports](/images/reports/reports-list.png)
@@ -133,7 +133,7 @@ The framework reports (NGER, NPI, ASRS S2 and GHG Protocol) are covered in more 
 Every run is queued and generated in the background.
 
 - Some reports open a full page with the report's own filters, **Saved presets**, and **Generate report**. Saved presets are stored locally on this device, so they don't follow you to another browser. Submitting it takes you straight to **History**.
-- Other reports open a **Generate Report** dialog with the report's parameters. A report with no parameters also has **Schedule Report** in the dialog, which opens the schedule form. **Invoice Batch Export** opens its own form instead. Submitting closes the dialog.
+- Other reports open a **Generate report** dialog with the report's parameters. A report with no parameters also has **Schedule report** in the dialog, which opens the schedule form. **Invoice Batch Export** opens its own **Invoice batch export** form instead. Submitting closes the dialog.
 
 Either way, the run appears on the **History** tab as **Pending**, then **Completed** or **Failed**. You get a notification when it's ready.
 
@@ -146,21 +146,23 @@ The **Schedules** tab lists recurring schedules in a grid:
 | **Name**       | The schedule's name                                      |
 | **Report**     | The report it runs                                       |
 | **Frequency**  | Daily, weekly, monthly or yearly                         |
-| **Next Run**   | When it runs next                                        |
-| **Last Run**   | When it last ran, or **Never**                           |
+| **Next run**   | When it runs next                                        |
+| **Last run**   | When it last ran, or **Never**                           |
 | **Format**     | The file format sent                                     |
 | **Recipients** | How many recipients; hover to see the addresses          |
 | **Enabled**    | A switch to pause or resume the schedule                 |
 | **Actions**    | **Edit** and **Delete**                                  |
 
-Click **Create Schedule** to add one. The form asks for:
+Click **New schedule** to add one. The form asks for:
 
-- **Schedule Name** and **Report**
-- **Report Parameters**, where any date field can **Use Relative Date** (for example **Previous Month** or **Since last successful run**) so each run covers a fresh period
-- **Output Format**: **CSV**, **Excel (XLSX)** or **JSON**
-- **Recipients**: the **Email Addresses** that receive the file
-- **Schedule Configuration**: **Frequency**, **Time**, and the **Day of Week**, **Day of Month** or **Month** the frequency needs
-- **Enable Schedule**
+- **Schedule name** and **Report**
+- **Report parameters**, where any date field can **Use relative date** (for example **Previous month** or **Since last successful run**) so each run covers a fresh period
+- **Output format**: **CSV**, **Excel (XLSX)** or **JSON**
+- **Recipients**: the **Email addresses** that receive the file
+- **Schedule configuration**: **Frequency**, **Time**, and the **Day of week**, **Day of month** or **Month** the frequency needs
+- **Enable schedule**
+
+Click **Create schedule** to save it. Deleting a schedule asks **Delete this schedule?**; confirm with **Delete schedule**.
 
 Clicking **Schedule** on a Library card opens the same form with the report already chosen. Scheduled runs of standard reports also land in **History**.
 
