@@ -12,7 +12,7 @@ Both sections sit in the **Access & integrations** group of [Settings](/settings
 
 ## Portal theme
 
-The **Portal & domain** section runs top to bottom: **Domain**, **Deployment**, **Theme**, then **Client plans** and **Default portal access**. Everything but the theme is covered in [Portal & custom domain](/settings/portal-domain). This page covers the theme.
+The **Portal & domain** section runs top to bottom: **Domain**, **Deployment**, **Theme**, then **Customer plans** and **Default portal access**. Everything but the theme is covered in [Portal & custom domain](/settings/portal-domain). This page covers the theme.
 
 {/* screenshot-stale */}
 <Frame>
@@ -26,8 +26,8 @@ The **Portal & domain** section runs top to bottom: **Domain**, **Deployment**, 
 | **Theme name** | A descriptive name for your portal theme. |
 | **Colours** | **Primary** (primary actions and headers), **Secondary** (accents) and **Background** (the portal's main background). |
 | **Typography** | Fonts for **Body**, **Button** and **Heading** text. |
-| **Branding & links** | **Logo URL** (SVG or PNG, up to 400×200 px), **Favicon URL** (PNG, 32×32 or 192×192 px), **Support URL**, **Terms of Use URL** and **Privacy Policy URL**. |
-| Analytics and chat | **Google Analytics measurement ID** (optional, for example `G-ABC123`) loads Google Analytics 4 in the portal. **Zoho SalesIQ widget code** (optional, the `wc=` value from your SalesIQ embed code) shows the SalesIQ chat widget, with **Zoho data centre** set to **Australia**, **United States**, **Europe** or **India**. Leave them blank to turn them off. |
+| **Branding & links** | **Logo URL** (SVG or PNG, up to 400×200 px), **Favicon URL** (PNG, 32×32 or 192×192 px), **Support URL**, **Terms of use URL** and **Privacy policy URL**. |
+| Analytics and chat | **GA4 measurement ID** (optional, for example `G-ABC123`) loads Google Analytics 4 in the portal. **Zoho SalesIQ widget code** (optional, the `wc=` value from your SalesIQ embed code) shows the SalesIQ chat widget. **Zoho data centre** is **Australia** by default, or **United States**, **Europe** or **India**. Leave them blank to turn them off. |
 
 Click **Save theme** to apply your changes. While you have unsaved changes, a banner at the top of **Theme** says so, with a **Save now** button.
 
@@ -57,7 +57,7 @@ The **Set up single sign-on** wizard has five steps. Each step is saved as you g
   <Step title="Connect your identity provider">
     Choose **Microsoft Entra ID** or **Google Workspace**.
 
-    - **Microsoft Entra ID**: in the Microsoft Entra admin center, create an app registration as the on-screen steps describe. Add both redirect URIs shown as **Web** redirect URIs, grant admin consent for the `openid`, `profile` and `email` permissions, and create a client secret. Then enter the **Application (client) ID**, **Directory (tenant) ID** and **Client secret**.
+    - **Microsoft Entra ID**: in the Microsoft Entra admin center, create an app registration as the on-screen steps describe. Add both redirect URIs shown as **Web** redirect URIs, grant admin consent for the `openid`, `profile` and `email` permissions, and create a client secret. Then enter the **Application ID (client ID)**, **Directory (tenant) ID** and **Client secret**.
     - **Google Workspace**: your team signs in through Utilified's Google sign-in, so there's nothing to register.
 
     Click **Connect**.
@@ -85,8 +85,8 @@ The **Set up single sign-on** wizard has five steps. Each step is saved as you g
 
 ### Customer accounts
 
-**Customer accounts** lists the accounts whose portal admins have set up their own single sign-on, with **Account**, **Single sign-on** (**Off**, **Optional** or **Required**), **Required since** and **Connection health**. If a customer's identity provider fails, click **Turn off** on its row. **Turn off single sign-on?** warns that the account's portal users will sign in with passwords again. Click **Turn off** to confirm. You allow this per account in the **Portal Access** section of the account's **Settings** tab, or for every account under **Default portal access** in [Portal & custom domain](/settings/portal-domain#default-portal-access).
+**Customer accounts** lists the accounts whose portal admins have set up their own single sign-on, with **Account**, **Single sign-on** (**Off**, **Optional** or **Required**), **Required since** and **Connection health**. If a customer's identity provider fails, click **Turn off** on its row. **Turn off single sign-on?** warns that the account's portal users will sign in with passwords again. Click **Turn off** to confirm. You allow this per account in the **Portal access** section of the account's **Details** tab, under **Portal**, or for every account under **Default portal access** in [Portal & custom domain](/settings/portal-domain#default-portal-access).
 
 ### Manage connections
 
-Below the wizard, **Manage connections** switches between **SSO Configurations** and **User Mappings**. Use **Add configuration** to add a connection by hand. Each configuration has **Edit Configuration**, **Test Connection** and **Sync Users** actions.
+Below the wizard, **Manage connections** switches between **SSO configurations** and **User mappings**. Use **Add configuration** to add a connection by hand. Each configuration has **Edit configuration** and **Test connection** icons. **Test connection** works only while the configuration is on.

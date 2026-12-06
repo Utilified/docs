@@ -52,8 +52,8 @@ You can buy UMS without a trial or an existing account. Start from **Choose a pl
   <Step title="Pay with Stripe">
     Stripe Checkout takes your card and billing address, and your ABN if you add one. When payment succeeds, Stripe returns you to UMS, and your organisation is ready within a few seconds.
   </Step>
-  <Step title="Sign in">
-    When the page shows **You're all set**, click **Sign in** and use your email and the password you chose. You're the organisation's admin.
+  <Step title="Start using UMS">
+    When the page shows **You're all set**, UMS signs you in and opens Home. You're the organisation's admin. If it can't sign you in, or the page says the link isn't valid, click **Sign in** and use your email and the password you chose.
   </Step>
 </Steps>
 
@@ -76,7 +76,7 @@ Each plan card shows the plan's name, price, features and limits. Your current p
   </Step>
   <Step title="Complete the change">
     - New subscribers go to Stripe Checkout to enter payment details. When payment succeeds, Stripe returns you to **Plan & billing** and the new plan is active.
-    - Existing subscribers change plan in place on their current subscription. There's no redirect: a message confirms the change and the page shows the new plan.
+    - Existing subscribers change plan in place on their current subscription. A confirmation such as **Switch to Business?** shows the plan's monthly price and says the change takes effect today, with the difference prorated on your next invoice. During a commitment term, an upgrade also restarts the 12-month commitment. Click **Switch to Business** (the plan's name) to confirm. The page then shows the new plan.
   </Step>
 </Steps>
 
@@ -113,13 +113,13 @@ When the term ends, it renews automatically for another 12 months. You can't can
 
 ### Payment warning banner
 
-When a payment fails and is still being retried, a banner reads *"We couldn't process your latest payment. Update your billing details to avoid interruption."* **Update billing** opens **Plan & billing**. You can dismiss the banner in that browser tab, but it comes back in new tabs until the payment is resolved.
+When a payment fails and is still being retried, a banner reads *"We couldn't process your latest payment. Update your billing details to avoid interruption."* For org admins, **Update billing** opens **Plan & billing**. You can dismiss the banner in that browser tab, but it comes back in new tabs until the payment is resolved.
 
 ### Subscription action required
 
 If retries run out and the subscription lapses, a **Subscription action required** screen replaces the app.
 
-- Org admins see **Manage billing**, which opens the Stripe billing portal to pay the overdue invoice or update the payment method, and **Choose a plan**, which opens the plan picker.
+- Org admins see **Manage billing**, which opens the Stripe billing portal to pay the overdue invoice or update the payment method, and **Choose a plan**, which opens **Plan & billing**. Click **Change plan** there to see the plans.
 - Other users are asked to contact their organisation's administrator.
 
 Both see **Sign out**.
@@ -130,6 +130,6 @@ Both see **Sign out**.
 
 ## Billing during onboarding
 
-Choosing a plan is optional when you sign up. On the plan step of onboarding you can pick a plan and complete Stripe Checkout, request access to a request-only plan, or click **Skip for now — set up billing later**.
+Choosing a plan is optional when you sign up. On the plan step of onboarding you can pick a plan and complete Stripe Checkout, request access to a request-only plan, or click **Skip for now — set up billing later**. To pick a plan or skip, first tick the box agreeing to the Terms of Service & Master Services Agreement.
 
 If you skip, you can subscribe at any time from **Plan & billing**. If your organisation's access is later paused for billing, the **Subscription action required** screen asks an org admin to choose a plan.
