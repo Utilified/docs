@@ -59,7 +59,7 @@ The header shows the account name, its icon and an **Active** or **Inactive** st
 | **Invoices**   | **Invoices**, **Retail accounts**, **Completeness**, **Inbox**    | [Invoices](/invoices), [retail accounts](/retail-accounts), billing completeness, and the account's email inbox |
 | **Agreements** | None                                                              | The account's [agreements](/agreements)                           |
 | **Opportunities** | None                                                           | The autopilot's savings [opportunities](#opportunities-tab) for the account and its associated accounts |
-| **Settings**   | None                                                              | Account settings (see below)                                      |
+| **Details**    | **Account details**, **Inbox and feeds**, **Portal**, **Validation**, **Advanced** | The account's details and configuration (see [Details tab](#details-tab)) |
 
 The **Opportunities** tab only appears when your role can view Solar & Battery Modelling. The **Inbox** segment only appears when the account has an email address. The **Sites** segment has a **Bulk Upload Sites** button that opens a site import scoped to the account.
 
@@ -96,20 +96,26 @@ The columns and statuses match **Scenarios** › **Opportunities**. Click a row 
 
 Deferring, closing and moving back need edit access to Solar & Battery Modelling. Accepting also needs edit access to Proposals.
 
-### Settings tab
+### Details tab
 
-| Section                  | What you can do                                                                                   |
-| ------------------------ | ------------------------------------------------------------------------------------------------- |
-| **Account details**      | Edit **Account name**, **Tax ID**, **Website**, **Tax URL**, **Company type** and **Parent account** |
-| **Account icon**         | Set the icon shown beside the account name. Click **Upload icon** to upload one. When the account has a **Website**, click **Refetch** to fetch the icon from it again; after an upload, the button reads **Use website icon**. |
-| **Email configuration**  | Set or generate the **Account Email Address** used to import invoices by email                    |
-| **Data feeds**           | List the account's [data feeds](/data-feeds) and click **New data feed** to add one in a drawer   |
-| **Portal access**        | Manage **Portal users** and choose which portal features and sites they can reach. Opt-in features include **Invoice upload (opt-in)**, which lets portal users upload PDF bills for the account. Their uploads join your [upload queue](/invoices#upload-queue) marked **Uploaded by customer**, and count towards your plan's extraction allowance |
-| **Gap check settings**   | Turn on **Default gap check for new retail accounts**, or click **Enable for all associated accounts** or **Disable for all associated accounts**. Set **Retail accounts opened from** first to change only retail accounts opened on or after that date. |
-| **Onboarding tools**     | Click **Launch Onboarding with Joule** to open guided onboarding                                  |
-| **Custom fields**        | Store organisation-defined fields against the account                                             |
-| **Change history**       | Who changed this account's details, and when                                                      |
-| **Danger zone**          | **Archive account** (set it inactive) or **Delete account** (permanent)                            |
+The **Details** tab holds the account's own record and its configuration, split into views. It opens on **Account details**. Choose another view from the switch at the top of the tab.
+
+| View                 | Sections                                     | What you can do |
+| -------------------- | -------------------------------------------- | --------------- |
+| **Account details**  | **Account details**                          | Edit **Account name**, **Tax ID**, **Website**, **Tax URL**, **Company type** and **Parent account** |
+|                      | **Account icon**                             | Set the icon shown beside the account name. Click **Upload icon** to upload one. When the account has a **Website**, click **Refetch** to fetch the icon from it again; after an upload, the button reads **Use website icon**. |
+|                      | **Custom fields**                            | Store organisation-defined fields against the account |
+|                      | **Change history**                           | Who changed this account's details, and when |
+| **Inbox and feeds**  | **Email configuration**                      | Set or generate the **Account Email Address** used to import invoices by email |
+|                      | **Data feeds**                               | List the account's [data feeds](/data-feeds) and click **New data feed** to add one in a drawer |
+| **Portal**           | **Portal access**                            | Manage **Portal users** and choose which portal features and sites they can reach. Opt-in features include **Invoice upload (opt-in)**, which lets portal users upload PDF bills for the account. Their uploads join your [upload queue](/invoices#upload-queue) marked **Uploaded by customer**, and count towards your plan's extraction allowance |
+| **Validation**       | **Gap check settings**                       | Turn on **Default gap check for new retail accounts**, or click **Enable for all associated accounts** or **Disable for all associated accounts**. Set **Retail accounts opened from** first to change only retail accounts opened on or after that date. |
+| **Advanced**         | **Onboarding tools**                         | Click **Launch Onboarding with Joule** to open guided onboarding |
+|                      | **Danger zone**                              | **Archive account** (set it inactive) or **Delete account** (permanent) |
+
+<Note>
+  This tab was called **Settings**. Links to it still work.
+</Note>
 
 ## The sample client
 
@@ -118,7 +124,7 @@ On the [free trial](/getting-started/free-trial), your organisation starts with 
 - It carries a **Sample** chip in the accounts list and on its page.
 - It's read-only. Its page reads *"This is a sample client so you can explore. It's read-only."* If you try to change it, UMS says *"The sample client is read-only. Add your own client to try this."*
 - It doesn't count toward your trial limits.
-- It can't be archived, only deleted. Click **Delete it** under its name to open its **Settings** tab, then use **Delete account** under **Danger zone**.
+- It can't be archived, only deleted. Click **Delete it** under its name to open **Details** › **Advanced**, then use **Delete account** under **Danger zone**.
 
 ## Related guides
 
