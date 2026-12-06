@@ -163,7 +163,9 @@
           "emp/tender-brief",
           "emp/submitting-an-offer",
           "emp/tender-updates",
-          "emp/history"
+          "emp/history",
+          "emp/messages",
+          "emp/settings"
         ]
       },
       {
