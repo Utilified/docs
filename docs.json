@@ -154,6 +154,19 @@
         ]
       },
       {
+        "group": "EMP for retailers",
+        "icon": "store",
+        "pages": [
+          "emp/overview",
+          "emp/signing-in",
+          "emp/opportunities",
+          "emp/tender-brief",
+          "emp/submitting-an-offer",
+          "emp/tender-updates",
+          "emp/history"
+        ]
+      },
+      {
         "group": "What's new",
         "icon": "sparkles",
         "pages": [
