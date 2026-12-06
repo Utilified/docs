@@ -29,9 +29,11 @@ The tiles above the list cover every system you can see, whatever tab or filter 
 | **Last 30 days**          | Generation over the last 30 days, with the fleet's specific yield in kWh/kWp |
 | **Vs expected**           | Output as a share of expected, weighted by system size, over completed days only. The caption says how many systems were scored |
 | **Needs attention**       | How many systems are underperforming or not reporting. Click either count to filter the list to it |
-| **Est. saved this month** | Savings so far this month, estimated and ex GST. The caption says how many sites were priced |
+| **Est. saved this month** | Savings so far this month, estimated. The caption gives the GST basis and how many sites were priced |
 
 **Vs expected** and **Needs attention** need health findings. **Est. saved this month** is shown only to users who can see the whole organisation. Users limited to assigned accounts don't see it.
+
+Savings show inc GST by default. Click **Show ex GST** in the page header to see them ex GST, and **Show inc GST** to switch back. The labels use your country's tax name, so GST in Australia. If a site's tax rate isn't known, or the sites are in different countries, the fleet total stays ex GST and the page says why.
 
 Click **Generation, last 30 days** below the tiles to show the fleet's daily generation. A day some systems missed says how many reported.
 
@@ -58,7 +60,7 @@ Systems are listed worst first: by health, then the furthest below expected, the
 | **30 days**               | A sparkline of daily generation over the last 30 days. Hover over a day for its kWh and kWh/kWp |
 | **Vs expected**           | Output as a share of expected over the completed days the nightly scan scored. Hover to see what expected is based on |
 | **Today**                 | Generation so far today                                                     |
-| **Est. saved this month** | The month's savings so far for the system's grid connection, estimated and ex GST. Shown only to users who can see the whole organisation. A dash's tooltip says why there's no figure |
+| **Est. saved this month** | The month's savings so far for the system's grid connection, estimated, on the page's GST basis. Hover over a figure to see its basis. Shown only to users who can see the whole organisation. A dash's tooltip says why there's no figure |
 | **Latest output**         | Average output over the latest reading, with the time it was taken, for example `31 kW as of 2:30 pm` |
 | **Data**                  | An icon when the site is missing bills, grid data or solar data. Hover over it for the detail |
 
@@ -116,7 +118,7 @@ The header shows the system's name and health, with the time of its latest readi
 | **Vs expected (30 days)** | Output as a share of expected, and what expected is based on                |
 | **Performance ratio**     | Output against modelled output over completed months. Needs access to Modelling and a PV array declared in the site's [energy assets](/sites#energy-assets) |
 | **Self-consumption**      | How much of this month's solar the whole site used                          |
-| **Est. saved this month** | The whole site's savings so far this month, estimated and ex GST            |
+| **Est. saved this month** | The whole site's savings so far this month, estimated. Shown inc GST by default; click **Show ex GST** in the system's header to switch |
 
 When a figure can't be worked out, it shows a dash and says why, for example **No grid interval data this month**.
 
@@ -158,7 +160,7 @@ The **Performance** panel judges the system against what it should produce.
 
 ### Benefit to the site
 
-Two charts cover the last 12 months for the site as a whole: its grid connection's monthly energy balance and its monthly savings. Savings are estimated and ex GST. Lighter bars are estimated from invoices. Hover over a month to see how it was priced. The charts need grid interval data alongside the solar readings.
+Two charts cover the last 12 months for the site as a whole: its grid connection's monthly energy balance and its monthly savings. Savings are estimated, inc GST by default, and the caption names the basis shown. Lighter bars are estimated from invoices. Hover over a month to see how it was priced. The charts need grid interval data alongside the solar readings.
 
 ### Data and follow-up
 
