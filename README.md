@@ -1,8 +1,8 @@
 # Utilified Documentation
 
-The published documentation site for the **Utilified Utility Management System (UMS)** — the customer-facing product docs at [docs.utilified.com](https://docs.utilified.com). Built with [Mintlify](https://mintlify.com).
+The published documentation site for the **Utilified Utility Management System (UMS)**, plus a guide for retailers using the **Energy Marketplace (EMP)** — the customer-facing product docs at [docs.utilified.com](https://docs.utilified.com). Built with [Mintlify](https://mintlify.com).
 
-This repo is the `platform-docs` submodule of the [Utilified/utilified-platform](https://github.com/Utilified/utilified-platform) monorepo. It documents the **UMS** product only (the EMP tender product and the white-label portal are out of scope here).
+This repo is the `platform-docs` submodule of the [Utilified/utilified-platform](https://github.com/Utilified/utilified-platform) monorepo. It documents the **UMS** product, plus a guide for **EMP retailers** (retailer-facing EMP only; broker workflows are internal and out of scope). The white-label portal is out of scope here.
 
 ## Structure
 
@@ -13,6 +13,7 @@ This repo is the `platform-docs` submodule of the [Utilified/utilified-platform]
 | `getting-started/` | Onboarding: quick start, logging in, navigating UMS, first steps, key concepts. |
 | `guides/` | Task-oriented how-to walkthroughs (use `<Steps>`). |
 | `*.mdx` (root) | Per-module reference pages (accounts, invoices, validation, reports, …). |
+| `emp/` | The EMP retailer guide: signing in, opportunities, tender briefs, offers, updates and outcomes. Its own **EMP for retailers** tab. |
 | `changelog/` | `latest.mdx` and `archive.mdx` release notes (use `<Update>` blocks). |
 | `images/<topic>/` | Screenshots, one folder per topic. Reference as `/images/<topic>/<name>.png`. |
 | `AGENTS.md` | Instructions for AI agents editing this site (terminology, style, boundaries). |

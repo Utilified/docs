@@ -2,10 +2,10 @@
 
 ## About this project
 
-- This is the published documentation site for the **Utilified Utility Management System (UMS)**, built on [Mintlify](https://mintlify.com).
+- This is the published documentation site for the **Utilified Utility Management System (UMS)**, plus a guide for retailers using the **Energy Marketplace (EMP)**, built on [Mintlify](https://mintlify.com).
 - Pages are MDX files with YAML frontmatter. Configuration lives in `docs.json` — every page must be referenced there to appear in the navigation.
-- Scope is the **UMS product only**. The EMP tender product (`emp-web`) is out of scope. The white-label portal (`ums-portal`) end-user docs are deferred; only UMS-side portal configuration (Portal & Domain, SSO under Settings) is documented here.
-- The product source lives in `ums-web/` in the `Utilified/utilified-platform` monorepo, which checks this repo out as its `platform-docs` submodule (`src/app/(main)/` route groups, `src/config/navigationRegistry.tsx`). Verify feature names and UI labels against the app before documenting them.
+- Scope is **UMS, plus a guide for EMP retailers**. For EMP (`emp-web`), document only the retailer-facing side (`src/app/(retailer)/`, `src/app/(auth)/`, `src/components/retailer/`). Never document broker workflows (`src/app/(broker)/`): broker-side EMP is internal and stays undocumented. The white-label portal (`ums-portal`) end-user docs are deferred; only UMS-side portal configuration (Portal & Domain, SSO under Settings) is documented here.
+- The product source lives in `ums-web/` in the `Utilified/utilified-platform` monorepo, which checks this repo out as its `platform-docs` submodule (`src/app/(main)/` route groups, `src/config/navigationRegistry.tsx`). The EMP retailer source is in `emp-web/` (`src/config/navigation.ts` for the retailer sidebar). Verify feature names and UI labels against the app before documenting them. Many EMP components branch on `recording` (a broker recording an offer on a parallel run): document only the retailer branch.
 
 ## Terminology
 
@@ -26,18 +26,19 @@
 
 ## Content boundaries
 
-- Document **user-facing UMS features** only. Do not document internal admin tooling, backend implementation, Celery queues, API internals, or developer setup.
+- Document **user-facing UMS features** and **retailer-facing EMP features** only. Do not document internal admin tooling, backend implementation, Celery queues, API internals, or developer setup.
 - Permission/feature-flag-gated modules (e.g. ESG): document them, but state plainly that the section only appears when enabled for the organisation.
-- Don't document EMP. Defer white-label portal end-user workflows; do cover the UMS-side configuration an operator performs.
+- Document EMP for retailers only (the `emp/` pages); no broker workflows. Defer white-label portal end-user workflows; do cover the UMS-side configuration an operator performs.
+- Tax wording on EMP pages: the product is moving to per-country tax names. Write "ex GST" or "inc GST" only where the UI literally shows it for Australian tenders, and phrase it generally otherwise ("ex tax, shown as ex GST for Australian tenders").
 - Verify against `ums-web` source before stating column names, field labels, or workflow steps — don't guess.
 
 ## Structure
 
-- The `docs.json` navigation mirrors the app sidebar's groups: Home and inbox, Portfolio, Operations, Commercial, Billing, Insights, then Settings and tools. Put a page in the group where its screen lives in the app. Guides go in that group's guides sub-group.
+- `docs.json` has two tabs: **UMS** and **EMP for retailers**. The UMS tab mirrors the app sidebar's groups: Home and inbox, Portfolio, Operations, Commercial, Billing, Insights, then Settings and tools. Put a page in the group where its screen lives in the app. Guides go in that group's guides sub-group. EMP retailer pages live in `emp/` under the EMP tab.
 - Removing or renaming a page needs an entry in `docs.json` `redirects`, and every inbound link updated. `mint broken-links` must pass.
 - Preview locally with `mint dev` (serves http://localhost:3000; install the CLI with `npm i -g mint`), and run `mint broken-links` before pushing.
 - Module pages follow this order: where to find it (sidebar group › item › tab), what it's for, tabs and views (a table), actions, statuses, related guides.
-- Every module page and guide lists the app routes it documents in frontmatter, for example `ums_routes: ["/connections", "/connections/[id]"]`. Mintlify ignores the key. Drift checks use it to find the page to update when those routes change.
+- Every module page and guide lists the app routes it documents in frontmatter, for example `ums_routes: ["/connections", "/connections/[id]"]`. Mintlify ignores the key. Drift checks use it to find the page to update when those routes change. EMP pages use `emp_routes` (emp-web routes) instead, so the UMS drift check doesn't read them.
 - Name buttons by their label, such as **New Connection**. Don't write "+".
 
 ## Screenshots
