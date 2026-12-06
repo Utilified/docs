@@ -12,184 +12,166 @@
     "library": "lucide"
   },
   "navigation": {
-    "tabs": [
+    "groups": [
       {
-        "tab": "UMS",
+        "group": "Get started",
+        "icon": "rocket",
+        "pages": [
+          "index",
+          "getting-started/quick-start",
+          "getting-started/free-trial",
+          "getting-started/logging-in",
+          "getting-started/choosing-a-plan",
+          "getting-started/getting-set-up",
+          "getting-started/navigating-ums",
+          "getting-started/first-steps",
+          "getting-started/key-concepts",
+          "getting-started/whats-next"
+        ]
+      },
+      {
+        "group": "Home and inbox",
+        "icon": "house",
+        "pages": [
+          "home",
+          "inbox",
+          "help",
+          "joule"
+        ]
+      },
+      {
+        "group": "Portfolio",
         "icon": "building-2",
-        "groups": [
+        "pages": [
+          "accounts",
+          "sites",
+          "retail-accounts",
+          "contacts",
+          "suppliers",
+          "site-data",
+          "connections",
+          "meters",
+          "tariffs",
+          "data-feeds",
+          "solar",
           {
-            "group": "Get started",
-            "icon": "rocket",
+            "group": "Portfolio guides",
             "pages": [
-              "index",
-              "getting-started/quick-start",
-              "getting-started/free-trial",
-              "getting-started/logging-in",
-              "getting-started/choosing-a-plan",
-              "getting-started/getting-set-up",
-              "getting-started/navigating-ums",
-              "getting-started/first-steps",
-              "getting-started/key-concepts",
-              "getting-started/whats-next"
-            ]
-          },
-          {
-            "group": "Home and inbox",
-            "icon": "house",
-            "pages": [
-              "home",
-              "inbox",
-              "help",
-              "joule"
-            ]
-          },
-          {
-            "group": "Portfolio",
-            "icon": "building-2",
-            "pages": [
-              "accounts",
-              "sites",
-              "retail-accounts",
-              "contacts",
-              "suppliers",
-              "site-data",
-              "connections",
-              "meters",
-              "tariffs",
-              "data-feeds",
-              "solar",
-              {
-                "group": "Portfolio guides",
-                "pages": [
-                  "guides/creating-accounts",
-                  "guides/managing-connections",
-                  "guides/managing-tariffs",
-                  "guides/tracking-metering-coverage"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Operations",
-            "icon": "file-text",
-            "pages": [
-              "invoices",
-              "validation",
-              "invoice-exceptions",
-              "payments",
-              {
-                "group": "Operations guides",
-                "pages": [
-                  "guides/editing-invoices",
-                  "guides/utiliread-review",
-                  "guides/invoice-validation",
-                  "guides/processing-payments"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Commercial",
-            "icon": "handshake",
-            "pages": [
-              "agreements",
-              "scenarios",
-              "proposals",
-              "market",
-              {
-                "group": "Commercial guides",
-                "pages": [
-                  "guides/managing-agreements",
-                  "guides/building-scenarios"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Billing",
-            "icon": "receipt",
-            "pages": [
-              "brokerage",
-              {
-                "group": "Billing guides",
-                "pages": [
-                  "guides/brokerage-revenue-and-invoicing",
-                  "guides/customising-xero-brokerage-invoicing"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Insights",
-            "icon": "chart-line",
-            "pages": [
-              "reports",
-              "dashboards",
-              "esg",
-              {
-                "group": "Insights guides",
-                "pages": [
-                  "guides/running-reports"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Settings and tools",
-            "icon": "settings",
-            "pages": [
-              "settings",
-              "settings/personal",
-              "settings/organisation",
-              "settings/white-label",
-              "settings/portal-domain",
-              "billing",
-              "notifications",
-              "imports",
-              "datahub",
-              "mcp-connector",
-              {
-                "group": "Settings guides",
-                "pages": [
-                  "guides/setting-up-a-user",
-                  "guides/bulk-importing-data"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "What's new",
-            "icon": "sparkles",
-            "pages": [
-              "changelog/latest",
-              "changelog/archive"
+              "guides/creating-accounts",
+              "guides/managing-connections",
+              "guides/managing-tariffs",
+              "guides/tracking-metering-coverage"
             ]
           }
         ]
       },
       {
-        "tab": "EMP for retailers",
-        "icon": "store",
-        "groups": [
+        "group": "Operations",
+        "icon": "file-text",
+        "pages": [
+          "invoices",
+          "validation",
+          "invoice-exceptions",
+          "payments",
           {
-            "group": "Get started",
-            "icon": "rocket",
+            "group": "Operations guides",
             "pages": [
-              "emp/overview",
-              "emp/signing-in"
-            ]
-          },
-          {
-            "group": "Tenders",
-            "icon": "file-text",
-            "pages": [
-              "emp/opportunities",
-              "emp/tender-brief",
-              "emp/submitting-an-offer",
-              "emp/tender-updates",
-              "emp/history"
+              "guides/editing-invoices",
+              "guides/utiliread-review",
+              "guides/invoice-validation",
+              "guides/processing-payments"
             ]
           }
+        ]
+      },
+      {
+        "group": "Commercial",
+        "icon": "handshake",
+        "pages": [
+          "agreements",
+          "scenarios",
+          "proposals",
+          "market",
+          {
+            "group": "Commercial guides",
+            "pages": [
+              "guides/managing-agreements",
+              "guides/building-scenarios"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Billing",
+        "icon": "receipt",
+        "pages": [
+          "brokerage",
+          {
+            "group": "Billing guides",
+            "pages": [
+              "guides/brokerage-revenue-and-invoicing",
+              "guides/customising-xero-brokerage-invoicing"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Insights",
+        "icon": "chart-line",
+        "pages": [
+          "reports",
+          "dashboards",
+          "esg",
+          {
+            "group": "Insights guides",
+            "pages": [
+              "guides/running-reports"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Settings and tools",
+        "icon": "settings",
+        "pages": [
+          "settings",
+          "settings/personal",
+          "settings/organisation",
+          "settings/white-label",
+          "settings/portal-domain",
+          "billing",
+          "notifications",
+          "imports",
+          "datahub",
+          "mcp-connector",
+          {
+            "group": "Settings guides",
+            "pages": [
+              "guides/setting-up-a-user",
+              "guides/bulk-importing-data"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "EMP for retailers",
+        "icon": "store",
+        "pages": [
+          "emp/overview",
+          "emp/signing-in",
+          "emp/opportunities",
+          "emp/tender-brief",
+          "emp/submitting-an-offer",
+          "emp/tender-updates",
+          "emp/history"
+        ]
+      },
+      {
+        "group": "What's new",
+        "icon": "sparkles",
+        "pages": [
+          "changelog/latest",
+          "changelog/archive"
         ]
       }
     ]

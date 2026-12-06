@@ -34,7 +34,8 @@
 
 ## Structure
 
-- `docs.json` has two tabs: **UMS** and **EMP for retailers**. The UMS tab mirrors the app sidebar's groups: Home and inbox, Portfolio, Operations, Commercial, Billing, Insights, then Settings and tools. Put a page in the group where its screen lives in the app. Guides go in that group's guides sub-group. EMP retailer pages live in `emp/` under the EMP tab.
+- The `docs.json` navigation mirrors the UMS app sidebar's groups: Home and inbox, Portfolio, Operations, Commercial, Billing, Insights, then Settings and tools. Put a page in the group where its screen lives in the app. Guides go in that group's guides sub-group. EMP retailer pages live in `emp/` and go in the **EMP for retailers** group, before What's new.
+- Keep `navigation.groups` at the top level of `docs.json`: don't move to `tabs`. `ums-web/scripts/sync-docs-pages.mjs` in the platform repo walks `navigation.pages`/`groups` only and would find no pages.
 - Removing or renaming a page needs an entry in `docs.json` `redirects`, and every inbound link updated. `mint broken-links` must pass.
 - Preview locally with `mint dev` (serves http://localhost:3000; install the CLI with `npm i -g mint`), and run `mint broken-links` before pushing.
 - Module pages follow this order: where to find it (sidebar group › item › tab), what it's for, tabs and views (a table), actions, statuses, related guides.

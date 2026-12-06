@@ -13,7 +13,7 @@ This repo is the `platform-docs` submodule of the [Utilified/utilified-platform]
 | `getting-started/` | Onboarding: quick start, logging in, navigating UMS, first steps, key concepts. |
 | `guides/` | Task-oriented how-to walkthroughs (use `<Steps>`). |
 | `*.mdx` (root) | Per-module reference pages (accounts, invoices, validation, reports, …). |
-| `emp/` | The EMP retailer guide: signing in, opportunities, tender briefs, offers, updates and outcomes. Its own **EMP for retailers** tab. |
+| `emp/` | The EMP retailer guide: signing in, opportunities, tender briefs, offers, updates and outcomes. Its own **EMP for retailers** group in `docs.json`. |
 | `changelog/` | `latest.mdx` and `archive.mdx` release notes (use `<Update>` blocks). |
 | `images/<topic>/` | Screenshots, one folder per topic. Reference as `/images/<topic>/<name>.png`. |
 | `AGENTS.md` | Instructions for AI agents editing this site (terminology, style, boundaries). |
