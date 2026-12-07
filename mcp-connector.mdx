@@ -18,6 +18,14 @@ Connect your assistant to this URL:
 https://mcp.ums.utilified.com/mcp
 ```
 
+If your assistant limits how many tools it can load, connect to this URL instead:
+
+```text
+https://mcp.ums.utilified.com/mcp/search
+```
+
+It gives the assistant the same access through a search tool that finds what it needs, a tool to run what it finds, and a few read-only tools for common questions.
+
 ## What the assistant can change
 
 When you sign in, a consent screen lists what the assistant is asking for. Click **Authorize** to connect it, or **Deny**.
@@ -29,6 +37,8 @@ When you sign in, a consent screen lists what the assistant is asking for. Click
 <Warning>
   Financial changes made by an assistant can cause wrong payments or records. Have a person review them.
 </Warning>
+
+A connected assistant can't manage API keys, single sign-on or two-factor authentication, approve [Joule](/joule) plans, or connect accounting software. Do these in UMS yourself.
 
 ## Add a connector in Claude
 
