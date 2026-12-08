@@ -42,7 +42,7 @@ You can see and change each supplier's method under **Invoices & RCTIs** → **S
 
 <Steps>
   <Step title="Run the month's revenue">
-    On the **Runs** tab click **New run**, select the contracts and dates, then click **Preview revenue**. The run opens as a **Draft** so you can preview it before anything goes live. See [Running a run](#running-a-run) for each field.
+    On the **Runs** tab click **New run**, select the contracts and dates, then click **Preview revenue for N records**. The run opens as a **Draft** so you can preview it before anything goes live. See [Running a run](#running-a-run) for each field.
   </Step>
   <Step title="Review the draft">
     On the run's **Overview** tab, check the **If committed** panel: new, changed and removed lines, the net change, coverage gaps and lines that need review.
@@ -84,9 +84,11 @@ A run calculates revenue for a set of contracts up to an end date. Start one in 
 - **New run** on the **Runs** tab opens the **Brokerage Run** wizard.
 - **Run for this contract** on a contract's page asks **Start a run for this contract?**. Click **Start run** to start a draft run of that contract up to today and open it.
 
+The wizard has two steps:
+
 <Steps>
   <Step title="Records">
-    Narrow the list with the filters: **Root Supplier**, **Root Account**, **Connection**, **External ID**, **Status**, **Rate Type**, **Start Date (From)** and **End Date (To)**. Select contracts and click **Add to Selection**. **Selected Records** shows what you've picked, with counts by status.
+    Narrow the list with the filters: **Root Supplier**, **Root Account**, **Connection**, **External ID**, **Status**, **Rate Type**, **Start Date (From)** and **End Date (To)**, then click **Apply Filters**. Add a contract with **Add to Selection** on its row, or tick several and click **Add Selected (N)**. **Select All (N)** adds every contract the filters found. **Selected Records** shows what you've picked, with counts by status.
   </Step>
   <Step title="Review">
     Check the totals, then set the options:
@@ -97,19 +99,18 @@ A run calculates revenue for a set of contracts up to an end date. Start one in 
     - **Start date** and **Calculation End Date** (both optional) limit the period calculated.
 
     A contract with no rate basis blocks the run. Per-unit contracts need tariff rates; percentage contracts need tariff rates or basis categories. Go back and add them, or remove those contracts.
-  </Step>
-  <Step title="Preview">
+
     Click **Preview revenue for N records**. The run is created as a **Draft** and its page opens.
   </Step>
 </Steps>
 
-On the run's page, **Overview** shows the run's totals and the **If committed** preview, **Revenue** lists its draft lines and **Records** lists the contracts it covered. From a draft you can **Commit run** (or **Submit for approval**) or **Discard** it. Each asks you to confirm: **Commit this run?** with **Commit run**, or **Discard this run?** with **Discard run**. **Retry calculation** starts a new draft over the same contracts and dates. To analyse revenue outside UMS, use **Export CSV** on the **Revenue** tab.
+On the run's page, **Overview** shows the run's totals and the **If committed** preview, **Revenue** lists its draft lines and **Records** lists the contracts it covered. From a draft you can **Commit run** (or **Submit for approval**) or **Discard** it. Each asks you to confirm: **Commit this run?** with **Commit run**, or **Discard this run?** with **Discard run**. **Retry calculation** starts a new draft over the same contracts and dates; a draft, waiting or failed original is discarded, and a committed one stays. To analyse revenue outside UMS, use **Export CSV** on the **Revenue** tab.
 
 ### Approvals
 
 Approval rules live in **Brokerage settings**: click **Settings** in the Brokerage header. In the **Approval** section:
 
-- Scheduled runs (**Scheduled runs** section) always wait for approval. Manual runs wait only when **Manual Runs Require Approval** is on.
+- Scheduled runs (**Scheduled runs** section) always wait for approval. Manual and backfill runs wait only when **Manual Runs Require Approval** is on.
 - **Approvers** can approve a run. Leave it empty to let anyone with brokerage edit access approve.
 - **Require Separate Approver** stops whoever started or submitted a run from approving it, unless they're a named approver.
 - Above the **Dual Approval Threshold**, a run needs a second approval from one of the **Secondary approvers**.
@@ -147,10 +148,13 @@ When a supplier sends you a statement of what it is paying (a recipient-created 
     After you tick **Exclude** or **Adjustment**, click **Re-check N changes** before you import.
   </Step>
   <Step title="Accept">
-    Click **Open RCTI**, then **Accept RCTI**:
+    Click **Open RCTI**. The RCTI opens with the **Accept RCTI** dialog already showing:
 
-    - Turn on **Raise invoice in Xero** if you invoice this supplier for its statements. The whole statement is billed to that supplier on one invoice, whatever each contract's recipient. Rows that need review or are held are left off: clear them first (see [Rows that need review or are held](#rows-that-need-review-or-are-held)).
-    - Otherwise its lines are marked as invoiced against the RCTI number (or the **External invoice number** you enter).
+    - **Raise invoice in Xero** starts on or off from the supplier's **Raise RCTI invoice in Xero** setting under **Supplier billing**. With it on, the whole statement is billed to that supplier on one invoice, whatever each contract's recipient. Rows that need review or are held are listed and left off unless you clear them (see [Rows that need review or are held](#rows-that-need-review-or-are-held)).
+    - With it off, the lines are marked as invoiced against the RCTI number, or the **External invoice number (optional)** you enter.
+    - If the supplier has adjustments waiting for a statement, **Also bill N adjustments waiting for a statement** (with their total) bills them with this RCTI. It's ticked by default.
+
+    Click **Accept RCTI**.
   </Step>
 </Steps>
 
@@ -162,39 +166,43 @@ When a supplier sends you a statement of what it is paying (a recipient-created 
 
 Some revenue rows wait for a person before they're billed. A row is flagged **Needs review** when:
 
-- **It's an evergreen match on a retail agreement.** No agreement covers the row's NMI and period, so the row is matched to the last agreement that expired. The preview says "Evergreen: matched to the last expired agreement". Check the customer is still on that contract before you bill it.
+- **It's an evergreen match on a retail agreement.** No agreement covers the row's NMI and period, so the row is matched to the last agreement that expired. This only happens when you turn on **Match to last agreement when no current agreement exists** at import, which needs a supplier selected. With it off, such rows show an error instead. The preview says "Evergreen: matched to the last expired agreement". Check the customer is still on that contract before you bill it.
 - **It was released and overlaps other revenue.** When a voided or released invoice returns a row to unbilled, but a later run has already added revenue for the same period, the released row is flagged so you can choose which copy to bill.
 
 Evergreen matches on **metering** agreements aren't flagged: metering providers keep paying after the agreement's term ends, so that's expected. The preview says "Evergreen: paid past the metering agreement's end" and the row bills normally.
 
 A row is **held** when its recipient was held on a run's **Approval** tab. It stays unbilled until the hold is released.
 
-When you accept an RCTI with **Raise invoice in Xero** on, or raise one later, the dialog warns you if any of its rows are flagged or held, for example: "3 rows need review or are held ($1,234.00), so the Xero invoice leaves them off." Those rows aren't on the invoice. They stay unbilled until you clear them.
+When you accept an RCTI with **Raise invoice in Xero** on, or raise its invoice later, the dialog warns you if any of its rows are flagged or held, for example: "3 rows need review or are held ($1,234.00), so the Xero invoice leaves them off. Clear the flag, then use Raise invoice to bill them." It lists them under **Rows left off the Xero invoice**, each with its reason:
 
-To keep the whole statement on one Xero invoice, clear the rows **before** you accept the RCTI:
+- A row that only needs review has a **Clear review flag and include** checkbox. An evergreen row also names the agreement it matched and when that ended.
+- **Held** rows can't be cleared here. Release the hold on the run first.
+- **Review in the revenue detail before billing** rows can't be cleared here either. Open the row and clear the flag there.
+
+To keep the whole statement on one Xero invoice:
 
 <Steps>
-  <Step title="Find the flagged rows">
-    Open the RCTI's **Rows** tab, or the **Revenue** tab. Show the **Needs review** column from the column menu (it's hidden by default) to see which rows are flagged.
-  </Step>
-  <Step title="Clear Needs review">
-    Open each flagged row. In **Brokerage revenue details**, click **Edit**, untick **Needs review** and save. Do this only once you're satisfied the row should be billed. If it shouldn't, correct or remove it instead (see [Correcting revenue](#correcting-revenue)).
-  </Step>
   <Step title="Release held rows">
     For a held row, open the run it came from, go to its **Approval** tab and click **Release hold** on the recipient.
   </Step>
-  <Step title="Accept the RCTI">
-    Click **Accept** on the RCTI, turn on **Raise invoice in Xero** and click **Accept RCTI**. The warning no longer appears, and every row is on one invoice.
+  <Step title="Clear the flags in the dialog">
+    In the **Accept RCTI** dialog, with **Raise invoice in Xero** on, tick **Clear review flag and include** on each row you're satisfied should be billed. The button changes to **Clear flags and accept**. Click it to clear those flags and bill the rows on the one invoice.
   </Step>
 </Steps>
 
+If a row shouldn't be billed, leave it unticked and correct or remove it instead (see [Correcting revenue](#correcting-revenue)).
+
+You can also clear a flag before you accept. Open the RCTI's **Rows** tab, or the **Revenue** tab, and show the **Needs review** column from the column menu (it's hidden by default). Open each flagged row, click **Edit** in **Brokerage revenue details**, untick **Needs review** and save.
+
 <Warning>
-  If you've already accepted the RCTI and raised its invoice, clearing a row doesn't add it to that invoice. Click **Raise invoice in Xero** on the RCTI to bill the cleared rows. This creates a **second** Xero invoice for the same statement.
+  If you've already accepted the RCTI and raised its invoice, clearing a row doesn't add it to that invoice. Click **Raise invoice in Xero** on the RCTI, tick the rows to include and click **Clear flags and raise** (or **Raise invoice** if they're already cleared). This creates a **second** Xero invoice for the same statement.
 </Warning>
 
 ## Correcting revenue
 
-Calculated revenue is read-only once a run is committed, so the original figure is always kept. Corrections are recorded as adjustment lines. Open a line from the **Revenue** tab:
+Calculated revenue is read-only once a run is committed, so the original figure is always kept. Corrections are recorded as adjustment lines. Open a line from the **Revenue** tab. **Adjust or override** and **Move to another opportunity ID** don't appear on a draft run's lines, and an adjustment line has no **Move**.
+
+**Adjust or override** opens **Adjust revenue**. Choose **Corrected total** or **Difference**, enter the **Amount** and a **Reason** (**Save** stays disabled until there's a reason), and tick **Once-off** to count the correction as once-off rather than recurring revenue. **Move to another opportunity ID** also needs a **Reason** before you can click **Move**.
 
 | To... | Use | Notes |
 | --- | --- | --- |
@@ -217,7 +225,7 @@ While a run is awaiting approval, open its **Approval** tab and click **Review**
 - **Accept difference** to keep the billed amount and drop the line. Enter a **Reason**. Once the run is committed, later runs won't propose it again unless the recalculated figure changes.
 - **Drop line** to remove a draft line and return its period to gaps.
 
-A run that doesn't go through approval has no **Approval** tab. After you commit it, select the adjustment on the **Revenue** tab and click **Dismiss adjustments**. This needs brokerage admin access.
+A run that doesn't go through approval has no **Approval** tab. After you commit it, select the adjustment on the **Revenue** tab and click **Dismiss adjustments**, enter a **Reason** and click **Dismiss**. The billed amounts stand. This needs brokerage admin access.
 
 ### Gaps
 
@@ -231,7 +239,7 @@ The **Revenue** tab's **Coverage** view shows each connection by month as **Bill
   </Step>
   <Step title="Choose the fix">
     - **Wrong amounts on a draft or unpaid invoice:** select the affected rows and click **Release selected**, then confirm with **Release rows**. This returns them to unbilled without voiding the invoice or changing Xero. Remove those lines from the invoice in Xero before you raise the rows again, or you may bill them twice. Correct them with **Adjust or override**, then raise them again.
-    - **The whole invoice is wrong:** use **Void invoice** from the row menu. This cancels it in Xero and releases every line.
+    - **The whole invoice is wrong:** use **Void invoice** (**Void credit note** for a credit note) from the row menu. This cancels it in Xero and releases every line. Only draft and authorised invoices can be voided. A Pending or Error invoice shows **Force release** in **View & reconcile** instead: enter a **Reason** to free its lines without contacting Xero.
     - **The invoice is paid:** lines can't be released. Raise a credit or a corrected line on the next invoice instead.
   </Step>
   <Step title="Tie corrected lines back to the original invoice (optional)">
@@ -252,7 +260,7 @@ The **Revenue** tab's **Coverage** view shows each connection by month as **Bill
 | "No contract with … covers … on … – …" (RCTI preview) | No contract with that supplier covers the NMI and period | Check the contract's agreement includes the NMI for those dates, or that it's under the right supplier. |
 | "Overlaps existing revenue … for this connection" (revenue import) | The period is already covered | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row. |
 | "… is already invoiced for this connection", "… is already on a statement …" or "… only partly overlaps …" (RCTI preview) | The row clashes with billed, statement or calculated revenue | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row, or correct the file and upload it again. |
-| "N rows need review or are held …, so the Xero invoice leaves them off" (accepting or raising an RCTI) | Some rows are flagged **Needs review** or held | Clear the flag and release any hold before you accept. See [Rows that need review or are held](#rows-that-need-review-or-are-held). |
+| "N rows need review or are held …, so the Xero invoice leaves them off. Clear the flag, then use Raise invoice to bill them." (accepting or raising an RCTI) | Some rows are flagged **Needs review** or held | Tick **Clear review flag and include** on the rows in the dialog, and release any hold on the run. See [Rows that need review or are held](#rows-that-need-review-or-are-held). |
 | "… is not a date (DD/MM/YYYY or YYYY-MM-DD)" (RCTI or revenue import) | A date cell isn't in an accepted format, or isn't a real date | Use `YYYY-MM-DD`, `DD/MM/YYYY` or `DD/MM/YY`. |
 | "RCTI … from this supplier is already uploaded" | That RCTI number exists for the supplier | Delete the earlier RCTI (if not accepted) or use a different number. |
 | A line can't be edited | Draft and committed calculated revenue is read-only, and lines on a live invoice or RCTI are locked | Correct a committed line with **Adjust or override**. |

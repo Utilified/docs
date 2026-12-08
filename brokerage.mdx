@@ -58,7 +58,7 @@ The tiles above it show **Billed this month** (recurring and once-off), **Foreca
 | --- | --- |
 | **Agreement** | The agreement the contract earns commission on |
 | **External ID** | The contract's opportunity ID |
-| **Lifecycle** | Pending, Active, Ended, Closed or Merged |
+| **Lifecycle** | Pending, Active, Ended, Closed or Merged, with a chip for each problem: **Overlaps**, **Missing rate**, **Past end** (uninvoiced revenue after the end date), **No revenue** (none after 90 days) or **Ready to close**. Hover for the reasons. |
 | **Start** / **End** | The contract's dates |
 | **Supplier** / **Account** | The agreement's supplier and account |
 | **Rate type** / **Rate** | How commission is calculated |
@@ -78,14 +78,16 @@ Open a line to correct it with **Adjust or override** or **Move to another oppor
 
 ### Runs
 
-Columns include **State**, **Trigger**, **From**, **To**, **Started**, **Ended** and **Invoice status**. A committed run has **Raise invoice** in its row menu.
+Columns include **State**, **Trigger**, **From**, **To**, **Started**, **Ended** and **Invoice status**. A finished Committed or Invoiced run has **Raise invoice** in its row menu. Users limited to assigned accounts don't see it.
 
 ### Invoices & RCTIs
 
-- **Invoices**: columns **Invoice number**, **Type** (Invoice or Credit note), **Provider**, **Recipient**, **Status**, **Errors**, **External status**, **Subtotal**, **Tax**, **Total** and **Created**. The row menu has **View & reconcile** and, for a draft or authorised invoice, **Void invoice**.
+- **Invoices**: columns **Invoice number**, **Type** (Invoice or Credit note), **Provider**, **Recipient**, **Status**, **Errors**, **External status**, **Subtotal**, **Tax**, **Total** and **Created**. The row menu has **View & reconcile** and, for a draft or authorised invoice, **Void invoice** (**Void credit note** for a credit note).
 - **RCTIs**: **Supplier**, **RCTI number**, **Date**, **From**, **To**, **State**, **Rows**, **Paid**, **Expected**, **Variance** and **Variances**. Click a row to open the RCTI.
-- **Service fees**: portal service fees, filtered by **Month**, **Account** and **Status**.
+- **Service fees**: portal service fees, filtered by **Month**, **Account** and **Status**. **Export CSV** downloads them. Organisation admins can also click **Generate** to create the month's fees, and select fees to **Raise in Xero** (one draft invoice per account) or **Void** one.
 - **Supplier billing**: whether each supplier pays by **Invoice from Utilified** or **RCTI**, and whether to **Raise RCTI invoice in Xero**. Use **Add supplier** to set one.
+
+**View & reconcile** opens the invoice's revenue rows, with **Refresh from Xero**, **Release selected** and **Download extract** (the lines in a supplier's invoice template). A draft invoice also offers **Preview amendment**, which only previews replacement lines and changes nothing. An authorised credit note offers **Apply to open invoices**, which offsets it against the recipient's open invoices. A Pending or Error invoice can't be voided: click **Force release** and enter a **Reason** to free its rows without contacting Xero.
 
 ### Analytics
 
@@ -107,11 +109,11 @@ Every tab carries the same actions, and they show their labels; only the documen
 | **Import** | — | Open **Brokerage import** |
 | **Settings** | — | Open **Brokerage settings** |
 | **Upload RCTI** | Invoices & RCTIs only | Import a supplier statement |
-| **Export CSV** | Revenue only | Download revenue lines as a CSV |
+| **Export CSV** | Revenue only | Download every revenue line as a CSV. The export ignores the current view and filters. |
 
 ## Contract detail
 
-Open a contract from **Contracts**. Its tabs are **Overview**, **Revenue**, **Agreement connections** and **Settings**. Set the **Invoice recipient** (Supplier or Account), dates, rate and **Tariff rates** under **Brokerage details** on **Settings**.
+Open a contract from **Contracts**. Its tabs are **Overview**, **Revenue**, **Agreement connections** and **Settings**. **Agreement connections** only appears when your plan includes agreements. Set the **Invoice recipient** (Supplier or Account), dates, rate and **Tariff rates** under **Brokerage details** on **Settings**.
 
 - **New revenue** adds a revenue line to this contract.
 - **Run for this contract** asks **Start a run for this contract?**. Click **Start run** to start a draft run of this contract up to today and open it. Nothing goes live until the run is committed or approved. Users limited to assigned accounts don't see it.
@@ -126,13 +128,14 @@ A run's page shows its calculation status (**Raised**, **In progress**, **Comple
 | **Awaiting approval** | **Approve** (approvers); **Reject** (approvers, or whoever started or submitted the run) |
 | **Committed** | **Raise invoice** |
 | **Invoiced** | **View invoices** |
-| **Discarded**, **Failed** | **Retry calculation** |
 
-**Commit run** asks **Commit this run?** and **Discard** asks **Discard this run?**; confirm with **Commit run** or **Discard run**. **Retry calculation** is available on any run that isn't in progress. It starts a new draft over the same contracts and dates.
+**Retry calculation** appears on every run that isn't in progress, whatever its state. It starts a new draft over the same contracts and dates and opens it. A draft, waiting or failed original is discarded; a committed one stays as it is.
+
+**Commit run** asks **Commit this run?** and **Discard** asks **Discard this run?**; confirm with **Commit run** or **Discard run**. **Submit for approval**, **Approve** and **Reject** also ask you to confirm, with **Submit**, **Approve** or **Reject**.
 
 ## RCTI detail
 
-Open an RCTI from **Invoices & RCTIs** › **RCTIs**. Its tabs are **Overview** (the statement's details and totals) and **Rows**.
+Open an RCTI from **Invoices & RCTIs** › **RCTIs**. Its tabs are **Overview** (the statement's details and totals) and **Rows**. **Rows** has three views: **All**, **Variances** and **Paid, not installed**.
 
 | RCTI state | Actions |
 | --- | --- |
@@ -155,7 +158,7 @@ Open an RCTI from **Invoices & RCTIs** › **RCTIs**. Its tabs are **Overview** 
 | **Scheduled runs** | **Schedule Enabled**, **Day Of Month**, **Time**, **Timezone**: start a run every month |
 | **Approval** | **Approvers**, **Require Separate Approver**, **Dual Approval Threshold**, **Secondary approvers**, **Approval Reminder Days**, **Approval Escalation Days**, **Escalation approver**, **Manual Runs Require Approval** |
 
-Scheduled runs always wait for approval. Manual runs wait only when **Manual Runs Require Approval** is on. With no **Approvers** set, anyone with brokerage edit access can approve. Once a run has waited longer than **Approval Escalation Days**, the **Escalation approver** can also give its first approval. Only brokerage admins can save these settings.
+Scheduled runs always wait for approval. Manual and backfill runs wait only when **Manual Runs Require Approval** is on. With no **Approvers** set, anyone with brokerage edit access can approve. Once a run has waited longer than **Approval Escalation Days**, the **Escalation approver** can also give its first approval. Only brokerage admins can save these settings.
 
 ## Statuses
 
