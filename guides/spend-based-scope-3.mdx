@@ -1,0 +1,107 @@
+---
+title: "Spend-based Scope 3 and supplier data"
+description: "Estimate a customer's Scope 3 emissions from their supplier spend, screen all 15 categories, and replace estimates with suppliers' own data."
+ums_routes:
+  - "/esg/reference-data"
+  - "/esg/reporting-periods/[id]"
+---
+
+Most customers can't measure their value-chain emissions directly. A practical start is to estimate them from what the customer spends with each supplier, then replace the estimate for their largest suppliers with those suppliers' own figures. This guide walks through that in UMS.
+
+<Note>
+  This needs the gated [ESG](/esg) module, and a role that can edit emissions to change reference data or the screening.
+</Note>
+
+## How UMS chooses a method
+
+Each Scope 3 source is calculated with the best factor available, in this order:
+
+1. **Supplier-specific**: a factor from the supplier's own answer to a [data request](/esg-data-requests) you accepted. It applies only to that supplier's spend for that customer.
+2. **Spend-based**: a factor per unit of spend from a spend factor set, for the sector the spend category maps to.
+
+Activity you record in physical units, such as tonnes of waste or kilometres travelled, uses an ordinary activity factor and shows as **Average data**.
+
+## Set up spend factors
+
+<Steps>
+  <Step title="Add a spend factor set">
+    Open **ESG**, click **Reference data** and choose **Factor Sets**. Click **New Factor Set** and set **Kind** to **Spend**. A spend set also has a **Currency** (the currency its factors are per unit of), a **Price base year** (the year whose prices the factors are in) and a **Classification** (the sector scheme its sector codes use).
+  </Step>
+  <Step title="Add its factors">
+    Each factor in a spend set carries a sector code. Add them by hand, or ask Utilified to load a published spend dataset for you.
+  </Step>
+  <Step title="Map spend categories to sectors">
+    On **Reference data**, choose **Sector Crosswalk** and click **New Mapping**. Map each **Spend category** your customers use to a **Sector** of the classification and a **Scope 3 category**. Categories are matched ignoring case and spacing. Leave the customer blank to apply a mapping to every customer, or choose one customer to override it for them.
+  </Step>
+</Steps>
+
+## Load the customer's spend
+
+Spend comes in through the **Emissions Supplier Spend Upload** template in [Import](/imports), or from the customer themselves.
+
+| Column       | Required | What it holds                                                    |
+| ------------ | -------- | ---------------------------------------------------------------- |
+| `vendor`     | Yes      | Supplier name                                                    |
+| `vendor_abn` | No       | Supplier business number                                         |
+| `amount`     | Yes      | Amount spent, before tax                                         |
+| `currency`   | Yes      | Three-letter currency code, such as `AUD`                         |
+| `category`   | Yes      | The customer's own spend category                                |
+| `period`     | Yes      | The month (`YYYY-MM`) or the invoice date (`YYYY-MM-DD`)         |
+| `site`       | No       | Site name or id                                                  |
+
+When you upload in UMS, give every row a `site`. The site tells UMS which customer the spend belongs to.
+
+- Rows are summed to one total per supplier, category, month, site and currency.
+- Each supplier becomes one of the customer's **Value Chain Partners**, matched by ABN, then by name.
+- Uploading an unchanged total again skips it. A changed total replaces the old one.
+- A category the crosswalk doesn't map still loads, under category 1, and raises a review item until you map it.
+- A file with an error in any row loads nothing.
+
+Customers with **ESG data entry (opt-in)** can upload spend themselves with **Upload supplier spend** in the portal. Their rows wait in [Customer data review](/esg-customer-data) until you approve them.
+
+## How the estimate is calculated
+
+When you click **Prepare data** on the reporting period, each spend total is:
+
+1. Converted to the factor set's currency, at the average exchange rate for the year of the spend.
+2. Adjusted to the factor set's price base year, using the price index for that currency, so inflation doesn't inflate the estimate.
+3. Multiplied by the spend factor for the sector its category maps to.
+
+UMS never guesses a missing figure. If an exchange rate or price index isn't available, or a category has no mapping or no factor, that spend gets no calculation and a review item on the period says what's missing. Fix it, then click **Prepare data** again.
+
+## Screen the 15 categories
+
+Open the reporting period, go to the **Calculations** tab and switch the view to **Scope 3 screening**. It lists all 15 Scope 3 categories:
+
+| Column         | What it shows                                                                                       |
+| -------------- | --------------------------------------------------------------------------------------------------- |
+| **Category**   | The Scope 3 category                                                                                |
+| **Status**     | **Included**, **Excluded**, **Not relevant**, or **Not screened** until you set it                  |
+| **Reason**     | Why the category is left out, or a note on why it's included                                        |
+| **tCO2-e**     | The category's emissions in the period                                                              |
+| **Method mix** | The share of the category's emissions by method, such as **Spend-based** 80% · **Supplier-specific** 20% |
+
+Click **Edit** on a category to set its **Status** and **Reason**, then **Save**. A reason is required for **Excluded** and **Not relevant**. The screening is recorded in the evidence pack. Once the customer submits the period, or you lock it, the screening can't change.
+
+This screening belongs to one reporting period. It's separate from the hub's **Scope 3** tab, which screens materiality for an industry sector.
+
+## Replace estimates with supplier data
+
+For the suppliers that matter most, send a **Supplier emissions** [data request](/esg-data-requests). When you accept a supplier's answer, their factor replaces the spend-based estimate for that supplier only, and the period recalculates if it's still open. See [How a supplier answer replaces the spend estimate](/esg-data-requests#how-a-supplier-answer-replaces-the-spend-estimate).
+
+## Export the evidence
+
+On the period's **Reports** tab, click **Download evidence pack** under **Exports**. The Excel workbook has a sheet for each of:
+
+- **Scope 3 categories**: each category's emissions, method mix, screening and reason
+- **Accepted requests**: the data requests you accepted
+- **Evidence**: the files attached to them
+- **Audit**: who did what, and when
+- **Basis**: how the methods and supplier factors were worked out
+
+## Related
+
+- [ESG & Emissions](/esg)
+- [Data requests](/esg-data-requests)
+- [Customer ESG data](/esg-customer-data)
+- [Import](/imports)
