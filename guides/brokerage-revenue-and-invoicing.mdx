@@ -131,6 +131,8 @@ When a supplier sends you a statement of what it is paying (a recipient-created 
     - **Default charge type** — for rows that don't say whether they're metering, VAS or other.
 
     Known formats (Yurika, Diamond, Mondo, Plus ES, SmartestEnergy, Synergy, ZEN and the Momentum broker commission report) are recognised automatically, with their columns mapped for you.
+
+    Dates in the file can be `YYYY-MM-DD` (`2025-11-30`), `DD/MM/YYYY` (`30/11/2025`) or `DD/MM/YY` (`30/11/25`, as Excel often saves them in a CSV). Day-month-year with the month as a word, such as `30-Nov-2025` or `30 November 2025`, also works. Revenue imports accept the same formats.
   </Step>
   <Step title="Check the preview">
     Each row is matched to a contract for that supplier, NMI and period:
@@ -147,7 +149,7 @@ When a supplier sends you a statement of what it is paying (a recipient-created 
   <Step title="Accept">
     Click **Open RCTI**, then **Accept RCTI**:
 
-    - Turn on **Raise invoice in Xero** if you invoice this supplier for its statements. The whole statement is billed to that supplier on one invoice, whatever each contract's recipient.
+    - Turn on **Raise invoice in Xero** if you invoice this supplier for its statements. The whole statement is billed to that supplier on one invoice, whatever each contract's recipient. Rows that need review or are held are left off: clear them first (see [Rows that need review or are held](#rows-that-need-review-or-are-held)).
     - Otherwise its lines are marked as invoiced against the RCTI number (or the **External invoice number** you enter).
   </Step>
 </Steps>
@@ -155,6 +157,40 @@ When a supplier sends you a statement of what it is paying (a recipient-created 
 <Note>
   Two statements from the same supplier can't share an RCTI number. If a supplier sends two unnumbered statements in one month, give the second its own number.
 </Note>
+
+### Rows that need review or are held
+
+Some revenue rows wait for a person before they're billed. A row is flagged **Needs review** when:
+
+- **It's an evergreen match on a retail agreement.** No agreement covers the row's NMI and period, so the row is matched to the last agreement that expired. The preview says "Evergreen: matched to the last expired agreement". Check the customer is still on that contract before you bill it.
+- **It was released and overlaps other revenue.** When a voided or released invoice returns a row to unbilled, but a later run has already added revenue for the same period, the released row is flagged so you can choose which copy to bill.
+
+Evergreen matches on **metering** agreements aren't flagged: metering providers keep paying after the agreement's term ends, so that's expected. The preview says "Evergreen: paid past the metering agreement's end" and the row bills normally.
+
+A row is **held** when its recipient was held on a run's **Approval** tab. It stays unbilled until the hold is released.
+
+When you accept an RCTI with **Raise invoice in Xero** on, or raise one later, the dialog warns you if any of its rows are flagged or held, for example: "3 rows need review or are held ($1,234.00), so the Xero invoice leaves them off." Those rows aren't on the invoice. They stay unbilled until you clear them.
+
+To keep the whole statement on one Xero invoice, clear the rows **before** you accept the RCTI:
+
+<Steps>
+  <Step title="Find the flagged rows">
+    Open the RCTI's **Rows** tab, or the **Revenue** tab. Show the **Needs review** column from the column menu (it's hidden by default) to see which rows are flagged.
+  </Step>
+  <Step title="Clear Needs review">
+    Open each flagged row. In **Brokerage revenue details**, click **Edit**, untick **Needs review** and save. Do this only once you're satisfied the row should be billed. If it shouldn't, correct or remove it instead (see [Correcting revenue](#correcting-revenue)).
+  </Step>
+  <Step title="Release held rows">
+    For a held row, open the run it came from, go to its **Approval** tab and click **Release hold** on the recipient.
+  </Step>
+  <Step title="Accept the RCTI">
+    Click **Accept** on the RCTI, turn on **Raise invoice in Xero** and click **Accept RCTI**. The warning no longer appears, and every row is on one invoice.
+  </Step>
+</Steps>
+
+<Warning>
+  If you've already accepted the RCTI and raised its invoice, clearing a row doesn't add it to that invoice. Click **Raise invoice in Xero** on the RCTI to bill the cleared rows. This creates a **second** Xero invoice for the same statement.
+</Warning>
 
 ## Correcting revenue
 
@@ -216,6 +252,8 @@ The **Revenue** tab's **Coverage** view shows each connection by month as **Bill
 | "No contract with … covers … on … – …" (RCTI preview) | No contract with that supplier covers the NMI and period | Check the contract's agreement includes the NMI for those dates, or that it's under the right supplier. |
 | "Overlaps existing revenue … for this connection" (revenue import) | The period is already covered | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row. |
 | "… is already invoiced for this connection", "… is already on a statement …" or "… only partly overlaps …" (RCTI preview) | The row clashes with billed, statement or calculated revenue | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row, or correct the file and upload it again. |
+| "N rows need review or are held …, so the Xero invoice leaves them off" (accepting or raising an RCTI) | Some rows are flagged **Needs review** or held | Clear the flag and release any hold before you accept. See [Rows that need review or are held](#rows-that-need-review-or-are-held). |
+| "… is not a date (DD/MM/YYYY or YYYY-MM-DD)" (RCTI or revenue import) | A date cell isn't in an accepted format, or isn't a real date | Use `YYYY-MM-DD`, `DD/MM/YYYY` or `DD/MM/YY`. |
 | "RCTI … from this supplier is already uploaded" | That RCTI number exists for the supplier | Delete the earlier RCTI (if not accepted) or use a different number. |
 | A line can't be edited | Draft and committed calculated revenue is read-only, and lines on a live invoice or RCTI are locked | Correct a committed line with **Adjust or override**. |
 | A line can't be moved | It's draft revenue, an adjustment line or on any RCTI; it's invoiced and the new opportunity ID bills a different party; or the new opportunity ID doesn't cover the NMI for the period or already has revenue for it | Move the line an adjustment corrects instead. Otherwise fix the cause: for an RCTI that isn't accepted, delete it, move the line and upload it again. |
