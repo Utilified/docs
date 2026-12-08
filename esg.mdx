@@ -33,7 +33,11 @@ ESG tracks greenhouse gas emissions across Scope 1, Scope 2 (location and market
 | **Disclosures**       | `/esg/disclosures`       | Disclosure content by section and reporting period               | **New Disclosure**         |
 | **Scope 3**           | `/esg/scope3`            | Scope 3 materiality screening for an **Industry Sector**         | —                          |
 
-Every tab also has a **Reference data** button in the header. See [Reference data](#reference-data).
+Every tab also has three buttons in the header:
+
+- **Customer data**: activity your customers sent from the portal, waiting for your review. See [Customer ESG data](/esg-customer-data).
+- **Data requests**: data you asked of customers and their suppliers, with due dates. See [Data requests](/esg-data-requests).
+- **Reference data**: factor sets, partners and other shared definitions. See [Reference data](#reference-data).
 
 ## Overview
 
@@ -61,6 +65,7 @@ Open a reporting period from the **Reporting periods** tab. The header shows its
 The period's **Overview** tab shows **Total Emissions** and **Open Review Items** tiles; click either to open the **Calculations** or **Review items** tab. Below them:
 
 - **Emissions by scope**: a chart of the period's emissions split by scope
+- **Emissions intensity**: for each intensity metric, the period's **Emissions**, its **Denominator** (such as floor area, production or revenue) and the **Intensity**. Figures appear once you prepare the period and the metric has a denominator.
 - **Data quality**: the period's average quality score as a gauge, with **High**, **Med** and **Low** counts and, where available, **Evidence completeness**
 - **Review items**: shown when items are open, with a **View** button that opens the **Review items** tab
 
@@ -78,6 +83,14 @@ The period's **Overview** tab shows **Total Emissions** and **Open Review Items*
 ### Statuses
 
 A reporting period moves through **Open**, **Collecting data**, **Calculating**, **In review**, **Submitted** and **Locked**. A period shows **Calculating** while **Prepare data** runs and moves to **In review** when it finishes. If a run fails, the period returns to its previous status and the failure appears on **Review items**. **Locked** is final: the period's data is frozen until you unlock it.
+
+A customer's own period can also be signed off by the customer: their portal admin submits it from **In review** and it moves to **Submitted**. A submitted period takes no more data, and you lock it to finalise it. See [Period sign-off](/esg-customer-data#period-sign-off).
+
+### Scope 3 screening
+
+On the period's **Calculations** tab, switch the view to **Scope 3 screening**. It lists the 15 Scope 3 categories with each one's **Status** (**Included**, **Excluded** or **Not relevant**), **Reason**, **tCO2-e** and **Method mix**: the share of its emissions that is **Supplier-specific**, **Average data** or **Spend-based**. Click **Edit** to screen a category. A category you leave out needs a reason, which is recorded in the evidence pack. The screening can't change once the period is submitted or locked.
+
+This is separate from the hub's **Scope 3** tab, which screens materiality for an industry sector. For the full workflow, see [Spend-based Scope 3 and supplier data](/guides/spend-based-scope-3).
 
 ### Reports
 
@@ -113,6 +126,15 @@ Totals add Scope 1, location-based Scope 2 and, where the framework includes it,
   The NGER and NPI threshold screens are indicative, not an obligation assessment or assurance. They are worked out from your billing data, so they can't account for everything the schemes test. The NGER corporate screen sums every account in your organisation and counts energy consumed only, not energy produced, and your sites may not match NGER facility boundaries. The NPI screen can't assess the 1 tonne in any hour or 20 MW tests, or deduct electricity used for lighting, computing or motive purposes. The NPI report lists the substances to report, but you estimate their quantities yourself with the NPI emission estimation technique manuals.
 </Note>
 
+### Exports
+
+The **Reports** tab also has an **Exports** panel with two Excel downloads:
+
+| Button                                     | What it holds                                                                                                                                              |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Download evidence pack**                 | The Scope 3 evidence for the period: each category's emissions, method mix and screening, the data requests you accepted, their evidence files, the audit trail and the basis of preparation |
+| **Download customer emissions statement**  | One customer's Scope 1, Scope 2 (location-based and market-based), revenue, emissions intensity, method mix and basis of preparation, for answering their own customers' requests. Only on a period that belongs to one customer. |
+
 ### Working through a period
 
 <Steps>
@@ -145,8 +167,16 @@ Click **Reference data** in the header of any ESG tab (`/esg/reference-data`). T
 
 | Type                  | What it holds                                                        | Create button            |
 | --------------------- | -------------------------------------------------------------------- | ------------------------ |
-| **Factor Sets**       | Named sets of emission factors, with source, reporting year and effective dates | **New Factor Set** |
+| **Factor Sets**       | Named sets of emission factors, with source, reporting year and effective dates. **Kind** is **Activity** (factors per unit of activity) or **Spend** (factors per unit of spend, for spend-based Scope 3). A spend set also has a **Currency**, a **Price base year** and a sector **Classification**. | **New Factor Set** |
 | **Emission Factors**  | Individual factors by scope, category and region. You add them inside a factor set. | **New Factor Set** |
 | **Equipment**         | Equipment, with type, fuel type and refrigerant type                 | **New Equipment**        |
 | **Instruments**       | Environmental instruments (for example certificates) with quantities and vintage year | **New Instrument** |
-| **Intensity Metrics** | Denominators used to normalise emissions                             | **New Intensity Metric** |
+| **Intensity Metrics** | Denominators used to normalise emissions. A metric reads its denominator from a site data type, such as floor area or production, or takes a value entered by hand, such as revenue or FTE. | **New Intensity Metric** |
+| **Value Chain Partners** | Each customer's suppliers and other partners, with **ABN**, **Sector** and **Contact email**. Spend uploads add them. | **New Partner** |
+| **Sector Crosswalk**  | Maps each **Spend category** in customers' spend uploads to a **Sector** of your spend factor set and a **Scope 3 category**. A mapping for one customer overrides the one for **All customers**. | **New Mapping** |
+
+## Related
+
+- [Customer ESG data](/esg-customer-data)
+- [Data requests](/esg-data-requests)
+- [Spend-based Scope 3 and supplier data](/guides/spend-based-scope-3)

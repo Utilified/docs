@@ -1,0 +1,81 @@
+---
+title: "Customer ESG data"
+description: "Let customers enter their own emissions data in the portal, and approve or return it before it counts."
+ums_routes: ["/esg/review"]
+---
+
+Open **ESG** in the **Insights** group of the sidebar, then click **Customer data** in the header of any ESG tab (`/esg/review`). The page is titled **Customer data review**.
+
+<Note>
+  Customer data review is part of the gated [ESG](/esg) module. Your customers only send data once you turn on ESG for their account in the portal. See [Turning on ESG in the portal](#turning-on-esg-in-the-portal).
+</Note>
+
+Your customers can enter or upload their own activity data in the white-label portal, such as fuel, refrigerant, waste and travel. Nothing a customer sends counts towards their emissions until you approve it. The **Customer data review** page is the queue of what is waiting for you.
+
+## Turning on ESG in the portal
+
+ESG is off in the portal until you turn it on for each account. Open the account, go to **Details** › **Portal** and use **Portal access** (see [Accounts](/accounts#details-tab)).
+
+| Switch                      | What portal users get                                                                                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ESG reporting (opt-in)**  | Read-only emissions, reporting periods, targets, each period's Scope 3 screening and the ESG reports you enable. Users restricted to some sites see no totals.                          |
+| **ESG data entry (opt-in)** | Activity data entry and upload, supplier spend upload, site readings and intensity figures, and the data requests you send them. The portal admin can also submit a period to you. Needs **ESG reporting (opt-in)** on. |
+
+Your organisation also needs ESG in its plan.
+
+If the account is on a [customer plan](/settings/portal-domain#customer-plans), the plan's features decide instead: **ESG reporting**, **ESG data entry** and **ESG supplier data**. **ESG supplier data** gives the customer's portal admin a **Partners** page, where they list their suppliers and ask them for emissions data. It's only available through a customer plan.
+
+## What your customers can do
+
+With **ESG data entry (opt-in)** on, a customer's portal has these extra ESG pages:
+
+| Page              | What the customer does there                                                                                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Data entry**    | Enter activity one row at a time, upload a CSV of activity, upload supplier spend and follow their submissions. A returned row shows your note, and they can correct it and send it again. |
+| **Metrics**       | Add their own metric types, record site readings such as floor area or production, and enter intensity denominators such as revenue or FTE                                         |
+| **Data requests** | Answer the [data requests](/esg-data-requests) you send them, before the due date                                                                                                    |
+
+Everything a customer enters or uploads arrives in your **Customer data review** queue as one batch per entry or file. Site readings and intensity figures don't go through review. The period lock controls them instead: they can't change once a period is submitted or locked.
+
+A user restricted to some sites can enter data for those sites only.
+
+## Reviewing customer data
+
+The queue lists each batch waiting for review.
+
+| Column               | What it shows                                                    |
+| -------------------- | ---------------------------------------------------------------- |
+| **Customer**         | The account the data belongs to                                  |
+| **Sites**            | The sites the rows cover, or **Whole account**                   |
+| **Reporting period** | The period the rows fall in. Click it to open the period.        |
+| **Rows**             | How many rows the batch holds. Click the number to see each row. |
+| **Sent by**          | The portal user who sent it                                      |
+| **Sent**             | When they sent it                                                |
+
+### Actions
+
+| Action      | What it does                                                                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Approve** | Confirm with **Approve batch**. The rows count towards the customer's emissions from the period's next calculation. Click **Prepare data** on the period to recalculate. |
+| **Return**  | Add a note in **What should the customer correct?** and confirm with **Return batch**. The customer sees your note in the portal and can send corrected data.            |
+
+You approve or return a whole batch, not single rows. You can't approve data you entered yourself.
+
+When a customer re-uploads a figure that has changed, the new row waits for review. Once you approve it, it replaces the old one.
+
+## Period sign-off
+
+A customer's portal admin can sign off their own reporting period once it's **In review**, when **ESG data entry (opt-in)** is on. They click **Submit period** in the portal, and the period moves to **Submitted**. From then on nobody can add data to it or change its Scope 3 screening. You then [lock the period](/esg#actions) to finalise it.
+
+## Customer emissions statement
+
+Your customers are often asked for their own emissions by the businesses they supply. The customer emissions statement answers that request. It's an Excel workbook with the customer's Scope 1, Scope 2 (location-based and market-based), revenue, emissions intensity, method mix and basis of preparation for one reporting period.
+
+- You download it from the period's **Reports** tab. See [Exports](/esg#exports).
+- A customer's portal admin downloads it from the period's page in the portal with **Download emissions statement**. Users restricted to some sites can't.
+
+## Related
+
+- [ESG & Emissions](/esg)
+- [Data requests](/esg-data-requests)
+- [Spend-based Scope 3 and supplier data](/guides/spend-based-scope-3)

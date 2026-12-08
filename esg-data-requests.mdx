@@ -1,0 +1,123 @@
+---
+title: "Data requests"
+description: "Ask customers for activity data or a metric, and their suppliers for their own emissions, with a due date. Review each answer before it counts."
+ums_routes: ["/esg/data-requests"]
+---
+
+Open **ESG** in the **Insights** group of the sidebar, then click **Data requests** in the header of any ESG tab (`/esg/data-requests`).
+
+<Note>
+  Data requests are part of the gated [ESG](/esg) module. Customer users answer in the portal, so the customer's account needs **ESG data entry (opt-in)** on. See [Customer ESG data](/esg-customer-data#turning-on-esg-in-the-portal). Suppliers need no portal access.
+</Note>
+
+A data request asks for data over a period, with a due date. Each answer waits on the request until you accept it, so nothing reaches a customer's emissions without your review.
+
+| Kind                   | Who answers                                     | What accepting it does                                                                                     |
+| ---------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Activity data**      | A user in the customer's portal                 | Adds the answered rows to the customer's activity data as one approved batch                              |
+| **Metric value**       | A user in the customer's portal                 | Records the value against the site metric or intensity metric you asked about                             |
+| **Supplier emissions** | One of the customer's suppliers, through an emailed link | Creates an emission factor for that supplier, used for the customer's spend with them. See [How a supplier answer replaces the spend estimate](#how-a-supplier-answer-replaces-the-spend-estimate). |
+
+A customer's portal admin can also ask their own suppliers for emissions data from the portal, when their [customer plan](/settings/portal-domain#customer-plans) includes **ESG supplier data**. Those requests appear in your list too, and only you can accept them.
+
+## The list
+
+| Column       | What it shows                                                           |
+| ------------ | ----------------------------------------------------------------------- |
+| **Customer** | The account the request is for                                          |
+| **Kind**     | **Activity data**, **Metric value** or **Supplier emissions**            |
+| **Partner**  | The supplier asked, for a supplier request                              |
+| **Due**      | The due date                                                            |
+| **Status**   | Where the request is. See [Statuses](#statuses).                        |
+| **Overdue**  | **Overdue** when the due date has passed without an answer              |
+
+Click a row to open the request in a drawer.
+
+## Creating and sending requests
+
+<Steps>
+  <Step title="Add the supplier, for a supplier request">
+    A supplier request goes to a value chain partner of the customer. Partners come from the customer's spend uploads, or you add them under **Reference data** › **Value Chain Partners** with **New Partner**. The partner needs a contact email: that's where the link goes.
+  </Step>
+  <Step title="Create the request">
+    Click **New request**. Choose the customer and the kind, then give the period, the due date and a message. The message is the question the recipient sees. For a customer request, you can choose a portal user to notify. For a metric request, choose the site metric or intensity metric. For a supplier request, choose the partner.
+  </Step>
+  <Step title="Send it">
+    A new request shows **Not sent** until you send it. Select one or more rows, click **Send** in the grid toolbar and confirm. You can also open a request and click **Send**.
+  </Step>
+</Steps>
+
+When you send a request:
+
+- The customer's portal users find the request on **Data requests** in the portal. The portal user you chose also gets a notification.
+- A supplier gets an email with a link to answer, which stays open for 30 days. They need no account or sign-in. Sending again rotates the link, so any earlier link stops working.
+
+If a request can't be sent, for example because the partner has no contact email, the alert says which ones weren't sent and why.
+
+## Reviewing an answer
+
+Open an answered request to review it. The drawer shows:
+
+- **Customer**, **Partner** or **Site**, **Period**, **Due**, **Sent**, **Link expires** and **Answered**
+- **Question**: the message you sent
+- **Answer**: the activity rows, the value, or the supplier's figures as they gave them
+- **Evidence**: links to any files attached to the answer
+- **Factor on acceptance**, for a supplier answer: the factor accepting it would create, in kg CO2-e per unit of currency, the formula used and its inputs. **Plausibility warnings** flag figures far from the sector average. If the answer can't become a factor, for example because the revenue is zero, **Acceptance would be refused** says why.
+
+### Actions
+
+| Action                            | What it does                                                                                                                                                   |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Accept**                        | Writes the answer as described in the table above, then recalculates what it changes. A summary shows what was approved and recalculated.                     |
+| **Return**                        | Sends the answer back for correction. Add a **Note** first saying what to correct: it's required when returning.                                             |
+| **Send** / **Send again**         | Sends a request that hasn't gone out yet, or sends a customer request again                                                                                   |
+| **Re-issue link**                 | Emails the supplier a fresh 30-day link and stops the old one working. Use it after you return a supplier's answer, so they get your note, or when their link has expired. |
+| **Cancel request**                | Withdraws the request. A supplier's link stops working, and any answer waiting for review is set aside.                                                        |
+
+Returning an answer doesn't email the supplier by itself. Click **Re-issue link** to send them your note with a new link. A customer user sees a returned request in the portal and can answer it again.
+
+You can't accept or return an answer you gave yourself. Every step is recorded, and accepted requests appear in the period's evidence pack.
+
+## Statuses
+
+| Status        | Meaning                                                                      |
+| ------------- | ---------------------------------------------------------------------------- |
+| **Not sent**  | Created but not yet sent                                                     |
+| **Sent**      | Waiting for an answer                                                        |
+| **Answered**  | An answer is waiting for your review. A request holds one answer at a time.  |
+| **Returned**  | You sent the answer back for correction                                      |
+| **Accepted**  | You accepted the answer                                                      |
+| **Cancelled** | You withdrew the request                                                     |
+
+A request that is **Sent** or **Returned** is flagged **Overdue** once its due date passes, and whoever created it is notified. UMS never chases the recipient itself: send the request again if you want to remind them.
+
+## What the supplier sees
+
+The link opens a page headed **Emissions data request from** the customer's name, with your message. It shows only the customer's name and your question. The supplier gives their organisation's own figures for its most recent reporting year:
+
+- **Reporting year**, **Scope 1 (t CO2-e)** and **Assurance** (**Not assured**, **Limited assurance** or **Reasonable assurance**), all required
+- **Scope 2, location-based (t CO2-e)** and **Scope 2, market-based (t CO2-e)**
+- **Upstream Scope 3 (t CO2-e)**
+- **Total revenue for the year** and **Revenue currency**, which is required
+- **Emissions attributable to this customer (t CO2-e)**, optional, when they can attribute emissions to the customer
+- **Methodology**, a free-text note
+- Evidence: up to 5 PDF or Excel (`.xlsx`) files, each up to 10 MB
+
+After they send it, the page thanks them and says the customer's consultant reviews it. The link then shows **This request has been answered** until you return the answer or re-issue the link. An old or withdrawn link shows **This link is not valid**, and one past 30 days shows **This link has expired**.
+
+## How a supplier answer replaces the spend estimate
+
+Before a supplier answers, the customer's spend with them is estimated from a spend factor set. See [Spend-based Scope 3 and supplier data](/guides/spend-based-scope-3). Accepting a supplier's answer creates a supplier-specific factor in kg CO2-e per unit of currency:
+
+- When the supplier gave **Emissions attributable to this customer**, the factor is those tonnes divided by the customer's spend with the supplier over the request period.
+- Otherwise it's the supplier's Scope 1 plus Scope 2 (market-based where given, else location-based) plus any upstream Scope 3, divided by their revenue, converted to the customer's spend currency at the reporting year's average exchange rate.
+
+The factor applies to that supplier's spend for that customer only, over the request period. Every other supplier keeps its spend-based estimate. In the period's [Scope 3 screening](/esg#scope-3-screening), that spend moves from **Spend-based** to **Supplier-specific** in the **Method mix**.
+
+Accepting re-runs the supplier's calculations straight away in open periods. A period that is submitted or locked doesn't change: it gets a review item proposing a restatement instead. A later accepted answer for the same supplier and period replaces the earlier factor. Plausibility warnings are also raised as review items on the period, but they never block acceptance.
+
+## Related
+
+- [ESG & Emissions](/esg)
+- [Customer ESG data](/esg-customer-data)
+- [Spend-based Scope 3 and supplier data](/guides/spend-based-scope-3)

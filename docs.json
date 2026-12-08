@@ -122,10 +122,13 @@
           "reports",
           "dashboards",
           "esg",
+          "esg-customer-data",
+          "esg-data-requests",
           {
             "group": "Insights guides",
             "pages": [
-              "guides/running-reports"
+              "guides/running-reports",
+              "guides/spend-based-scope-3"
             ]
           }
         ]
