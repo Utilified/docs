@@ -29,7 +29,7 @@ The tiles above the list cover every system you can see, whatever tab or filter 
 | **Last 30 days**          | Generation over the last 30 days, with the fleet's specific yield in kWh/kWp |
 | **Vs expected**           | Output as a share of expected, weighted by system size, over completed days only. The caption says how many systems were scored |
 | **Needs attention**       | How many systems are underperforming or not reporting. Click either count to filter the list to it |
-| **Est. saved this month** | Savings so far this month, estimated. The caption gives the GST basis and how many sites were priced |
+| **Est. saved this month** | Savings so far this month, estimated. The caption gives the GST basis and how many were priced out of the total. Although the caption says sites, both figures count systems |
 
 **Vs expected** and **Needs attention** need health findings. **Est. saved this month** is shown only to users who can see the whole organisation. Users limited to assigned accounts don't see it.
 
@@ -49,7 +49,7 @@ Each tab shows its count. **Needs attention** and **Snoozed** need health findin
 
 ### The list
 
-Systems are listed worst first: by health, then the furthest below expected, then the largest. Click a system's name to open its [system page](#system-page), or the site to open the site.
+Systems are listed worst first: by health, then the furthest below expected, then the largest. Click a system's name to open its [system page](#system-page), or the site to open that site's **Solar** view.
 
 | Column                    | Description                                                                 |
 | ------------------------- | --------------------------------------------------------------------------- |
@@ -61,15 +61,15 @@ Systems are listed worst first: by health, then the furthest below expected, the
 | **Vs expected**           | Output as a share of expected over the completed days the nightly scan scored. Hover to see what expected is based on |
 | **Today**                 | Generation so far today                                                     |
 | **Est. saved this month** | The month's savings so far for the system's grid connection, estimated, on the page's GST basis. Hover over a figure to see its basis. Shown only to users who can see the whole organisation. A dash's tooltip says why there's no figure |
-| **Latest output**         | Average output over the latest reading, with the time it was taken, for example `31 kW as of 2:30 pm` |
-| **Data**                  | An icon when the site is missing bills, grid data or solar data. Hover over it for the detail |
+| **Latest output**         | Average output over the latest reading, with the time it was taken, for example `31 kW as of 2:30 pm`. A system with no current reading shows the day it last read instead, for example `last 9 Dec` |
+| **Data**                  | An icon when the site's bills, grid data or solar data are missing, incomplete or out of date. Hover over it for the detail |
 
 **Provider**, **Specific yield (30d)**, **Last 30 days**, **Flagged since** and **Finding** are hidden by default. **Finding** shows on the **Needs attention** tab. Show any of them from the column menu.
 
 A dash means there's no data for that figure. It never stands for zero. A day with no reading is a gap in the sparkline, not a zero.
 
 <Info>
-  **Latest output** is the latest reading, not a reading taken as you look. Inverter feeds report every 5 to 30 minutes, and some send only the previous day's data, so their **Latest output** and **Today** stay empty.
+  **Latest output** is the latest reading, not a reading taken as you look. Inverter feeds report every 5 to 30 minutes, and some send only the previous day's data. For those, **Latest output** shows the day of the last reading and **Today** stays a dash.
 </Info>
 
 ### Health
@@ -90,7 +90,7 @@ A snoozed system keeps its health. It shows a snooze icon with the date the snoo
 
 ### Filtering
 
-- Choose a **Provider** to show one inverter brand.
+- Choose a **Provider** to show one inverter brand. The filter only appears when your systems use more than one provider.
 - Choose a **Health** to show systems with that health.
 - Use the search box to find a system or site by name.
 
@@ -144,7 +144,7 @@ Choose a **Range**:
 | ------------- | ------------------------------------------------------------------ |
 | **3 days**    | Half-hourly power, with the energy flow                            |
 | **7 days**    | Half-hourly power, with a slider to narrow the days shown          |
-| **30 days**   | Daily generation against expected                                  |
+| **30 days**   | Daily generation against expected, with a slider to narrow the days shown |
 | **12 months** | Monthly generation. Click a month to see its days                  |
 
 Use the arrows to step back or forward a day. Clicking a day in **30 days** or a month's days opens the 3 days around it.

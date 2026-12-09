@@ -50,12 +50,12 @@ Use the view switch at the top of the grid to change the list:
 | **Utility**         | Electricity, gas or water                                           |
 | **Namespace**       | The identifier market, for example `AU_DEFAULT`                     |
 | **Site**            | The site the connection belongs to                                  |
-| **Contribution**    | How a sub-connection rolls into its parent                          |
+| **Contribution**    | How a sub-connection rolls into its parent: **Additive submeter**, **Subtractive**, **Generation asset** or **Informational** |
 | **Sub-connections** | The number of active sub-connections                                |
 | **Status**          | Active or Inactive                                                  |
-| **Contestability**  | Whether the connection is contestable for metering                  |
+| **Contestability**  | Whether the connection is contestable for metering: **Eligible**, **Check** (customer size unknown) or **Not contestable**. Hover the chip for the reason |
 
-To keep a set of columns, sorting and filters, click **Views** › **Save current view**, name it and click **Save**. Saved views are personal to you.
+To keep a set of columns, sorting and filters, click **Views** › **Save current view…**, name it and click **Save**. Saved views are personal to you.
 
 To follow up metering opportunities in more depth, see [Tracking metering coverage](/guides/tracking-metering-coverage).
 
@@ -69,7 +69,7 @@ For a step-by-step walkthrough, see [Managing connections](/guides/managing-conn
 
 When invoice extraction reads a connection identifier that matches no connection in UMS, it lands on **Needs setup**. Each row shows the identifier, its namespace, the suggested utility, how many invoices it appears on and the address if one was read. The tab shows a count of rows waiting.
 
-Click **Create connection** on a row to open a form pre-filled from the invoice. Check the **Connection ID**, **Namespace** and **Utility**, add a **Connection address**, and optionally pick a site. Where the invoice gave a distributor or loss factor codes, the form shows them so you can set loss factors after creating the connection. Saving creates the connection and links it to the invoices that mentioned it.
+Click **Create connection** on a row to open a form pre-filled from the invoice. The form says how many invoices the connection appears on and how many it will link. Check the **Connection ID**, **Namespace** and **Utility**, add a **Connection address**, and optionally pick a **Site (optional)**. The **Distribution loss factor (DLF) (optional)** and **Marginal loss factor (MLF) (optional)** fields are pre-filled when a loss factor matches the code on the invoice. Otherwise they show the invoice's code so you can pick the right one. The form also shows the distributor named on the invoice. Click **Create connection** to create the connection, save its loss factors and link it to the invoices that mentioned it.
 
 When every identifier is matched, the tab reads **Nothing to set up**.
 
@@ -129,8 +129,8 @@ Actions show their labels, except the documentation link, which is an icon with 
 
 - Consumption chart: reads over the last 12 months, with drill-down. Download the visible data as CSV from the chart. For a full export, use **Metering** › **Reads**.
 - **Billing and contract**: the active retail account and its status, the supplier, and the current energy and metering agreements. Links to **All retail accounts** and **All agreements** open the **Accounts** tab. A sub-connection doesn't show this panel.
-- **Details**: connection ID, utility, namespace, the annual estimate, loss factors when set, and the parent or sub-connection count.
-- **Sites**: the sites the connection is linked to.
+- **Details**: **Identifier**, **Utility**, **Namespace**, the **Annual estimate** (**Annual generation estimate** on a generation sub-connection), loss factors when set, and the parent or sub-connection count.
+- **Sites**: the sites the connection is linked to. Click **Add to site** on the panel to link another.
 - **Location**: the site on a map.
 
 With site analytics enabled for your organisation and access to analytics, the tab also shows a 12-month summary band and **Contract** and **Data and billing** panels. A connection with no reads then shows **Spend and usage** from its invoices in place of the chart.
@@ -143,11 +143,11 @@ Pick a segment with the switch at the top of the tab.
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | **Meters**          | The connection's meters. See [Meters, registers and reads](/meters)                                                               |
 | **Sub-connections** | Submeters beneath this connection, such as a tenant or a generation asset. To add one, use the **Add sub-connection** header action, or the **Add sub-connection** button shown while there are none yet |
-| **Reads**           | A report of the connection's reads. Choose a date range, time aggregation, **Units** and **TOU**, then click **Get Report**. Click **Export** to open **Export connection data** and download the reads as ZIP or XLSX, choosing **Units**, **Time of use** and a scope: **This connection only**, **Connection + sub-connections** (when it has sub-connections), or every connection on its site or account. A parent can turn on **Include sub-connections** |
+| **Reads**           | A report of the connection's reads. Choose a date range, time aggregation, **Units** and **TOU**, then click **Get Report**. A parent can turn on **Include sub-connections**. Click **Export** to open **Export connection data**: pick a **From** and **To** date, a time aggregation, **Units**, **Time of use** and a **Scope** (**This connection only**, **Connection + sub-connections** when it has sub-connections, **All connections on this site** or **All connections on this account**). Then choose a **Format**: **ZIP (one CSV per fuel)** or **XLSX (one sheet per fuel)**. The export runs in the background and downloads when it's ready |
 | **Data feeds**      | Metering feeds connected to this connection. See [Metering data feeds](#metering-data-feeds)                                      |
 | **Usage analytics** | How the connection uses its utility and what drives its cost                                                                     |
 
-**Usage analytics** only appears when it's enabled for your organisation and you have access to analytics. The **Data feeds** segment also shows **SolisCloud access** and **Sungrow iSolarCloud access** panels to users with permission to manage inverter sign-ins.
+**Usage analytics** only appears when it's enabled for your organisation and you have access to analytics. The **Data feeds** segment also shows **SolisCloud access** and **Sungrow iSolarCloud access** panels to users who can view inverter sign-ins. Adding a sign-in with **Connect SolisCloud** or **Connect Sungrow iSolarCloud** needs permission to create them.
 
 #### Metering data feeds
 
