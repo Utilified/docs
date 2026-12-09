@@ -45,7 +45,7 @@ The **Tariffs** tab lists every tariff group in your organisation.
 
 The grid also has an ID column and a hidden description column.
 
-To keep a set of columns, sorting and filters, click **Views** › **Save current view**.
+To keep a set of columns, sorting and filters, click **Views** › **Save current view…**.
 
 Click **New tariff group** to open the **Create tariff** wizard. See [Managing tariffs](/guides/managing-tariffs).
 
@@ -76,10 +76,10 @@ The header shows the group's name, its supplier and agreement, and an **Active**
 
 | Tab          | What it shows                                                                                                        |
 | ------------ | -------------------------------------------------------------------------------------------------------------------- |
-| **Overview** | **Tariff details**, and a summary of versions, rates, quantities and rate categories. Click **View Rates** to open the rates |
+| **Overview** | **Tariff details** and the **Rate Summary** (see [Overview tab](#overview-tab)) |
 | **Rates**    | The rates in each version, as a **Tree** or a **Table**                                                              |
 | **Retail accounts** | The retail accounts the group is assigned to                                                                  |
-| **Settings** | Edit the group's details, or archive or delete it                                                                    |
+| **Settings** | Edit the group's details, including its **Supplier** and **Agreement**. Under **Danger zone**, click **Archive tariff** to mark it inactive but keep its data, or **Delete tariff** to remove it and its data permanently. Each asks you to confirm |
 
 ### Header actions
 
@@ -90,7 +90,14 @@ The header shows the group's name, its supplier and agreement, and an **Active**
 | **Confirm rates**         | Marks the rates as checked                                                                       |
 | **Reject tariff**         | Rejects the tariff                                                                               |
 
-**Confirm rates** and **Reject tariff** only appear on a group that wasn't entered by hand or isn't confirmed yet, and only if you can edit utilities. Reject asks you to confirm in a **Reject this tariff?** dialog; click **Reject tariff** to go ahead. Rejecting ends the group's open account and connection assignments and resolves the tariff-review exceptions it raised.
+**Confirm rates** and **Reject tariff** only appear on a group that wasn't entered by hand or isn't confirmed yet, and only if you can edit utilities. **Confirm rates** is greyed out once the rates are confirmed, and **Reject tariff** once the tariff is rejected. Reject asks you to confirm in a **Reject this tariff?** dialog; click **Reject tariff** to go ahead. Rejecting ends the group's open account and connection assignments and resolves the tariff-review exceptions it raised.
+
+### Overview tab
+
+- **Tariff details**: **ID**, **Name**, **Description**, **Category**, **External reference** and **Active**. Edit any of them except **ID** in place.
+- **Rate Summary**: **Versions**, **Rates** and **Quantities** tiles (click one to open the **Rates** tab), a **Timeline** of the versions, a **Versions** list with each version's dates and rate count, and the **Rate Categories** with their rate counts. Click **View Rates** to open the rates.
+
+A group with no versions yet shows **No tariff versions configured yet**. Click **Go to Rates Tab** to add them.
 
 ### Banners
 
@@ -136,7 +143,7 @@ To create one, click **Add to retail account** on the tariff group. In the **Ass
 
 Click **Assign tariff** (or **Switch tariff** when replacing one).
 
-The group's **Retail accounts** tab lists its assignments with **Start**, **End**, **Tariff group**, **Account** and **Supplier**. Click a row to open the **Tariff assignment** drawer, where you can edit the dates or click **Delete tariff assignment**. Deleting keeps the tariff and the retail account.
+The group's **Retail accounts** tab lists its assignments with **Start**, **End**, **Tariff group**, **Account** and **Supplier**. Click a row to open the **Tariff assignment** drawer, where you can change the **Tariff group**, **Retail Account**, **Start date** and **End date**, or click **Delete tariff assignment**. UMS asks you to confirm before deleting. Deleting keeps the tariff and the retail account.
 
 ## Tariff reviews and scenarios
 

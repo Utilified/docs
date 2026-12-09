@@ -35,19 +35,23 @@ You can start the **Create tariff** wizard from two places:
     - **Bulk CSV Import**: upload the rates as a CSV file.
   </Step>
   <Step title="Details">
-    Enter the tariff group's **Name** (required), **Category**, **Description** and **External Reference**, and whether it's **Active**. Under **Relationships**, choose the **Supplier** and **Agreement**. Both are filled in when you start from an agreement.
+    Enter the tariff group's **Name** (required), **Category**, **Description** and **External Reference**, and whether it's **Active**. Under **Relationships**, choose the **Supplier**, then the **Agreement**. **Agreement** stays greyed out until you pick a supplier, and changing the supplier clears it.
+
+    When you start from an agreement, the **Supplier** and **Agreement** fields aren't shown. A notice reads **Tariff for Agreement** followed by the agreement's name: the tariff is created under that agreement and its supplier, and you can't change them here.
   </Step>
   <Step title="Rates or Import">
     If you chose **Create Manually**, the **Rates** step builds the tariff in periods. Each period becomes a version of the tariff.
 
     - Give the period a **Period Description**, a **Start Date** and an optional **End Date (Optional)**. Click **Add Period** for another.
-    - Add rates to the period. For each rate, set the **Category**, **Description**, **Value** and **Display Units**, and whether **Tax Applicable**. You can also set an **Invoice Match Label**, **Factors** and quantities.
+    - Add rates to the period. With no rates yet, pick a rate template (**Flat Rate**, **Time-of-Use (TOU)**, **Demand + TOU** or **Network (NUoS)**) to start from its rates, or click **Add Manually**. Once the period has rates, click **Add Rate** for another, or **Use Template** to show the templates again (**Hide Templates** closes them). Applying a template replaces the period's existing rates.
+    - For each rate, set the **Category**, **Description**, **Value** and **Display Units**, and whether **Tax Applicable**. You can also set an **Invoice Match Label**, **Factors** and quantities.
     - Every period needs a start date and at least one rate, and every rate needs a description.
 
     If you chose **Bulk CSV Import**, the **Import** step takes a CSV file.
 
     - Click **Download CSV Template** to see the expected columns.
     - Upload your file. UMS validates it and lists any errors and warnings. Fix every error before you go on; click **Clear** to remove the file and try again.
+    - An import creates a single version that starts on the day you open the wizard, named after the tariff group. There's no start date, end date or description to set. To price a different period, click **New version** on the tariff's **Rates** tab afterwards.
   </Step>
   <Step title="Review">
     Check the tariff, then click **Create tariff with N rates**, where N is the number of rates you added. The new tariff group opens.

@@ -1,5 +1,5 @@
 ---
-title: "Tracking Metering Coverage"
+title: "Tracking metering coverage"
 description: "Use the Metering Coverage report in UMS to find large-market NMIs with no metering agreement, metering agreements that have started but aren't earning, and revenue that has stopped."
 ums_routes:
   - "/reports"
@@ -17,7 +17,7 @@ Each row is one connection (NMI). The report includes connections that are:
 
 - Top-level, active, NEM electricity connections
 - Classified as large customers, or not yet classified
-- On an active electricity or energy retail agreement that has a brokerage record. Contracts with no brokerage record, such as a customer's direct contract, are left out.
+- On an active electricity or energy retail agreement that has a brokerage record. By default, contracts with no brokerage record, such as a customer's direct contract, are left out. Turn off **Brokered retail contracts only** to include them.
 
 The **coverage status** column says what to do next:
 
@@ -30,7 +30,7 @@ The **coverage status** column says what to do next:
 | `live`               | Revenue is being received                                               | None                                                    |
 | `unclassified`       | The customer size is unknown and there's no metering agreement         | Set the connection's **Customer Class**                 |
 
-Other columns include the account, site, NMI, state, classification, annual consumption, retailer, retail agreement, and the retail account number with its status (for example `ACTIVE` or `INACTIVE`). They also include the metering provider and agreement, onboarding stage, metering start and in-service dates, revenue received and the last paid period.
+The other columns are `account`, `site`, `nmi`, `state`, `classification`, `classification_reason` (why the connection was classified that way), `annual_kwh`, `retailer`, `retail_agreement`, `retail_account` and `retail_account_status` (for example `ACTIVE` or `INACTIVE`). They're followed by `metering_provider`, `metering_agreement`, `onboarding_stage`, `metering_start`, `date_in_service`, `revenue_received_total` and `last_paid_period_end`.
 
 <Tip>
   Metering revenue normally starts only once the meter is installed, and supplier statements can lag by around two months. A `started_not_live` row with a recent start date usually just needs time.
@@ -43,18 +43,26 @@ Other columns include the account, site, NMI, state, classification, annual cons
     Go to **Reports** and find **Metering Coverage**.
   </Step>
   <Step title="Click Run">
-    Click **Run** on the report. The dialog has no filters: the report always covers every connection described above.
+    Click **Run** on the report. All filters are optional:
+
+    | Filter | What it does |
+    | ------ | ------------ |
+    | **Coverage status** | Only rows with the statuses you pick. Leave it empty for all statuses. |
+    | **Customer** | Only one customer's connections. Includes the customer's sub-accounts. |
+    | **Metering provider** | Only connections whose current metering agreement is with this provider. |
+    | **Active retail account only** | Only rows whose retail account is `ACTIVE`. Off by default. |
+    | **Brokered retail contracts only** | Leave out contracts with no brokerage record. On by default. |
   </Step>
   <Step title="Generate the report">
     Click **Generate report**. The output is a CSV file, and you get a notification when it finishes. See [Running reports](/guides/running-reports) for how to collect it.
   </Step>
 </Steps>
 
-To focus on one group of rows, filter the file on the **coverage status** column.
+You can also run it with no filters and filter the file on the `coverage_status` column afterwards.
 
 ## Scheduling it
 
-Click **Schedule** on the report to receive it by email. Choose a **Format** (**CSV**, **Excel (XLSX)** or **JSON**), add the recipients, and choose how often: daily, weekly, monthly or yearly. A schedule has no filters, so every recipient gets all rows. Each team can filter by coverage status:
+Click **Schedule** on the report to receive it by email. Set the filters under **Report parameters**, choose a **Format** (**CSV**, **Excel (XLSX)** or **JSON**), add the recipients, and choose how often: daily, weekly, monthly or yearly. The schedule keeps its filters, so you can give each team its own schedule with the **Coverage status** values it works on:
 
 - **Sales:** `no_metering`
 - **Operations:** `started_not_live` and `stopped`
@@ -64,7 +72,7 @@ Click **Schedule** on the report to receive it by email. Choose a **Format** (**
 
 The report is only as good as the data behind it. When you set up a new contract:
 
-- **Create the brokerage record** on the retail agreement. Without one, the connection is left out of the report.
+- **Create the brokerage record** on the retail agreement. Without one, the connection is left out of the report unless you turn off **Brokered retail contracts only**.
 - **Set the agreement's segment** (large market, small market or embedded network).
 - **Set the Customer Class** on each connection, under **Settings** › **Eligibility criteria**. **Large Business** and **Industrial** count as large, **Small Business** and **Residential** as small. Without it, UMS estimates size from annual consumption against the state's large-customer threshold. With no consumption data either, a connection on a small-market contract is treated as a small customer, unless it has a metering agreement or a large-market contract. Anything else appears as `unclassified`.
 

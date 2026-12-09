@@ -50,7 +50,7 @@ A connection is an individual utility meter point: an electricity `NMI`, a gas `
 </Steps>
 
 <Tip>
-  If an invoice has already mentioned the connection ID, create the connection from **Needs setup** instead. Click **Create connection** on its row: the form is pre-filled from the invoice, and saving links those invoices to the new connection.
+  If an invoice has already mentioned the connection ID, create the connection from **Needs setup** instead. Click **Create connection** on its row: the form is pre-filled from the invoice, including the loss factors where they match the invoice's codes, so you set them in the same step. Saving links those invoices to the new connection.
 </Tip>
 
 ## Linking, metering and retail accounts
@@ -78,7 +78,7 @@ A sub-connection is a submeter beneath a connection, such as a tenant's supply o
     Open the connection the submeter sits beneath.
   </Step>
   <Step title="Add the sub-connection">
-    Click **Add sub-connection** in the header. If the connection has no sub-connections yet, you can also go to **Metering** › **Sub-connections** and click **Add sub-connection** there. Enter the connection ID, utility and namespace, set how it contributes to the parent, and save.
+    Click **Add sub-connection** in the header. If the connection has no sub-connections yet, you can also go to **Metering** › **Sub-connections** and click **Add sub-connection** there. Enter the connection ID, utility and namespace, and save. **Contribution** starts as **Additive submeter**: change it if the submeter subtracts from the parent, is a generation asset or is informational only.
   </Step>
 </Steps>
 
