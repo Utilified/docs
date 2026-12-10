@@ -77,10 +77,10 @@ To correct a single connection rather than the whole invoice, open **Line items*
 
 - **Reverse Line** nets that connection's charges to zero. Other lines on the invoice are unaffected.
 - **Adjust Line** applies a signed adjustment to just that connection. Enter a negative amount for a credit or a positive amount for an extra charge, and pick a **Reason**.
+- **Mark as Reversal** marks the line as reversing another charge on the same connection, such as a supplier credit that wasn't picked up automatically. Pick the original line from the same retail account; its matching adjustment is added to the ledger.
+- **Clear (*type*)** appears when a line is marked as a reversal, rebill or adjustment, usually by automatic detection. It removes that classification, so the line goes back to being an ordinary charge, and removes the matching adjustment on the original line.
 - **Mark as rebill** marks the record as replacing an earlier bill for the same period. Pick the original from the same connection and retail account; its charges are netted off so only this bill is paid.
 - **Recompute from lines** sets the record's current charges and tax to what its line items add up to. A preview shows the before and after amounts, including the invoice's outstanding balance.
-- **Mark as Reversal** marks the line as reversing another charge on the same connection, such as a supplier credit that wasn't picked up automatically. Pick the original line from the same retail account; its matching adjustment is added to the ledger.
-- **Clear (*type*)** appears when a line was classified automatically. It undoes the automatic reversal match, so the line goes back to being an ordinary charge and the matching adjustment on the original line is removed.
 
 ## Re-run validation
 
