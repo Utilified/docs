@@ -1,7 +1,7 @@
 ---
 title: "Dashboards"
-description: "Build dashboards from KPI, chart, map, table, ranking and text blocks, then publish them to your customers' portal."
-ums_routes: ["/dashboards", "/dashboards/[id]", "/dashboards/measures"]
+description: "Build dashboards from KPI, chart, map, table, ranking, notes and text blocks, publish them to your customers' portal, and email them as PDFs on a schedule."
+ums_routes: ["/dashboards", "/dashboards/[id]", "/dashboards/measures", "/dashboards/allocation-rules"]
 ---
 
 Select **Reports** in the **Insights** group of the sidebar, then the **Dashboards** tab (`/dashboards`).
@@ -59,6 +59,7 @@ Changes save automatically while you edit. If your latest changes can't be saved
 | **Table**      | Up to four measures, one row per dimension value              |
 | **Ranking**    | One measure ranked across a dimension                         |
 | **Text**       | Headings and notes, written in Markdown                       |
+| **Notes**      | The [notes](#notes) recorded for the dashboard's accounts, sites and period |
 
 **Edit block** also offers options that depend on the block type:
 
@@ -86,6 +87,90 @@ Click **Settings** to open the settings drawer:
 
 Click **View as customer** to see the published dashboard as a portal user does. It's disabled until the dashboard is published. Click **Unpublish** to take it out of the portal; portal users stop seeing it straight away.
 
+## Exporting a PDF
+
+Click **Export PDF** to download the dashboard as a PDF. If you can edit the dashboard, UMS saves your changes first, so the PDF matches the page, including unpublished edits.
+
+The PDF is a report of the dashboard's figures, not a picture of the page:
+
+- KPIs print as figures
+- Gauges, and line, area and bar charts, print as drawings. A chart with more than six series prints as a table instead
+- Every other block prints as a table
+- Blocks run in reading order, top to bottom and left to right
+
+The PDF shows only what you are allowed to see. A block that takes too long to load prints a message asking you to open the dashboard to view it. Internal notes never appear in a PDF. If the dashboard has no **Notes** block, the period's client notes are printed at the end.
+
+## Scheduling a dashboard by email
+
+A schedule emails the published dashboard as a PDF on a regular cadence. You can schedule a dashboard once it is published, if you can edit it.
+
+<Steps>
+  <Step title="Open the schedules">
+    Open the dashboard and click **Schedule**. The **Schedules** dialog lists the dashboard's existing schedules.
+  </Step>
+  <Step title="Create a schedule">
+    Click **New schedule**. It's disabled until the dashboard has an **Audience**; add one in **Settings** first.
+  </Step>
+  <Step title="Choose the account and period">
+    Enter a **Schedule name** and choose the **Account**. Each run covers this account and every account beneath it. Choose a **Period**, such as **Last week** or **Last month**, or keep **The dashboard's own period**. The period is worked out on each run, so **Last week** is always the week before the email is sent.
+  </Step>
+  <Step title="Add recipients and timing">
+    Under **Recipients**, type each email address and press Enter. Under **Schedule configuration**, choose the **Frequency** (**Daily**, **Weekly**, **Monthly** or **Yearly**), the **Time**, and the **Day of week** or **Day of month** where it applies.
+  </Step>
+  <Step title="Save">
+    Click **Schedule**.
+  </Step>
+</Steps>
+
+Each run sends the dashboard as last published, so publish your changes for them to appear in the next email. The PDF is built with the access of the person who created the schedule.
+
+The schedules list shows each schedule's **Name**, **Frequency**, **Next run**, **Last run**, **Recipients** and whether it is **Enabled**. Use the switch to pause or resume a schedule, the edit icon to change its name, recipients or timing, and the delete icon to remove it. A schedule's account and period can't be changed once it is created; delete it and create another instead.
+
+A schedule stops sending if the dashboard is unpublished, its account is removed from the audience, or the person who created it loses access. A schedule whose account has left the audience shows the account as **(no longer in audience)** until you delete it.
+
+## Notes
+
+Notes are commentary recorded against an account, or one of its sites, for a period. Each note has a kind (**Commentary**, **Finding** or **Action**), and a visibility:
+
+- **Client**: shown to staff and to portal users who can see the account or site
+- **Internal**: shown to staff only. Internal notes never reach the portal or a PDF, and are marked **Internal** where staff see them
+
+A **Notes** block lists the notes whose period overlaps the dashboard's period, for the accounts and sites its filters select, latest first. Each note shows its dates, kind, site and author above the text. An account-wide note shows whenever a site of that account is selected. A block shows up to 200 notes; narrow the period to see older ones.
+
+A site's notes are also listed on the site page. See [Sites](/sites#site-detail-page).
+
+## Allocation rules
+
+Some meters measure consumption for more than one site, or for equipment that you report on separately. An allocation rule moves an agreed share of a site's metered consumption to another site of the same account, or to a component of the site, whenever a dashboard reads consumption.
+
+Click **Allocation rules** at the top of the dashboards list to open them (`/dashboards/allocation-rules`). Filter the list by **Account** or **Source site**. The grid shows each rule's **Label**, **Account**, **Source site**, **Utility**, **Target**, **Method**, **Inputs**, and the **From** and **To** dates.
+
+To add a rule, click **New rule** and fill in:
+
+- **Label**: shown beside the figures the rule moves
+- **Account**, **Source site** and **Utility**
+- Where the consumption goes: **Another site** (choose the **Target site**) or **A component of the source site** (choose the **Target component**)
+- **Method** and its inputs (below)
+- **Effective from**, and optionally **Effective to** (the last day the rule applies; leave it empty for an open-ended rule)
+
+| Method            | The target receives                                                                 |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| **Measured**      | The target's own readings of a **Site metric**, in the utility's unit               |
+| **Driver × rate** | A **Driver** times a **Rate**, times an optional **Scale**. The driver is **Calendar days** or a site metric. The rate is a fixed number or a site metric. |
+
+A fixed recharge is **Calendar days** times an amount per day. A production-based share is a production site metric times a rate, with a scale such as `0.001` to convert units.
+
+How rules apply:
+
+- **The source keeps the remainder.** The target's share is added to the target and taken from the source, so the total across both is unchanged. The order of the rules makes no difference.
+- **Only between the effective dates.** A rule applies on the days from **Effective from** to **Effective to**, and only in periods where the source site has a consumption figure.
+- **Consumption only.** Rules never change invoices, spend or emissions.
+- **Nothing is stored.** Figures are worked out each time a dashboard loads, so a new, edited or deleted rule restates every dashboard back to the rule's start.
+
+If the rules for a period add up to more than the source site's metered consumption, the source's remainder shows as a negative figure and the block shows a data warning.
+
+Only staff manage allocation rules, and only with permission to update dashboards. Portal users don't see the list of rules, but the dashboards published to them show consumption with the rules applied.
+
 ## Custom measures
 
 The **Custom measures** tab (`/dashboards/measures`) holds formulas over spend, consumption, demand, emissions and [site data](/site-data) that any dashboard can use.
@@ -105,3 +190,4 @@ The grid lists each measure's **Name**, **Key**, **Formula**, **Format** and **U
 
 - [Reports](/reports)
 - [Site data](/site-data)
+- [Data feeds](/data-feeds)

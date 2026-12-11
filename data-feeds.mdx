@@ -90,3 +90,22 @@ The processing status is one of **Pending**, **Processing**, **Completed** or **
 <Tip>
   If a file shows **Failed**, check the **Processing errors** panel to see what went wrong.
 </Tip>
+
+## Feeds that use codes
+
+Some systems, such as production or ERP systems, send one row per code, date and value, where each code stands for a site, a production line or a piece of equipment. Utilified can set a data source up with a **Code map**, which tells UMS where each code's values go. Ask Utilified to set up or change a code map; it isn't edited in the app.
+
+A code map says:
+
+- Which columns of the file hold the code, the date and the value, and the date format
+- For each code, the [site](/sites) its values belong to, and optionally the [site data type](/site-data#site-data-types) (otherwise the feed's own data type) and a component of that site
+
+How a file is processed:
+
+- **One reading per site, data type and day.** Values that land on the same target and day are added together, so a reversal in the file cancels the original entry. Several codes can point at the same target; their values are added together too.
+- **A code for the whole file.** A code map can read a code from the file name. If the file name carries a code the map knows, every row in the file goes to that code's target. Otherwise each row uses its own code.
+- **Unknown codes are skipped and reported.** Rows with a code the map doesn't know are left out, and the file's **Processing summary** lists those codes under `unmapped_codes`, so you can ask for them to be mapped. Rows with an unreadable date or value are counted under `rows_skipped`.
+- **Re-sending a file is safe.** Processing a file again replaces the readings it wrote before, rather than adding to them.
+- **Other readings are kept.** If a reading for the same site, data type and day was entered another way, such as in the portal, the file's value is skipped and counted under `duplicates_skipped`.
+
+Values can be negative, and a trailing minus sign (for example `125.000-`) is read as negative.
