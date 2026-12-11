@@ -97,6 +97,14 @@ Every template except the two brokerage templates uses these steps: **Template**
   </Step>
 </Steps>
 
+### Site data for a site's components
+
+The **Site Data Upload** template has an optional **Component** column (`activity_source__name` in the file) for readings that belong to one of a site's components rather than the whole site.
+
+- Enter the component's name as it appears on the row's site. Leave the cell blank for a whole-site reading.
+- A name that isn't a component on that site is a row error: `Component 'X' not found on site 'Y'`.
+- Uploading a row again updates the existing reading with the same site, data type, component, stream and dates. A row with no component only ever updates the whole-site reading.
+
 ## Import brokerage records and revenue
 
 **Brokerage Records Upload** and **Brokerage Revenue Upload** preview every row before anything is saved. The steps are **Template**, **File**, **Map columns**, **Preview** and **Import**.
