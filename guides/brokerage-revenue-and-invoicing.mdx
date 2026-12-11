@@ -173,7 +173,7 @@ Evergreen matches on **metering** agreements aren't flagged: metering providers 
 
 A row is **held** when its recipient was held on a run's **Approval** tab. It stays unbilled until the hold is released.
 
-When you accept an RCTI with **Raise invoice in Xero** on, or raise its invoice later, the dialog warns you if any of its rows are flagged or held, for example: "3 rows need review or are held ($1,234.00), so the Xero invoice leaves them off. Clear the flag, then use Raise invoice to bill them." It lists them under **Rows left off the Xero invoice**, each with its reason:
+When you accept an RCTI with **Raise invoice in Xero** on, or raise its invoice later, the dialog warns you if any of its rows are flagged or held, for example: "3 rows need review or are held ($1,234.00), so the Xero invoice leaves them off. Where a row below offers "Clear review flag and include", tick it to bill the row now. Rows left off can be billed later with Raise invoice in Xero." It lists them under **Rows left off the Xero invoice**, each with its reason:
 
 - A row that only needs review has a **Clear review flag and include** checkbox. An evergreen row also names the agreement it matched and when that ended.
 - **Held** rows can't be cleared here. Release the hold on the run first.
@@ -239,7 +239,7 @@ The **Revenue** tab's **Coverage** view shows each connection by month as **Bill
   </Step>
   <Step title="Choose the fix">
     - **Wrong amounts on a draft or unpaid invoice:** select the affected rows and click **Release selected**, then confirm with **Release rows**. This returns them to unbilled without voiding the invoice or changing Xero. Remove those lines from the invoice in Xero before you raise the rows again, or you may bill them twice. Correct them with **Adjust or override**, then raise them again.
-    - **The whole invoice is wrong:** use **Void invoice** (**Void credit note** for a credit note) from the row menu. This cancels it in Xero and releases every line. Only draft and authorised invoices can be voided. A Pending or Error invoice shows **Force release** in **View & reconcile** instead: enter a **Reason** to free its lines without contacting Xero.
+    - **The whole invoice is wrong:** use **Void invoice** (**Void credit note** for a credit note) from the row menu and confirm in the **Void invoice?** or **Void credit note?** dialog. This cancels it in Xero and releases every line. Only draft and authorised invoices can be voided. A Pending or Error invoice shows **Force release** in **View & reconcile** instead: enter a **Reason** to free its lines without contacting Xero.
     - **The invoice is paid:** lines can't be released. Raise a credit or a corrected line on the next invoice instead.
   </Step>
   <Step title="Tie corrected lines back to the original invoice (optional)">
@@ -260,7 +260,7 @@ The **Revenue** tab's **Coverage** view shows each connection by month as **Bill
 | "No contract with … covers … on … – …" (RCTI preview) | No contract with that supplier covers the NMI and period | Check the contract's agreement includes the NMI for those dates, or that it's under the right supplier. |
 | "Overlaps existing revenue … for this connection" (revenue import) | The period is already covered | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row. |
 | "… is already invoiced for this connection", "… is already on a statement …" or "… only partly overlaps …" (RCTI preview) | The row clashes with billed, statement or calculated revenue | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row, or correct the file and upload it again. |
-| "N rows need review or are held …, so the Xero invoice leaves them off. Clear the flag, then use Raise invoice to bill them." (accepting or raising an RCTI) | Some rows are flagged **Needs review** or held | Tick **Clear review flag and include** on the rows in the dialog, and release any hold on the run. See [Rows that need review or are held](#rows-that-need-review-or-are-held). |
+| "N rows need review or are held …, so the Xero invoice leaves them off. Where a row below offers "Clear review flag and include", tick it to bill the row now. Rows left off can be billed later with Raise invoice in Xero." (accepting or raising an RCTI) | Some rows are flagged **Needs review** or held | Tick **Clear review flag and include** on the rows in the dialog, and release any hold on the run. See [Rows that need review or are held](#rows-that-need-review-or-are-held). |
 | "… is not a date (DD/MM/YYYY or YYYY-MM-DD)" (RCTI or revenue import) | A date cell isn't in an accepted format, or isn't a real date | Use `YYYY-MM-DD`, `DD/MM/YYYY` or `DD/MM/YY`. |
 | "RCTI … from this supplier is already uploaded" | That RCTI number exists for the supplier | Delete the earlier RCTI (if not accepted) or use a different number. |
 | A line can't be edited | Draft and committed calculated revenue is read-only, and lines on a live invoice or RCTI are locked | Correct a committed line with **Adjust or override**. |
