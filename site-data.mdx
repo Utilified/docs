@@ -6,7 +6,7 @@ ums_routes: ["/site-data", "/site-data/[id]", "/site-data-types", "/site-data-ty
 
 Site data lets you store values against a site that don't come from a utility bill, for example floor area, headcount, or production output. Each value belongs to a **data type**, which sets how the value is interpreted and the units it displays in.
 
-Site data and site data types have no menu entry of their own. Go to **Accounts** › **Sites** and click **Site data** or **Data types** at the top of the page. You can also reach a site's data from the site itself.
+Site data and site data types have no menu entry of their own. Go to **Accounts** › **Sites** and click **Site data** or **Data types** at the top of the page. You can also reach site data from a site's **Usage** tab, or from an account's **Sites** tab › **Site data** segment.
 
 ## Viewing a site's data
 
@@ -26,10 +26,22 @@ The **Site data** page (`/site-data`) lists every site data record across your o
 - Click **New site data** to add a record
 - Click **Data types** to manage site data types
 
+The list is sorted by record date, newest first.
+
+| Column          | Description                                         |
+| --------------- | --------------------------------------------------- |
+| **Site**        | The site the value belongs to                       |
+| **Value**       | The recorded value                                  |
+| **Start**       | The start of the period the value covers            |
+| **End**         | The end of the period the value covers              |
+| **Record date** | The date the value was recorded                     |
+
+**Data feed** and **Source file** are hidden by default; add them from the column chooser.
+
 A record's detail page is titled with its data type and value. It shows:
 
 - **Data value** — **Value**, **Data type**, and **Status** (**Active** or **Inactive**)
-- **References** — the **Site**, and the **Source file** when the record was created by a [data feed](/data-feeds)
+- **References** — the **Site**, and the **Source file** when the record has one, for example a record created by a [data feed](/data-feeds)
 - **Dates** — **Start date**, **End date**, and **Record date**
 
 Click **Edit** to change the record in the **Edit site data** drawer. A missing value shows as —.
@@ -40,12 +52,22 @@ The **Site data types** page (`/site-data-types`) lists the data types available
 
 Click **New data type** to add a data type.
 
+| Column            | Description                                                        |
+| ----------------- | ------------------------------------------------------------------ |
+| **Name**          | The data type name. Click it to open the data type.                |
+| **Customer**      | The account the type belongs to. Blank shows **Organisation-wide**. |
+| **Description**   | What the data type records                                          |
+| **Type**          | How values are interpreted over time (see below)                    |
+| **Display units** | The units values display in                                         |
+| **Base units**    | The data type's base units                                       |
+| **Status**        | **Active** or **Inactive**                                          |
+
 A data type's page has two tabs:
 
 - **Overview** — a **Data type** panel (**Name**, **Description**, **Type**), a **Units** panel (**Display units**), and a **Dates** panel (**Date added**, **Date modified**)
 - **Data records** — every site data record that uses this type
 
-The header shows the data type's **Active** or **Inactive** status.
+The header shows the data type's **Active** or **Inactive** status. Click **Edit** to change the data type in the **Edit data type** drawer.
 
 The **Type** sets how values are interpreted over time:
 
