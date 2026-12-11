@@ -100,10 +100,25 @@ This tab was called **Settings**.
 | **Site details**       | Edit **Site name**, **Account**, **Active**, **Date active** and **Date inactive** |
 | **Location**           | View the address and coordinates. Click **Edit location** to change them.               |
 | **Cost allocations**   | Split the site's charges across cost centres on [payment files](/payments)              |
+| **Components**         | List, add, rename and deactivate the site's components (see [Components](#components)). Shown with the ESG plan and emissions access. |
 | **Custom fields**      | Store organisation-defined fields against the site                                      |
 | **Additional details** | View the site's other recorded fields                                                   |
 | **Change history**     | Who changed this site's details, and when                                               |
 | **Danger zone**        | **Archive site** (set it inactive) or **Delete site** (permanent)                        |
+
+### Components
+
+A component is something read on its own at the site, such as a boiler, a sub-meter or a production line. The **Components** section on the **Details** tab lists the site's components. It only appears when your organisation has the ESG plan and your role can view emissions.
+
+| Action               | What it does                                                                                   |
+| -------------------- | ---------------------------------------------------------------------------------------------- |
+| **Add component**    | Opens a dialog asking for a **Name** and an optional **Unit**, which is what its readings are measured in |
+| **Rename**           | Changes the component's name. The unit stays as it is.                                         |
+| **Deactivate**       | Asks you to confirm, then marks the component **Inactive**                                     |
+
+A component's name must be unique within the account, counting inactive components. A deactivated component stays in the list with an **Inactive** chip and keeps its readings. Dashboards stop expecting readings for it, and formulas that name it leave it out.
+
+Adding a component needs permission to create emissions records. Renaming and deactivating need permission to edit them.
 
 ## Energy assets
 
