@@ -73,13 +73,21 @@ The **Opportunities** tab only appears when your role can view Solar & Battery M
 
 ### Overview tab
 
-- Stats: **Active sites**, **Connections**, **Agreements**, **Retail accounts** and **Unread inbox**, plus a data coverage score with **Site**, **Retail** and **Tariff** percentages. Aim for a score of 75 or more.
+A stats row runs across the top: **Annual utility cost**, **Active sites**, **Connections**, **Agreements**, **Retail accounts** and **Unread inbox**. Click a count to open the tab that lists it; **Unread inbox** opens only when the account has an inbox email address. Below the counts is a data coverage score with **Site**, **Retail** and **Tariff** percentages. Aim for a score of 75 or more.
+
+The main column shows:
+
+- **Needs attention**: what changes on the account in the next 90 days, soonest first. It lists expiring agreements, retail accounts closing, and retail accounts opening. Click a row to open it. When the list has rows, **Agreements** and **Retail accounts** in the panel header open those tabs. With nothing due, it reads *"All clear: no agreements or retail accounts change in the next 90 days."*
+- **Opportunities**: how many opportunities are open and ready, their indicative annual saving (ex GST), and the best three, each with its headline figure labelled ex GST and **Accept**, **Defer** and **Close**. The card always stays ex GST. A **Limited data** chip marks one screened on less than a year of data. Click **View all** to open the **Opportunities** tab. The card only shows when the account has open opportunities and your role can view Solar & Battery Modelling.
 - **Site locations**: a map of the account's sites and those of its associated accounts.
 - **Invoice spend trend**: invoiced spend for the last 12 months.
-- **Solar**: for an account with solar and when you have access to analytics, the [energy flow](/solar#energy-flow-on-sites-and-accounts) summed over its sites with solar for the last complete day.
-- Details panel: **Annual utility cost**, a **Needs attention** list (expiring agreements, retail accounts rolling off or on, unread inbox items), **Budgets** (spend is shown including GST, with any **Unallocated spend (inc GST)**), **Account details** (email, ABN, entity type, parent account, created date) and **Associated accounts**.
+
+The side column shows:
+
+- **Account details**: email, ABN, entity type, parent account and created date. When the account has associated accounts, pick one from **Go to associated account** under **Associated accounts** to open it.
+- **Budgets**: spend is shown including GST, with any **Unallocated spend (inc GST)**.
 - **People**: the account's contacts, with an option to add one.
-- **Opportunities**: how many opportunities are open and ready, their indicative annual saving (ex GST), and the best three, each with its headline figure labelled ex GST and **Accept**, **Defer** and **Close**. The card always stays ex GST. A **Limited data** chip marks one screened on less than a year of data. Click **View all** to open the **Opportunities** tab. The card only shows when the account has open opportunities and your role can view Solar & Battery Modelling.
+- **Solar**: for an account with solar and when you have access to analytics, the [energy flow](/solar#energy-flow-on-sites-and-accounts) summed over its sites with solar for the last complete day.
 
 ### Opportunities tab
 
@@ -106,7 +114,7 @@ The **Details** tab holds the account's own record and its configuration, split 
 |                      | **Account icon**                             | Set the icon shown beside the account name. Click **Upload icon** to upload one. When the account has a **Website**, click **Refetch** to fetch the icon from it again; after an upload, the button reads **Use website icon**. |
 |                      | **Custom fields**                            | Store organisation-defined fields against the account |
 |                      | **Change history**                           | Who changed this account's details, and when |
-| **Inbox and feeds**  | **Email configuration**                      | Set or generate the **Account Email Address** used to import invoices by email |
+| **Inbox and feeds**  | **Email configuration**                      | Click **Generate Email Address** to create the **Account Email Address** used to import invoices by email. Once emails have been received at it, the address can no longer be changed. |
 |                      | **Data feeds**                               | List the account's [data feeds](/data-feeds) and click **New data feed** to add one in a drawer |
 | **Portal**           | **Portal access**                            | Manage **Portal users** and choose which portal features and sites they can reach. Opt-in features include **Invoice upload (opt-in)**, which lets portal users upload PDF bills for the account. Their uploads join your [upload queue](/invoices#upload-queue) marked **Uploaded by customer**, and count towards your plan's extraction allowance. **ESG reporting (opt-in)**, **ESG data entry (opt-in)** and **ESG supplier data (opt-in)** open the account's emissions in the portal; see [Customer ESG data](/esg-customer-data#turning-on-esg-in-the-portal) |
 | **Validation**       | **Gap check settings**                       | Turn on **Default gap check for new retail accounts**, or click **Enable for all associated accounts** or **Disable for all associated accounts**. Set **Retail accounts opened from** first to change only retail accounts opened on or after that date. |
