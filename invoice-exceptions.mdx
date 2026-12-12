@@ -10,9 +10,11 @@ Two related pages sit under the Invoices hub: **Billing gaps** (missing bills by
 
 ## Exceptions tab
 
-The **Exceptions** strip counts open exceptions, the accounts they span and the age of the oldest, with **For review**, **Failed** and **Passed** validation counts beside it.
+The **Exceptions** strip counts open exceptions, the accounts they span and the age of the oldest. Its pills count open exceptions by age and filter the queue (see [Age and snoozed](#age-and-snoozed)). The queue's filters sit in its toolbar, directly above the list.
 
 ### Filters and grouping
+
+**All**, **Gaps**, **Variance** and **No match** are views at the start of the toolbar. Every type, these included, is under **Exception type** in **Quick filters**.
 
 | Filter | Exception types |
 | --- | --- |
@@ -26,17 +28,21 @@ The **Exceptions** strip counts open exceptions, the accounts they span and the 
 | **Reconciliation** | Correction candidates, balance mismatches, ledger divergence, gaps, standalone credits and payment receipts. |
 | **Legacy** | Reviews raised by the old review queue. |
 
-You can also filter by **Root account** and **Connection**, and use **Group by** to group by **Retail account**, **Supplier**, **Client organisation**, **Age bucket** or **Billing month**. Once you group, **Sort by** orders the groups: **Count (high to low)**, **Count (low to high)**, **Oldest first** or **Label A → Z**. The **Views** rail on the left holds saved views, and below them the suppliers with the most open gaps. Click a supplier to scope the queue to it.
+**Quick filters** also holds **Root account**, **Connection** and **Group by**, which groups the queue by **Retail account**, **Supplier**, **Client organisation**, **Age bucket** or **Billing month**. Once you group, **Sort groups by** orders the groups: **Count (high to low)**, **Count (low to high)**, **Oldest first** or **Label A → Z**. The button shows how many quick filters are set, and **Clear** resets them all.
+
+When you arrive from a supplier, a retail account or a billing gap, the queue is scoped to it. The scope shows under **Scoped to** in **Quick filters**: remove one there, or click **Clear**.
+
+The **Views** rail on the left holds saved views, and below them the suppliers with the most open gaps. Click a supplier to scope the queue to it.
 
 The full queue shows **Type**, **Why queued**, **Age** and **Severity** (**Info**, **Warning** or **Blocker**). While an exception is open beside the queue, the list narrows to a single **Exception** column.
 
 ### Age and snoozed
 
-The age chips beside the filters count open exceptions by age: **Critical (60d+)**, **Amber (30–60)** and **Recent (&lt;30)**. Click one to show only that age band, and click it again to clear it. **Snoozed** counts snoozed exceptions; click it to include them in the queue.
+The pills in the **Exceptions** strip count open exceptions by age: **Critical (60d+)**, **Amber (30–60d)** and **Recent (&lt;30d)**. Click one to show only that age band, and click it again to clear it. **Snoozed** counts the exceptions snoozed past today, which the queue otherwise hides. Click it to list only those.
 
 ### Convert lines to ex-GST
 
-When invoices have open exceptions for lines read with GST included while a GST line also stands, **Convert lines to ex-GST** appears beside the filters with the number of invoices. It covers the open exceptions of that kind, whatever filters you've set. The dialog lists each invoice's line total and its ex-GST total. Click **Convert** (it shows the number of invoices) to convert them. Charges, GST and the amount payable don't change, and validation is re-queued. Any invoice that can't be converted stays in the list with the reason.
+When invoices have open exceptions for lines read with GST included while a GST line also stands, **Convert lines to ex-GST** appears in the **Exceptions** strip with the number of invoices. It covers the open exceptions of that kind, whatever filters you've set. The dialog lists each invoice's line total and its ex-GST total. Click **Convert** (it shows the number of invoices) to convert them. Charges, GST and the amount payable don't change, and validation is re-queued. Any invoice that can't be converted stays in the list with the reason.
 
 ### Resolving an exception
 
