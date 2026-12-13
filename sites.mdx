@@ -100,7 +100,7 @@ This tab was called **Settings**.
 | **Site details**       | Edit **Site name**, **Account**, **Active**, **Date active** and **Date inactive** |
 | **Location**           | View the address and coordinates. Click **Edit location** to change them.               |
 | **Cost allocations**   | Split the site's charges across cost centres on [payment files](/payments)              |
-| **Components**         | List, add, rename and deactivate the site's components (see [Components](#components)). Shown with the ESG plan and emissions access. |
+| **Components**         | List, add, edit and deactivate the site's components (see [Components](#components)). Shown with the ESG plan and emissions access. |
 | **Custom fields**      | Store organisation-defined fields against the site                                      |
 | **Additional details** | View the site's other recorded fields                                                   |
 | **Change history**     | Who changed this site's details, and when                                               |
@@ -108,17 +108,20 @@ This tab was called **Settings**.
 
 ### Components
 
-A component is something read on its own at the site, such as a boiler, a sub-meter or a production line. The **Components** section on the **Details** tab lists the site's components. It only appears when your organisation has the ESG plan and your role can view emissions.
+A component is a sub-meter or counter at the site that is read by hand, such as a boiler gas meter or a compressed air counter. The **Components** section on the **Details** tab lists the site's components and the meter each one reads. It only appears when your organisation has the ESG plan and your role can view emissions.
 
-| Action               | What it does                                                                                   |
-| -------------------- | ---------------------------------------------------------------------------------------------- |
-| **Add component**    | Opens a dialog asking for a **Name** and an optional **Unit**, which is what its readings are measured in |
-| **Rename**           | Changes the component's name. The unit stays as it is.                                         |
-| **Deactivate**       | Asks you to confirm, then marks the component **Inactive**                                     |
+Click **Add component**, or a component's name to edit it. The dialog has these fields:
 
-A component's name must be unique within the account, counting inactive components. A deactivated component stays in the list with an **Inactive** chip and keeps its readings. Dashboards stop expecting readings for it, and formulas that name it leave it out.
+| Field                 | What it does                                                                                                   |
+| --------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Name**              | The component's name. It must be unique within the account, counting inactive components.                      |
+| **Meter**             | Optional. The site connection this component is read from. Its readings fill in days without interval data.    |
+| **Reading type**      | Whether readings are a counter read or a total for the period. Required once a meter is chosen.                |
+| **Conversion factor** | Optional. Converts readings into the meter's unit, for example MJ per m³.                                      |
 
-Adding a component needs permission to create emissions records. Renaming and deactivating need permission to edit them.
+**Deactivate** marks a component **Inactive** straight away, and the confirmation message offers **Undo**. An inactive component stays at the end of the list with its readings kept, and dashboards stop showing it. Click **Reactivate** to bring it back.
+
+Adding, editing, deactivating and reactivating a component need permission to edit emissions records.
 
 ## Energy assets
 
