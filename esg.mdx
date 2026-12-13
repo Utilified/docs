@@ -17,7 +17,7 @@ ums_routes:
 Select **ESG** in the **Insights** group of the sidebar (`/esg`).
 
 <Note>
-  ESG is a gated module. **ESG** only appears in the sidebar when the module is enabled for your organisation and your role includes the emissions permission. If you don't see it, contact your administrator. ESG must also be included in your plan. If it isn't, **ESG** shows a lock icon and selecting it opens an upgrade prompt.
+  ESG is a gated module. **ESG** only appears in the sidebar when your role includes the emissions permission. If you don't see it, contact your administrator. ESG must also be included in your plan. If it isn't, **ESG** shows a lock icon and selecting it opens an upgrade prompt.
 </Note>
 
 ESG tracks greenhouse gas emissions across Scope 1, Scope 2 (location and market) and Scope 3. You record activity data against reporting periods, calculate emissions with emission factors, review data quality, and prepare disclosures. For an overview of emissions preparation in UMS, see [emissions](https://utilified.com/products/ums#emissions) on utilified.com.
@@ -33,7 +33,7 @@ ESG tracks greenhouse gas emissions across Scope 1, Scope 2 (location and market
 | **Disclosures**       | `/esg/disclosures`       | Disclosure content by section and reporting period               | **New Disclosure**         |
 | **Scope 3**           | `/esg/scope3`            | Scope 3 materiality screening for an **Industry Sector**         | —                          |
 
-Every tab also has three buttons in the header:
+Every tab also has three related links at the end of its tab row:
 
 - **Customer data**: activity your customers sent from the portal, waiting for your review. See [Customer ESG data](/esg-customer-data).
 - **Data requests**: data you asked of customers and their suppliers, with due dates. See [Data requests](/esg-data-requests).
@@ -62,7 +62,7 @@ Open a reporting period from the **Reporting periods** tab. The header shows its
 
 ### Period overview
 
-The period's **Overview** tab shows **Total Emissions** and **Open Review Items** tiles; click either to open the **Calculations** or **Review items** tab. Below them:
+The period's **Overview** tab shows **Total emissions** and **Open review items** tiles; click either to open the **Calculations** or **Review items** tab. Below them:
 
 - **Emissions by scope**: a chart of the period's emissions split by scope
 - **Emissions intensity**: for each intensity metric, the period's **Emissions**, its **Denominator** (such as floor area, production or revenue) and the **Intensity**. Figures appear once you prepare the period and the metric has a denominator.
@@ -73,18 +73,20 @@ The period's **Overview** tab shows **Total Emissions** and **Open Review Items*
 
 | Action                  | What it does                                                                                                      |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **Prepare data**        | Imports electricity, gas and LPG activity data from your invoices, checks for gaps and recalculates the period's emissions in one run |
+| **Prepare data**        | Imports electricity, gas and LPG activity data from your invoices, estimates activity for days not yet billed, checks for gaps and recalculates the period's emissions in one run |
 | **Lock** / **Unlock**   | Freezes the period and its calculations once reporting is final, or reopens it                                    |
 
 **Prepare data** is the header's main button. While a run is in progress it shows **Preparing…** and the page updates itself when the run finishes. If a run shows **Calculating** for more than an hour, the button changes to **Restart prepare** so you can start it again. **Prepare data** is disabled while the period is locked.
 
-**Lock** and **Unlock** open a confirmation dialog with a **Reason (optional)** field; confirm with **Lock period** or **Unlock period**. The change is recorded on the **Activity** tab. Locking freezes the period's calculations, so reports use those figures until you unlock it. **Lock** is disabled while a prepare run is in progress.
+Estimated activity comes from the connection's forecast or its billing history, and a bill that arrives later replaces the estimate for the days it covers.
+
+**Lock** and **Unlock** open a confirmation dialog with a **Reason (optional)** field; confirm with **Lock period** or **Unlock period**. The change is recorded on the **Activity** tab. Locking freezes the period's calculations, so reports use those figures until you unlock it. Unlocking returns the period to **In review** and clears any sign-off by the customer. **Lock** is disabled while a prepare run is in progress.
 
 ### Statuses
 
-A reporting period moves through **Open**, **Collecting data**, **Calculating**, **In review**, **Submitted** and **Locked**. A period shows **Calculating** while **Prepare data** runs and moves to **In review** when it finishes. If a run fails, the period returns to its previous status and the failure appears on **Review items**. **Locked** is final: the period's data is frozen until you unlock it.
+A reporting period moves through **Open**, **Collecting data**, **Calculating**, **In review**, **Submitted** and **Locked**. A period shows **Calculating** while **Prepare data** runs. When it finishes, a period the customer has already signed off returns to **Submitted**; any other period moves to **In review**. If a run fails, the period returns to its previous status and the failure appears on **Review items**. **Locked** is final: the period's data is frozen until you unlock it.
 
-A customer's own period can also be signed off by the customer: their portal admin submits it from **In review** and it moves to **Submitted**. A submitted period takes no more data, and you lock it to finalise it. See [Period sign-off](/esg-customer-data#period-sign-off).
+A customer's own period can also be signed off by the customer: their portal admin submits it from **In review** and it moves to **Submitted**. A submitted period takes no more data from the customer and its Scope 3 screening is frozen, but you can still run **Prepare data** on it. Lock it to finalise it. See [Period sign-off](/esg-customer-data#period-sign-off).
 
 ### Scope 3 screening
 
@@ -145,7 +147,7 @@ The **Reports** tab also has an **Exports** panel with two Excel downloads:
     Add any activity that doesn't come from invoices, such as fleet fuel or refrigerants, on the **Activity data** tab.
   </Step>
   <Step title="Prepare the data">
-    Click **Prepare data**. It imports electricity, gas and LPG activity from your invoices, checks for gaps and recalculates. Results appear on the **Calculations** tab once the period moves to **In review**.
+    Click **Prepare data**. It imports electricity, gas and LPG activity from your invoices, checks for gaps and recalculates. Results appear on the **Calculations** tab once the run finishes and the period moves to **In review** (or back to **Submitted** if the customer has signed it off).
   </Step>
   <Step title="Work through review items">
     Resolve the data gaps and other issues on the **Review items** tab. Click **Prepare data** again after you fix source data.
