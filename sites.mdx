@@ -119,7 +119,7 @@ Click **Add component**, or a component's name to edit it. The dialog has these 
 | **Reading type**      | Whether readings are a counter read or a total for the period. Required once a meter is chosen.                |
 | **Conversion factor** | Optional. Converts readings into the meter's unit, for example MJ per m³.                                      |
 
-**Deactivate** marks a component **Inactive** straight away, and the confirmation message offers **Undo**. An inactive component stays at the end of the list with its readings kept, and dashboards stop showing it. Click **Reactivate** to bring it back.
+**Deactivate** marks a component **Inactive** straight away, and the confirmation message offers **Undo**. An inactive component stays at the end of the list with its readings kept, and dashboards stop showing it. If it is linked to a meter, it stops filling that meter's days from the day it was deactivated, and earlier days keep their fill. In the portal, clients can still see its past readings but cannot enter new ones. Click **Reactivate** to bring it back.
 
 Adding, editing, deactivating and reactivating a component need permission to edit emissions records.
 
