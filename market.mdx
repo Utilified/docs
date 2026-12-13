@@ -42,8 +42,8 @@ The **Desk** reads top to bottom in order of urgency:
 - Active signals: a strip of **Alert** and **Watch** signals for the market, with a link to the rest in **Insights**. It only shows when a signal is active.
 - **Prices**: the quote board. Rows are grouped into **Spot**, **Gas**, **Fuels and FX**, and **Futures** (WA shows Synergy's offered curve instead). With **All markets** selected, each group is named for its market. The **1D**, **1W**, **1M**, **3M** and **1Y** toggle sets the change period for every row. A price that is behind its usual schedule shows **Late**; hover it to see when the last price landed. Click a row to chart it; a futures row opens **Forwards** instead.
 - **Today in the market**: a daily summary of the market, with numbered links to its sources. Expand it to read the whole brief.
-- The chart: with nothing selected, all regions' prices for the market (**All markets** or the market's prices). Switch between **Absolute** and **Indexed** (rebased to 100 at the range start) and between **Full scale** and **Zoom** (cuts off spikes), pick **7D**, **30D** or **90D** or **From** / **To** dates, turn **Market events** on to mark events on the chart, and use the export menu to **Download CSV**. Selecting an instrument charts it alone, with a back button to return.
-- **Regions**: each region's latest spot price, with **High**, **Low**, **Spread** and **Simple average**. The expand button (**Open the live grid**) shows a larger map.
+- The chart: with nothing selected, all regions' prices for the market (**All markets** or the market's prices). Switch between **Absolute** and **Indexed** (rebased to 100 at the range start) and between **Full scale** and **Zoom** (cuts off spikes), pick **7D**, **30D** or **90D** or **From** / **To** dates, turn off **Market events** (on by default, with a count of the events in range) to hide event markers, and use the export menu to **Download CSV**. Selecting an instrument charts it alone, with a back button to return.
+- **Regions**: each region's latest spot price, with **High**, **Low**, **Spread** and **Simple average**. The expand button (**Open the live grid**) opens the live grid: AEMO's 5-minute prices on the map with interconnector flows, and for each region its generation against demand, its variable renewables and dispatchable split, and whether it is **Importing** or **Exporting** and how many MW. It refreshes every 5 minutes while open.
 - **Recent news**: the latest headlines, filtered to the selected instrument where possible. **All news** opens the **News** tab.
 - **Next in supply**: the next capacity **Leaving** and **Arriving, firm**. **Supply** opens the **Supply** tab.
 
@@ -66,7 +66,7 @@ Below the filters are **Top stories**, the **Latest** stream and a **Market noti
 The **Forwards** tab gathers forward prices:
 
 - **Contracts**: quarterly base-load contracts by **Region**, and the **Strips** (financial-year and calendar-year) where traded. Where price changes are available, the **1D**, **1W**, **1M**, **3M** and **1Y** toggle sets the change period. Click a contract to chart its history.
-- **Settlement history**: every region's futures settlements over time, or one contract's when selected. For every region, pick the contract period to chart (**Front quarter**, or a specific quarter or strip) and switch between **Absolute** and **Indexed**. Both views have **Market events** and **Download CSV**, as on the **Desk** chart.
+- **Settlement history**: every region's futures settlements over time, or one contract's when selected. For every region, pick the contract period to chart (**Front quarter**, or a specific quarter or strip) and switch between **Absolute** and **Indexed**. Both views have **Full scale** / **Zoom**, **Market events** and **Download CSV**, as on the **Desk** chart.
 - **Forward curves**: each region's quarterly base-load curve against the curve **1 week ago**, **1 month ago** and **3 months ago**
 
 WA prices are Synergy's offered curve and are labelled that way. A market with no forward prices says so.
@@ -76,7 +76,7 @@ WA prices are Synergy's offered curve and are labelled that way. A market with n
 The **Insights** tab holds computed facts about the selected market:
 
 - **Signals**: rule checks on prices, feeds and announced closures, each **Alert**, **Watch** or **Info**
-- **Region statistics**: spot price statistics per region over **7D**, **30D**, **90D** or **1Y**: **Avg**, **Peak**, **Off-peak**, **P5**, **P95**, **Max**, **Neg.**, **High**, volatility and, where relevant, **Coverage** and **Z vs 1y**. Hover a column heading for its definition. Select a region to see its price shape.
+- **Region statistics**: spot price statistics per region over **7D**, **30D**, **90D** or **1Y**: **Avg**, **Peak**, **Off-peak**, **P5**, **P95**, **Max**, **Neg.**, **High**, **Vol.** (volatility) and, where relevant, **Coverage** and **Z vs 1y**. Hover a column heading for its definition. Select a region to see its price shape.
 - **Price shape**: for one region over **30D**, **90D**, **1Y** or **2Y**, an **Average price by hour and month** heat map and a **Duration curve**
 
 ## Supply
@@ -84,7 +84,7 @@ The **Insights** tab holds computed facts about the selected market:
 The **Supply** tab compares generation capacity leaving the market with capacity arriving.
 
 - **Leaving and arriving**: headline **Leaving**, **Firm arriving** and **Net** capacity, **Pipeline** (anticipated or announced projects), and **Date passed, not confirmed** (closures past their date but not yet confirmed, which no other figure counts; shown only when there are any). Below them are the **Next exit** and **Next firm arrival**. Firm means committed, under construction or commissioning. Turn on **Pipeline** to add projects that aren't firm yet to the chart. The **Region** filter scopes the whole tab.
-- **Register**: closures and new projects of 100 MW or more, each linked to its primary source. Narrow it by side (**All**, **Arriving**, **Leaving**), **Status**, fuel or technology, **From** / **To** dates, and **Search**.
+- **Register**: closures and new projects of 100 MW or more, each linked to its primary source, grouped into **Date passed, not confirmed**, **Upcoming**, **Closed and commissioned** and **Withdrawn**. Click **CSV** to export the rows shown. Narrow it by side (**All**, **Arriving**, **Leaving**), **Status**, fuel or technology, **From** / **To** dates, and **Search**.
 
 ## Analyse
 
@@ -92,7 +92,7 @@ The **Analyse** tab builds a custom chart.
 
 <Steps>
   <Step title="Pick series">
-    Choose up to six instruments in **Series**: spot regions, quarterly futures and other indices.
+    Choose up to six instruments in **Series (up to 6)**, grouped into **Spot**, **Futures contracts**, **Commodities & FX**, and **Demand and global gas**.
   </Step>
   <Step title="Shape the chart">
     Choose **Absolute** or **Indexed** (rebased to 100 at the start), **Full scale** or **Zoom** (cuts off spikes), an aggregation period (**Daily**, **Weekly**, **Monthly** or **Quarterly**), a statistic (**Avg**, **Max** or **Min**), and the date range.

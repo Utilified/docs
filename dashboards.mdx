@@ -14,7 +14,7 @@ Dashboards let you build views of spend and usage and publish them to the white-
 
 ## The dashboards list
 
-The grid shows each dashboard's **Name**, **Status**, **Audience** (how many accounts it is published to), **Template**, and **Updated** date. Row actions let you **Duplicate** a dashboard (the copy starts as a draft) or **Delete** it. Deleting a dashboard removes it for portal users too.
+The grid shows each dashboard's **Name**, **Status**, **Audience** (how many accounts it is published to), **Template**, and **Updated** date. Row actions let you **Duplicate** a dashboard (the copy starts as a draft) or **Delete** it. Deleting asks **Delete this dashboard?**; confirm with **Delete dashboard**. It removes the dashboard for portal users too.
 
 **Status** is one of:
 
@@ -29,10 +29,10 @@ The grid shows each dashboard's **Name**, **Status**, **Audience** (how many acc
     Click **New dashboard** and enter a **Name**.
   </Step>
   <Step title="Choose a starting layout">
-    Leave **Start with a standard layout** ticked to begin with a set of spend blocks, or untick it to start empty.
+    Leave **Start with a standard layout** ticked to begin with a set of spend blocks, or untick it to start empty. Click **Create**.
   </Step>
   <Step title="Add blocks">
-    Click a block button above the canvas (see [Block types](#block-types)). Drag a block to move it, or use the arrow keys (Shift+arrows to resize). Click **Edit block** to set its **Title**, measures, the dimension (**X axis** on line, area and bar charts, **Rows** on other blocks except KPI), comparison, filters and other options. A text block has a **Text (Markdown)** field instead of measures and a dimension.
+    Click a block button above the canvas (see [Block types](#block-types)). Drag a block to move it, or use the arrow keys (Shift+arrows to resize). Click **Edit block** to set its **Title**, measures, the dimension, comparison, filters and other options. The dimension is **X axis** on line, area and bar charts, **Group by** (or **No grouping**) on a comparison table, **Split by** (or **Whole period**) on reading completeness, and **Rows** on the other blocks. KPI, gauge and **Notes** blocks have none, and a site map only offers **Site**. A text block has a **Text (Markdown)** field instead of measures and a dimension.
   </Step>
   <Step title="Set the audience">
     Click **Settings** and choose the **Audience**. Portal users of these accounts, and of every account beneath them, see the dashboard once published.
@@ -58,6 +58,9 @@ Changes save automatically while you edit. If your latest changes can't be saved
 | **Site map**   | One measure by site, on a map                                 |
 | **Table**      | Up to four measures, one row per dimension value              |
 | **Ranking**    | One measure ranked across a dimension                         |
+| **Gauge**      | One measure against a target measure                          |
+| **Comparison table** | Up to four measures for the dashboard's period beside an earlier period, optionally grouped |
+| **Reading completeness** | How many days of readings up to four site metrics have, against the days expected |
 | **Text**       | Headings and notes, written in Markdown                       |
 | **Notes**      | The [notes](#notes) recorded for the dashboard's accounts, sites and period |
 
@@ -65,10 +68,14 @@ Changes save automatically while you edit. If your latest changes can't be saved
 
 | Option                   | Blocks                       | What it does                                                        |
 | ------------------------ | ---------------------------- | ------------------------------------------------------------------- |
-| **Compare with**         | KPI                          | **No comparison**, **Previous period** or **Same period last year** |
+| **Compare with**         | KPI, gauge and comparison table | **No comparison**, **Previous period** or **Same period last year**. A comparison table has no **No comparison** |
+| **Target measure**       | Gauge                        | The measure the gauge's figure is held against                      |
+| **Better when**          | Gauge                        | **Below target** or **Above target**                                |
 | **Orientation**          | Bar chart                    | **Automatic**, **Vertical** or **Horizontal**                       |
 | **Split into series by** | Line, area and bar charts    | Splits each measure into one series per dimension value             |
 | **Stack the series**     | Line, area and bar charts    | Stacks the split series; available once **Split into series by** is set |
+| **Overlay the same period last year** | Line, area and bar charts | Draws last year's figures over this year's. Needs a time **X axis** and no series split |
+| **Intensity denominator** | Line, area and bar charts   | Lets viewers switch the chart to each measure divided by this one, such as consumption per tonne produced. Needs a time **X axis** and no series split |
 | **Sort**                 | Table and ranking            | **Largest first** or **Smallest first**, or for a table, by its row dimension |
 | **Limit**                | Table and ranking            | How many rows to show                                               |
 | **Block filters**        | All except Text              | Filters that apply to this block only                               |
@@ -89,12 +96,13 @@ Click **View as customer** to see the published dashboard as a portal user does.
 
 ## Exporting a PDF
 
-Click **Export PDF** to download the dashboard as a PDF. If you can edit the dashboard, UMS saves your changes first, so the PDF matches the page, including unpublished edits.
+Click **Export PDF** to download the dashboard as a PDF. It's disabled until the dashboard has a block. If you can edit the dashboard, UMS saves your changes first, so the PDF matches the page, including unpublished edits.
 
 The PDF is a report of the dashboard's figures, not a picture of the page:
 
-- KPIs print as figures
-- Gauges, and line, area and bar charts, print as drawings. A chart with more than six series prints as a table instead
+- KPIs print as figures, text blocks as text and **Notes** blocks as notes
+- Gauges, and line, area and bar charts, print as drawings. A chart with more than six series, or with measures in different units, prints as a table instead
+- Comparison tables keep their own layout
 - Every other block prints as a table
 - Blocks run in reading order, top to bottom and left to right
 
@@ -109,16 +117,16 @@ A schedule emails the published dashboard as a PDF on a regular cadence. You can
     Open the dashboard and click **Schedule**. The **Schedules** dialog lists the dashboard's existing schedules.
   </Step>
   <Step title="Create a schedule">
-    Click **New schedule**. It's disabled until the dashboard has an **Audience**; add one in **Settings** first.
+    Click **New schedule** to open **Schedule dashboard**. It's disabled until the dashboard has an **Audience**; add one in **Settings** first.
   </Step>
   <Step title="Choose the account and period">
-    Enter a **Schedule name** and choose the **Account**. Each run covers this account and every account beneath it. Choose a **Period**, such as **Last week** or **Last month**, or keep **The dashboard's own period**. The period is worked out on each run, so **Last week** is always the week before the email is sent.
+    Enter a **Schedule name** and choose the **Account**. Each run covers this account and every account beneath it. Choose a **Period**, such as **Last week** or **Last 3 months**, or keep **The dashboard's own period**. The period is worked out on each run, so **Last week** is always the week before the email is sent.
   </Step>
   <Step title="Add recipients and timing">
-    Under **Recipients**, type each email address and press Enter. Under **Schedule configuration**, choose the **Frequency** (**Daily**, **Weekly**, **Monthly** or **Yearly**), the **Time**, and the **Day of week** or **Day of month** where it applies.
+    In **Email addresses**, type each address and press Enter. The format is always PDF. Under **Schedule configuration**, choose the **Frequency** (**Daily**, **Weekly**, **Monthly** or **Yearly**), the **Time**, and the **Day of week** or **Day of month** where it applies.
   </Step>
   <Step title="Save">
-    Click **Schedule**.
+    Click **Schedule**. When you edit a schedule, the button is **Save schedule**.
   </Step>
 </Steps>
 
