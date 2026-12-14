@@ -4,6 +4,7 @@ description: "Create and manage tariff rate structures in UMS with the Create ta
 ums_routes:
   - "/tariffs"
   - "/tariffs/new"
+  - "/tariffs/compare"
   - "/tariffs/[id]"
   - "/agreements/[id]"
 ---
@@ -71,6 +72,14 @@ You can start the **Create tariff** wizard from two places:
     A tariff UMS derives from an invoice starts unconfirmed. Validations that use it raise an unconfirmed-tariff discrepancy until you check the rates and click **Confirm rates** in the header.
   </Step>
 </Steps>
+
+## Compare published offers
+
+If enabled, select **Compare published offers** from **Tariffs** or Tariff Review. Use **Load usage**, **Upload CSV or NEM12** or **Preview bill PDF**. Check the figures and enter separate controlled load and solar exports before you select **Compare offers**.
+
+Expand **Price calculation** to check quantities, rates, credits and GST. Use **Review plan evidence** to investigate excluded schedules. Choose **Save draft** to resume within 30 days or **Save report** to preserve the estimate. Retrieve either from **Saved comparisons**.
+
+For a verified flat tariff, choose **Review tariff import**. Market offers use **Import unassigned tariff**. For standing tariffs, select **Add to standing preview**, check each row and choose **Confirm import without assignment**. Follow the [evidence requirements](/tariffs#import-standing-tariffs) for historical rates.
 
 ## Review network tariff matches
 
