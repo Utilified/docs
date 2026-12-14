@@ -22,7 +22,7 @@ Find it in the sidebar under **Commercial** › **Scenarios**. If Scenarios isn'
 | **Opportunities** | The assessment autopilot's queue of sites it screened and studied for solar and battery |
 | **Portfolio**     | A quick solar, battery and power factor screen across many sites                |
 
-**Opportunities** and **Portfolio** appear only with read access to Solar & Battery Modelling. They also need read access to Modelling. Opened without both, the tab says **Solar and battery modelling isn’t enabled for you**.
+**Opportunities** and **Portfolio** appear only with read access to Solar & Battery Modelling. They also need read access to Modelling. Opened without both, the tab says **Solar and battery modelling isn’t enabled for you**. **Portfolio** also needs Proposals on your organisation's plan.
 
 ## Scenarios tab
 
@@ -35,7 +35,7 @@ Four tiles sit above the list:
 | **Best opportunity NPV (ex GST)** | The net present value of the best recommended solar and battery system, linked to its scenario. It stays ex GST. |
 | **In progress**        | Scenarios calculating now                                                         |
 
-The list shows each scenario's name, status, type, **Scenarios modelled**, period and when it was last calculated. Click a row to open the scenario. A scenario's figures show inc GST by default, with **Show ex GST** in its header. See [How GST is shown](/guides/building-scenarios#how-gst-is-shown).
+The list shows each scenario's name, status, type, **Scenarios modelled**, period, when it was last calculated and when it was **Added**. It is sorted by **Added**, newest first. Click a row to open the scenario. A scenario's figures show inc GST by default, with **Show ex GST** in its header. See [How GST is shown](/guides/building-scenarios#how-gst-is-shown).
 
 {/* screenshot-stale */}
 <Frame>
@@ -115,7 +115,7 @@ The header of **Model opportunities** has two more actions:
 
 ## Opportunities tab
 
-The assessment autopilot screens your sites, studies or reviews the promising ones, and queues them here. There are two kinds:
+The assessment autopilot screens your sites, studies or reviews the promising ones, and queues them here. Opportunities include:
 
 - **Solar & battery**: a solar and battery study of the site.
 - **Tariff review**: a cheaper network tariff, power factor correction or demand reset. Tariff reviews only run when **Screen for tariff reviews** is on in [Settings](/settings).
@@ -132,7 +132,7 @@ Figures show inc GST by default. Click **Show ex GST** in the header to see them
 | ---------------- | --------------------------------------------------------- |
 | **Site**         | The site studied                                          |
 | **Account**      | The site's account                                        |
-| **Kind**         | **Solar & battery** or **Tariff review**                  |
+| **Kind**         | The kind of opportunity, such as **Solar & battery** or **Tariff review** |
 | **Stage**        | How far the autopilot has got (below)                     |
 | **Status**       | How far your team has got (below)                         |
 | **Best option**  | The recommended system, or the review's best option       |
@@ -169,13 +169,15 @@ A **Stale** chip means an input changed since the study was calculated. Open the
 
 From a row's menu or the detail:
 
-- **Accept** creates an assessment and a draft proposal from the study or review. A person always issues it. Shown for **Ready** opportunities.
+- **Accept** creates an assessment and a draft proposal from the study or review. A person always issues it. Shown once the opportunity is **Ready** and its study or review has completed, unless it is already **Closed** or **Accepted**.
 - **Defer** hides the opportunity for **30 days**, **90 days**, **180 days** or **Until a date**, up to a year ahead. It comes back as **New** on that day.
 - **Close** keeps it for history, and the autopilot won't raise it again. Pick **Not viable**, **Client declined**, **Already done** or **Other**. **Other** needs a note.
 - **Open scenario** or **Open review**, and **Open proposal**, open what the autopilot produced.
 - **Mark reviewed** and **Move back to new** change the status.
 
 For a tariff review, the detail shows the annual saving and spend, what it was **Based on** (**Interval data** or **Invoices**), and the **Review options** it compared.
+
+The detail's **Activity** lists what the autopilot has done for the opportunity and when, such as **Screened**, **Study started**, **Study completed** and **Draft proposal created**. A step that didn't succeed shows its status and any error.
 
 Changing the status needs edit access to Solar & Battery Modelling. Accepting also needs edit access to Proposals.
 
@@ -188,7 +190,7 @@ A quick screen of solar, battery peak lopping and power factor correction across
     Pick **By account** to screen an account's sites and its sub-accounts' sites, or **Pick sites** to choose up to 200.
   </Step>
   <Step title="Screen them">
-    Click **Screen sites**. While sites are screening, click **Check now** to refresh.
+    Click **Screen sites**. While sites are screening, click **Check now** to refresh. When there are more sites than one screen takes, a notice reads *Only the first N sites are screened. Pick sites to screen the others.*
   </Step>
   <Step title="Open a full study">
     Click **Full study** on a row for optimised dispatch and bill-grade figures. Shown with create access to Modelling and Solar & Battery Modelling.
@@ -232,10 +234,10 @@ You can include declared generators or batteries in a bulk tariff review.
     On the **Assumptions** step, use **Compare with existing equipment (optional)** to select declared equipment for the chosen retail accounts. Set **Existing battery operation** to **Keep observed operation (Replay)** or **Re-dispatch existing batteries (Retune)**, where the data supports it.
   </Step>
   <Step title="Review operating assumptions">
-    Check **Generator value basis**, **Net fuel price per L or GJ**, **Retune cost, ex-GST** and **EMS fee a year, ex-GST**. The expected basis uses each generator's reliability factor; **Every start succeeds** is a modelling assumption. **Declared backup value a year, ex-GST** is your estimate, not an outage simulation.
+    Check **Generator value basis**, **Net fuel price per L or GJ**, **Retune cost, ex GST** and **EMS fee a year, ex GST**. The expected basis uses each generator's reliability factor; **Every start succeeds** is a modelling assumption. **Declared backup value a year, ex GST** is your estimate, not an outage simulation.
   </Step>
   <Step title="Compare complete bills">
-    After calculation, review **Tariffs as-is and with existing equipment**. Compare current and proposed bill sets for each retail account. The table separates bill charges, generator operating costs, expected value withheld, energy management and retune costs, declared backup value, and the resulting economic cost. Economic costs use the actual review period and are ex-GST; bill tax remains separate.
+    After calculation, review **Tariffs as-is and with existing equipment**. Compare current and proposed bill sets for each retail account. The table separates bill charges, generator operating costs, expected value withheld, energy management and retune costs, declared backup value, and the resulting economic cost. Economic costs use the actual review period and are ex GST; bill tax remains separate.
   </Step>
 </Steps>
 

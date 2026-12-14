@@ -75,7 +75,9 @@ A completed tariff review has two tabs, **Overview** and **Scenarios**.
 
 ### Overview
 
-Switch between the actual period and **Annualised** figures with the toggle above the tiles.
+The toggle above the tiles switches between the actual period, labelled with its length (for example **92-day actual**), and **Annualised** figures.
+
+When the review modelled power factor correction or demand reset, cards sit above the tiles: one for each of those, plus one for the best proposed tariff when the review has one. Each card shows the annualised saving or additional cost and its share of current spend. With more than one card, the **Annualised Saving by Opportunity** chart compares them.
 
 | Item                                  | Shows                                                               |
 | ------------------------------------- | ------------------------------------------------------------------- |
@@ -93,7 +95,7 @@ Each heading names its GST basis, for example **Current cost (inc GST)**. **Curr
 
 ### Scenarios
 
-Lists each costed item: its **Type**, **Opportunity**, **Tariff Group**, **Category**, **Connection**, **Supplier**, **Account**, **Charges (ex GST)**, **GST** and **Total (inc GST)**. Click a row to show its line items in a panel below the list. Click **Add Tariff** to add another tariff to a connection.
+Lists each costed item: its **Type**, **Opportunity**, **Tariff group**, **Category**, **Connection**, **Supplier**, **Account**, **Charges (ex GST)**, **GST** and **Total (inc GST)**. Click a row to show its line items in a panel below the list. Click **Add Tariff** to add another tariff to a connection.
 
 <Tip>
   To compare more than two tariffs, add several proposed tariffs to one review. The chart and the connection-by-tariff table show every option side by side.
@@ -121,7 +123,7 @@ A solar and battery study, run from **Model opportunities**, opens with these ta
 
 | Tab             | What it's for                                                                 |
 | --------------- | ----------------------------------------------------------------------------- |
-| **Overview**    | The recommended system: its **Solar**, **Battery**, **Annual bill saving** (or **Year-1 saving**), **Payback** and **IRR**, then **Why this system**, **Baseline vs recommended**, **Cumulative cash flow**, **Energy in year 1** (with **Self-sufficiency**) and the **Shortlist** of other systems (with **Simple payback**). Existing equipment results appear here too |
+| **Overview**    | The recommended system: its **Solar** and **Battery** (when the system has them), **Annual bill saving** (or **Year-1 saving** when the study has no bill saving figure), **Realised NPV**, **Payback** and **IRR**. Below them, **Your goal vs alternatives** compares the battery's goals and **Roof** maps the installation areas, where the study has them. A study of more than one connection or tariff set adds **Results by connection and tariff set**. Then come **Why this system**, **Baseline vs recommended**, **Cumulative cash flow**, **Energy in year 1** (with **Self-sufficiency**) and the **Shortlist** of other systems (with **Simple payback**). Existing equipment results appear here too |
 | **Explore**     | Every configuration evaluated, as a **Scatter**, **Grid** or **Table**        |
 | **Energy**      | Where the energy goes: solar used on site, exported and curtailed, battery charge and discharge, grid import, month by month |
 | **Financials**  | **Bills** before and after, and the **Cash flow**                             |
@@ -131,7 +133,7 @@ A solar and battery study, run from **Model opportunities**, opens with these ta
 ### Actions
 
 - **Create proposal** (Overview): starts a [proposal](/proposals) from the study.
-- **Tender in EMP** (Overview): if your organisation has EMP broker access, open the selected configuration in EMP with its solar capacity, battery capacity and battery power filled in. Opening EMP does not send invitations.
+- **Refine with Joule** (Overview): opens Joule and asks it to suggest one or two changes that could improve the result, and to check with you before it copies the study. Shown when Joule is enabled for you.
 - **Download RFQ pack** (Overview): downloads a request-for-quote pack for the recommended system.
 - **Record installation** (Overview): records the system that was installed so its savings can be tracked.
 - **Pin** (Overview): keeps a system when the study is recalculated. A pinned system shows **Pinned**.
@@ -141,7 +143,9 @@ A solar and battery study, run from **Model opportunities**, opens with these ta
 - **Recalculate** (header) and **Run again** (header, when failed).
 - **Show ex GST** or **Show inc GST** (header, when completed): switches the GST basis of the figures. See [How GST is shown](#how-gst-is-shown).
 
-**Edit assumptions**, **Record installation** and the header's **Clone to edit**, **Recalculate** and **Run again** need edit access to Modelling and Solar & Battery Modelling. **Save as preset** needs edit access to Modelling and create access to Solar & Battery Modelling.
+**Download RFQ pack** and **Record installation** also appear on the card of each pinned alternative system.
+
+**Edit assumptions**, **Refine with Joule**, **Record installation** and the header's **Clone to edit**, **Recalculate** and **Run again** need edit access to Modelling and Solar & Battery Modelling. **Save as preset** needs edit access to Modelling and create access to Solar & Battery Modelling.
 
 ## How GST is shown
 
