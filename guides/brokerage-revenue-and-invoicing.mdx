@@ -151,6 +151,7 @@ When a supplier sends you a statement of what it is paying (a recipient-created 
     Click **Open RCTI**. The RCTI opens with the **Accept RCTI** dialog already showing:
 
     - **Raise invoice in Xero** starts on or off from the supplier's **Raise RCTI invoice in Xero** setting under **Supplier billing**. With it on, the whole statement is billed to that supplier on one invoice, whatever each contract's recipient. Rows that need review or are held are listed and left off unless you clear them (see [Rows that need review or are held](#rows-that-need-review-or-are-held)).
+    - Every line of that invoice uses the supplier's **RCTI account code** from **Supplier billing**, if one is set. Leave it blank to use your saved invoice field mapping. A supplier with no setting of its own uses its parent supplier's.
     - With it off, the lines are marked as invoiced against the RCTI number, or the **External invoice number (optional)** you enter.
     - If the supplier has adjustments waiting for a statement, **Also bill N adjustments waiting for a statement** (with their total) bills them with this RCTI. It's ticked by default.
 
