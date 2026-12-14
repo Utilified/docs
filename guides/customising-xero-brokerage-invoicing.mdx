@@ -1,7 +1,7 @@
 ---
 title: "Customising Xero brokerage invoicing"
 description: "Connect Xero to UMS, map brokerage data to invoice fields, and customise line descriptions for your organisation or a single invoice."
-ums_routes: ["/brokerage/invoices/new", "/brokerage/settings"]
+ums_routes: ["/brokerage/invoices", "/brokerage/invoices/new", "/brokerage/settings"]
 ---
 
 Once Xero is connected, you can raise brokerage invoices straight from unbilled revenue in UMS. Every invoice UMS creates is pushed to Xero as a **draft** — nothing is approved or sent automatically.
@@ -14,12 +14,13 @@ This guide covers how to control what those drafts look like: which account code
 
 ## Where customisation happens
 
-There are two places, and they work together:
+There are three places, and they work together:
 
 | Where | Scope | Use it for |
 | --- | --- | --- |
 | **Settings → Integrations** (`/settings#integrations`) | Every brokerage invoice your organisation raises | Your standing defaults — description template, account code, tax type, reference, tracking |
 | **Raise invoice wizard → Adjust fields** step | This one raise only | One-off overrides, e.g. a different description for a single supplier's quarterly bill |
+| **Invoices & RCTIs → Supplier billing** (`/brokerage/invoices`) | Invoices raised when you accept that supplier's RCTIs | A different account code for one supplier's statements, e.g. a metering provider posting to your Metering account |
 
 <Tip>
   Set the pattern you use most often as the saved mapping in Settings, then override it in the wizard only when a particular raise needs something different.
@@ -192,13 +193,13 @@ When a field is set in more than one place, UMS resolves it in this order — la
 
 <Steps>
   <Step title="Supplier defaults">
-    For supplier-billed invoices, the supplier's default tax code, if it has one, seeds the tax type. Account codes and descriptions don't come from the supplier.
+    For supplier-billed invoices, the supplier's default tax code, if it has one, seeds the tax type. Descriptions don't come from the supplier, and account codes come from it only for invoices raised from its RCTIs (see the next steps).
   </Step>
   <Step title="Saved connection mapping">
     Whatever you saved in **Settings → Integrations**.
   </Step>
   <Step title="Per-raise override">
-    Anything you set in the wizard's **Adjust fields** step.
+    Anything you set in the wizard's **Adjust fields** step. For an invoice raised when you accept an RCTI, the supplier's **RCTI account code** under **Supplier billing** applies here instead, to every line.
   </Step>
   <Step title="Built-in fallbacks">
     If account code or tax type is still empty, UMS uses your **Default account code** / **Default tax type**, then the platform defaults `200` and `OUTPUT`. An empty description falls back to `<NMI/MIRN> — Brokerage for <period>`.
