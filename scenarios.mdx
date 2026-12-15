@@ -101,6 +101,8 @@ Tick any tariff to compare it anyway.
 
 When a fact about the site could change the list, the panel asks for it, such as whether the site has a CT meter. Choose **Yes** or **No** and the groups update. The answer is saved on the connection, so later scenarios use it too. Click **Clear** to remove it. Answering needs edit access to connections.
 
+A result that rests on an assumption says so. The scenario's **Overview** lists what to check under **Confirm before switching tariff**, and the exported report prints the same notes under its tariff table. A draft proposal lists assumptions with its other assumptions. If a tariff isn't confirmed for the site, the proposal shows a warning to acknowledge before it can be issued.
+
 With **Battery storage** ticked, **Battery goal** sets what the battery should prioritise. Every goal is still compared in the results.
 
 With an on-site measure ticked, two more panels appear:
@@ -138,7 +140,7 @@ The autopilot screens on interval data where a site has it, and on validated inv
 
 Click a row to open the opportunity's detail. Each account's opportunities also appear on its [account page](/accounts#opportunities-tab).
 
-The list is sorted by **Found**, newest first. By default it shows open opportunities: **New** or **Reviewed**, and not **Below threshold**. Clear the filters to see the rest. Click **Autopilot settings** to change the autopilot's thresholds, budget and scope in Settings.
+The list is sorted by **Found**, newest first. By default it shows open opportunities: **New** or **Reviewed**, and not **Below threshold**. Clear the filters to see the rest. Click **Worth checking** in the header to list tariff reviews with a network tariff the site may qualify for once something is confirmed, whatever their stage, and **All opportunities** to go back. Click **Autopilot settings** to change the autopilot's thresholds, budget and scope in Settings.
 
 Figures show inc GST by default. Click **Show ex GST** in the header to see them ex GST, and **Show inc GST** to switch back. **Annual saving** names its basis in its heading. **NPV (ex GST)** and a solar and battery study's first-year saving always stay ex GST.
 
@@ -190,6 +192,8 @@ From a row's menu or the detail:
 - **Mark reviewed** and **Move back to new** change the status.
 
 For a tariff review, the detail shows the annual saving and spend, what it was **Based on** (**Interval data** or **Invoices**), and the **Review options** it compared.
+
+The autopilot only costs network tariffs the site is known to qualify for. Others it may qualify for are listed under **Worth checking**, with what has to be confirmed and no saving. Click **Answer and compare** to answer the questions and cost them yourself. When an answer affects a tariff on the list and the site is **Below threshold**, the autopilot screens it again.
 
 The detail's **Activity** lists what the autopilot has done for the opportunity and when, such as **Screened**, **Study started**, **Study completed** and **Draft proposal created**. A step that didn't succeed shows its status and any error.
 
