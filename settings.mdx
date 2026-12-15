@@ -20,7 +20,7 @@ Settings about you. Everyone sees this group. See [My account](/settings/persona
 | --- | --- |
 | **Profile** | Your photo, name and phone number, and **Your permissions** |
 | **Security** | Your password and two-factor authentication |
-| **Appearance** | Light, dark or system theme on this device, and page tours |
+| **Appearance** | Light, dark or system theme on this device, page tours and feedback prompts |
 | **Notifications** | Desktop notifications, and which notification types reach you by email or in the app |
 
 ## Organisation
@@ -29,7 +29,7 @@ Who the organisation is, who is in it and what it pays for.
 
 | Section | Who sees it | What it covers |
 | --- | --- | --- |
-| **General** | Org admins | Logo, business details, timezone and sign-in security. See [Organisation settings](/settings/organisation#general). |
+| **General** | Org admins | Logo, business details, country, timezone and sign-in security. See [Organisation settings](/settings/organisation#general). |
 | **Users** | Users with access to the users module | Invite people, set roles and account access. See [Setting up a user](/guides/setting-up-a-user). |
 | **Plan & billing** | Org admins | Your plan, usage and payments. See [Plan & billing](/billing). |
 | **Usage analytics** | Org admins | How your users are using UMS and the customer portal, ranked by days active. |
@@ -41,9 +41,9 @@ How people and other systems get in.
 | Section | Who sees it | What it covers |
 | --- | --- | --- |
 | **Single sign-on** | Org admins, on plans that include SSO | Sign-in through Microsoft Entra ID or Google Workspace. See [Portal theme and single sign-on](/settings/white-label#single-sign-on). |
-| **API keys** | Org admins | Keys for programmatic access. Each key acts with the role you give it. Click **Create key** to add one. |
+| **API keys** | Org admins | Keys for programmatic access. Each key acts with the role you give it. Click **Create key** to add one. Your plan must include API access. |
 | **Audit log** | Org admins | Sign-ins, credential and access changes, exports, and Utilified staff access to your organisation's data, newest first. Read-only. |
-| **Integrations** | Org admins | Xero for brokerage invoices, Zoho CRM, and email-triggered imports. See [Organisation settings](/settings/organisation#integrations). |
+| **Integrations** | Org admins | Xero for brokerage invoices, Zoho CRM and email-triggered imports. Zoho Desk and Zendesk also show when support chat is turned on for your organisation. See [Organisation settings](/settings/organisation#integrations). |
 | **Solar monitoring** | Users with access to solar monitoring | Connect an owner's inverter portal, choose the plants to sync and link each one to its connection. See also [Solar](/solar). |
 | **Portal & domain** | Org admins, on plans that include the portal | Your white-label customer portal, its custom domain and default portal access. See [Portal & custom domain](/settings/portal-domain). |
 
@@ -55,7 +55,7 @@ How invoices and alerts are processed.
 | --- | --- | --- |
 | **Invoice autopilot** | Org admins | How much of invoice processing runs on its own, from intake through validation. See [Organisation settings](/settings/organisation#invoice-autopilot). |
 | **Validation tolerances** | Org admins | How far a charge may differ from the expected amount before it counts as an error. Tolerances are scoped by region, supplier, charge category and connection namespace. The narrowest matching scope wins, and anything not covered uses the platform defaults. See [Validation](/validation). |
-| **Alert routing** | Everyone | Rules that send alerts to contacts by event type and filter. See [Organisation settings](/settings/organisation#alert-routing). |
+| **Alert routing** | Everyone | Rules that send alerts to contacts by event type and filter. Your plan must include alerts. See [Organisation settings](/settings/organisation#alert-routing). |
 | **Support queues** | Org admins, when support chat is turned on for your organisation | The queues portal users choose from when they start a conversation, on accounts with **Support chat (opt-in)** switched on in their portal access. Queue members are notified of new messages. |
 | **Automations** | Users with access to automations | Rules that act for you, such as emailing retailers the signed submission pack or generating draft retail accounts. Every automation starts off, and a preview logs what it would do without doing it. |
 

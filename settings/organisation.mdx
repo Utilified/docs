@@ -1,6 +1,6 @@
 ---
 title: "Organisation settings"
-description: "Configure organisation-wide settings in UMS: general details and sign-in security, accounting and CRM integrations, invoice autopilot and alert routing."
+description: "Configure organisation-wide settings in UMS: general details and sign-in security, accounting, CRM and ticketing integrations, invoice autopilot and alert routing."
 ums_routes: ["/settings"]
 ---
 
@@ -19,7 +19,7 @@ For the customer portal and single sign-on, see [Portal & custom domain](/settin
 
 ## General
 
-**General** holds your organisation's name, logo, business details and timezone.
+**General** holds your organisation's name, logo, business details, country and timezone.
 
 {/* screenshot-stale */}
 <Frame>
@@ -29,7 +29,7 @@ For the customer portal and single sign-on, see [Portal & custom domain](/settin
 | Panel | What it holds |
 | --- | --- |
 | **Logo** | An image that represents your organisation, around 400 × 200 px and up to 5 MB. Click **Upload logo**, or **Replace logo** if one is set. |
-| **Details** | Your organisation's name and business details. Edit and save them in place. |
+| **Details** | **Name**, **Business Name**, **Tax ID** and **Country**. Click **Edit** to change them, then **Save**. **Country** sets the tax name and currency your organisation's figures default to. A site's own country takes priority, and a blank **Country** is treated as Australia. |
 | **Region** | Your **Timezone** (Australian timezones only), used for scheduling, reporting and data processing. |
 | **Sign-in security** | Who must use two-factor authentication, and whether Utilified support can open sessions. See [below](#sign-in-security). |
 | **Reference** | Read-only **Organisation ID** (with a copy button) and **Parent organisation**. |
@@ -54,14 +54,14 @@ The **Plan & billing** section shows your plan and usage and is where you change
 
 ## Integrations
 
-**Integrations** connects accounting and CRM systems, and sets up email-triggered imports.
+**Integrations** connects accounting, CRM and ticketing systems, and sets up email-triggered imports.
 
 - **Xero**: click **Connect Xero** to create draft brokerage invoices in Xero. To remove the link, click **Disconnect**, then **Disconnect Xero** in the **Disconnect Xero?** confirmation. UMS stops creating draft invoices until you connect again.
 - **Invoice field mapping**: appears once Xero is connected. Choose how brokerage data maps into Xero invoice fields. See [Customising Xero brokerage invoicing](/guides/customising-xero-brokerage-invoicing).
 - **Import email addresses**: dedicated addresses for specific data types, such as accounts, sites or invoices. Files sent to them are processed as bulk imports. They aren't tied to an account, so they suit supplier data feeds.
 - **Account import emails**: an account can have its own address. Attachments sent to it become bulk uploads you can track in the inbox and import history.
 - **Recent email-triggered imports**: the latest imports that arrived by email. See [Imports](/imports).
-- **Need another accounting system?**: Xero is the accounting connection available today. Click **Tell us** to say which system you use. This shows only when [Contact Utilified](/help) is turned on for your organisation.
+- **Need another accounting system?**: Xero is the accounting connection available today. Click **Tell us** to say which system you use.
 
 ### CRM
 
@@ -71,6 +71,16 @@ The CRM panel connects **Zoho CRM**. It doesn't show if your account visibility 
 - Once connected, **Webhook URL** is the address Zoho CRM sends changes to. **Show webhook secret** displays the secret once, so copy it straight away. **Rotate webhook secret** replaces it.
 - The plan mapping table assigns a customer plan from a CRM field. Enter a **CRM field** and its **Value**, choose a plan in **Plan for new mapping**, then click **Add mapping**. Change a row's plan in place, or click **Remove**. Customer plans are set up under [Portal & custom domain](/settings/portal-domain#customer-plans).
 - The account link table pairs a **UMS account** with its **CRM account ID**. Pick both and click **Link account**, or click **Unlink** on a row.
+
+### Zoho Desk and Zendesk
+
+Connect **Zoho Desk** or **Zendesk** to let your team create external tickets from portal support conversations, in the support queues you choose. These panels appear only when support chat is turned on for your organisation, and not if your account visibility is limited to assigned accounts. A status of **Unavailable** means the connection isn't available yet.
+
+- Click **Connect Zoho Desk** or **Connect Zendesk**. Choose the **Enabled support queues**, and enter a **Service name** and **Service email** for a shared service identity.
+- For Zoho Desk, also choose the **Data centre** and enter the **Zoho organisation ID** and **Department ID**. For Zendesk, enter the **Zendesk subdomain**.
+- Click **Continue to Zoho Desk** or **Continue to Zendesk** to authorise the connection.
+- Once connected, click **Reauthorise Zoho Desk** or **Reauthorise Zendesk** to sign in again or change the queues and service identity. You can't point the connection at a different Zoho Desk organisation or department, or a different Zendesk subdomain.
+- To stop creating tickets, click **Disconnect Zoho Desk** or **Disconnect Zendesk**. Existing tickets stay in the provider.
 
 ## Invoice autopilot
 
@@ -104,7 +114,7 @@ The validation settings, apart from **Smart validation namespaces**, need **Enab
 
 ## Alert routing
 
-**Alert routing** sends alerts to the right contacts by event type and filter. Everyone can see this section. The table lists each rule's **Name**, **Account**, **Event type**, **Enabled** state, **Recipients** and **Filters**.
+**Alert routing** sends alerts to the right contacts by event type and filter. Everyone can see this section. Your plan must include alerts to view and manage rules. The table lists each rule's **Name**, **Account**, **Event type**, **Enabled** state, **Recipients** and **Filters**.
 
 ### Create a rule
 
