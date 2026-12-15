@@ -48,7 +48,7 @@ The status badge next to your domain shows where verification is:
 | Badge | Meaning |
 | --- | --- |
 | **Awaiting DNS** | UMS hasn't seen your nameserver delegation yet. |
-| **Verified** | Delegation is in place. You can deploy the portal and turn on email. |
+| **Verified** | Delegation is in place. You can turn on email, and deploy the portal once its SSL certificate is ready. |
 | **Verification failed** | The check failed. Most often the nameservers don't match. |
 
 While the badge shows **Awaiting DNS**, UMS checks every 30 seconds without a refresh. It pauses while the browser tab is hidden. After about ten minutes it stops checking on its own and asks you to click **Check now** to keep going. **Check now** also runs a check straight away and reports the result.
@@ -116,7 +116,14 @@ Both open a confirmation dialog (**Change domain?** or **Remove domain?**) that 
     Click **New plan** to open **New customer plan**. To change a plan, click **Edit** on its row to open **Edit customer plan**.
   </Step>
   <Step title="Describe the plan">
-    Enter a **Name** and an optional **Description**. Set the **Price**, the **Billing period** (**Monthly** or **Annual**) and the **Charge mode** (**Brokerage**, **Service fee** or **None**). Set **GST applicable** and **Active**, and choose the portal features the plan includes.
+    Enter a **Name** and an optional **Description**. Set the **Price**, the **Billing period** (**Monthly** or **Annual**) and the **Charge mode** (**Brokerage**, **Service fee** or **None**). Set **GST applicable** and **Active**.
+  </Step>
+  <Step title="Set feature access">
+    For each portal feature, choose its **Access**:
+
+    - **Included**: customers on the plan can use the feature.
+    - **Locked**: customers can't use the feature. Most features with their own sidebar page in the portal still show there, with a lock. Opening one offers **Request a quote**. Other locked features, including **Solar** and **Support chat**, don't show in the sidebar.
+    - **Hidden**: customers don't see the feature. This is the default.
   </Step>
   <Step title="Save">
     Click **Create plan**, or **Save plan** when editing.
@@ -129,10 +136,10 @@ An inactive plan can't be assigned to more customers, but customers already on i
 
 **Default portal access** sets what portal users see when their account has no portal access settings of its own. An account's own settings, under **Details** › **Portal** on the account's page, override these defaults. See [Accounts](/accounts#details-tab).
 
-- **Plan**: leave it on **Custom** to choose features below, or pick a customer plan. With a plan selected, a read-only **Plan features** panel shows what the plan includes, in place of the feature switches.
+- **Plan**: leave it on **Custom** to choose features below, or pick a customer plan. With a plan selected, a read-only **Plan features** panel shows each feature's **Access**, in place of the feature switches.
 - **Single sign-on**: **Let portal admins set up single sign-on** lets portal admins connect their own company's Microsoft sign-in for their account and its sub-accounts.
 - **Portal Features**: turn portal areas on or off: **Validation outcomes**, **Invoices**, **Connections & meters**, **Agreements** and **Reports**. Everything is on unless you switch it off.
-- **Optional Portal Features**: these stay off until you switch them on: **Invoice validation results (opt-in)**, **Payment files (opt-in)**, **Supplier directory (opt-in)**, **Budgets (opt-in)**, **Scenario outcomes (opt-in)**, **Dashboards (opt-in)**, **Custom reports (opt-in)**, **Solar (opt-in)**, **Support chat (opt-in)** and **Invoice upload (opt-in)**. Portal users can message your support queues only once **Support chat (opt-in)** is on for their account. With **Solar (opt-in)** on, a site with solar shows its [energy flow](/solar#energy-flow-on-sites-and-accounts) for the last whole day with grid data and a chart of its last 3 days. With **Invoice upload (opt-in)** on, portal users can upload PDF bills for their account; the uploads join your [upload queue](/invoices#upload-queue) and count towards your plan's extraction allowance.
+- **Optional Portal Features**: these stay off until you switch them on: **Invoice validation results (opt-in)**, **Payment files (opt-in)**, **Supplier directory (opt-in)**, **Budgets (opt-in)**, **Scenario outcomes (opt-in)**, **Dashboards (opt-in)**, **Custom reports (opt-in)**, **ESG reporting (opt-in)**, **ESG data entry (opt-in)**, **ESG supplier data (opt-in)**, **Retail offer comparisons (opt-in)**, **Solar (opt-in)**, **Support chat (opt-in)** and **Invoice upload (opt-in)**. Portal users can message your support queues only once **Support chat (opt-in)** is on for their account. **ESG data entry (opt-in)** and **ESG supplier data (opt-in)** need **ESG reporting (opt-in)** on. See [Turning on ESG in the portal](/esg-customer-data#turning-on-esg-in-the-portal). **Retail offer comparisons (opt-in)** needs analytics and invoice access. See [Retail offer comparisons](/accounts#retail-offer-comparisons). With **Solar (opt-in)** on, a site with solar shows its [energy flow](/solar#energy-flow-on-sites-and-accounts) for the last whole day with grid data and a chart of its last 3 days. With **Invoice upload (opt-in)** on, portal users can upload PDF bills for their account; the uploads join your [upload queue](/invoices#upload-queue) and count towards your plan's extraction allowance.
 - **Portal Reports**: the reports portal users can run. Standard reports are on unless you switch them off, and opt-in reports are off unless you switch them on. Without a plan, this only applies while **Reports** is on.
 
 Click **Save Portal Defaults** to apply your changes.
@@ -157,4 +164,4 @@ If turning on **Inbound email** shows "This domain is already enabled for anothe
 
 ### Deploy portal stays disabled with a verified domain
 
-Hover the button for the reason. Usually a deployment is already in progress.
+**Deploy portal** shows only while the status is **Not deployed**. It stays disabled until the domain's hosted zone and SSL certificate are both ready. Until then, **Prerequisites required** shows what's missing. The **Verified** badge doesn't confirm the certificate. If the domain is verified and the button is still disabled, contact Utilified support.
