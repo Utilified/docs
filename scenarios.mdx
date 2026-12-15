@@ -85,7 +85,21 @@ A measure you can't pick shows why on its tile. Common reasons:
 
 Where the site already has solar that is underperforming, **Solar PV** offers **Also model repowering**.
 
-With **Tariff optimisation** ticked, the **Tariffs to compare** panel says how many network tariffs are picked. Click **Choose tariffs** to change them. Each is costed against the current tariff over the last twelve months. You can compare up to 20 tariffs. A tariff marked **Not eligible** is left unticked to start with.
+With **Tariff optimisation** ticked, the **Tariffs to compare** panel says how many network tariffs are picked. Click **Choose tariffs** to change them. Each is costed against the current tariff over the last twelve months. You can compare up to 20 tariffs.
+
+Tariffs are grouped by whether the site can use them:
+
+| Group                                | What it means                                                        | Ticked to start with |
+| ------------------------------------ | -------------------------------------------------------------------- | -------------------- |
+| **Eligible**                         | The site meets every rule                                            | Yes                  |
+| **Likely, if the assumption holds**  | Eligible if what UMS assumed about the site is right                 | Yes                  |
+| **Rules not loaded**                 | UMS has no eligibility rules for this tariff                         | Yes                  |
+| **Needs an answer**                  | Depends on something that isn't recorded                             | No                   |
+| **Ruled out**                        | The site doesn't meet a rule. Click **Show ruled out** to see why    | No                   |
+
+Tick any tariff to compare it anyway.
+
+When a fact about the site could change the list, the panel asks for it, such as whether the site has a CT meter. Choose **Yes** or **No** and the groups update. The answer is saved on the connection, so later scenarios use it too. Click **Clear** to remove it. Answering needs edit access to connections.
 
 With **Battery storage** ticked, **Battery goal** sets what the battery should prioritise. Every goal is still compared in the results.
 
