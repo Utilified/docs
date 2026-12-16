@@ -2,19 +2,19 @@
 title: "Choosing a Plan"
 description: "Compare the free trial and UMS plans, pick a plan during onboarding or after your trial, or skip and subscribe later from Plan & billing."
 keywords: ["trial", "free trial", "plan", "pricing", "billing", "subscription", "starter", "business", "enterprise"]
-ums_routes: ["/onboarding/plan", "/subscribe"]
+ums_routes: ["/onboarding/plan", "/subscribe", "/subscribe/verify", "/subscribe/verify/[token]", "/subscribe/complete"]
 ---
 
 Your plan sets your usage limits and which features you can use. New organisations start on the [free trial](/getting-started/free-trial). When you upgrade, an org admin chooses a plan in **Settings** › **Plan & billing**. Some organisations set up by Utilified choose a plan during onboarding instead, on the **Choose your plan** page described below.
 
-You can also buy a plan without a trial. When online checkout is open, click **Buy a plan** on the sign-in page to open **Subscribe to Utilified**. Choose a **Plan**, enter your **Organisation name**, **Your name** and **Work email**, and click **Continue**.
+You can also buy a plan without a trial. When online checkout is open, click **Buy a plan** on the sign-in page to open **Subscribe to Utilified**. Choose a **Plan**, enter your **Organisation name**, **Your name** and **Work email**, and click **Continue**. Addresses on free email services, such as Gmail, aren't accepted.
 
 <Steps>
   <Step title="Check your email">
     The page shows **Check your email**. UMS emails you a link to set your password and pay.
   </Step>
   <Step title="Set up your subscription">
-    Open the link. On **Set up your subscription**, check the plan and organisation, choose a **Password**, enter it again in **Confirm password**, tick **I agree to the Terms & Conditions** and click **Continue to payment**. If another organisation already has your name, the page asks you to enter a different **Organisation name**.
+    Open the link. On **Set up your subscription**, check the plan and organisation, choose a **Password**, enter it again in **Confirm password**, tick **I agree to the Terms & Conditions** and click **Continue to payment**. Plans are billed monthly on a [12-month commitment](/billing#12-month-commitment), with no refunds. If another organisation already has your name, the page asks you to enter a different **Organisation name**.
   </Step>
   <Step title="Pay">
     Pay securely with Stripe. If you cancel, you return to **Set up your subscription**, which shows *"Checkout was cancelled. You can try again."*
@@ -33,7 +33,7 @@ If the link has expired or isn't valid, click **Start again** to go back to **Su
     Tick **I agree to the Terms of Service & Master Services Agreement**. **Subscribe** and **Skip for now** stay disabled until you do.
   </Step>
   <Step title="Compare the plans">
-    Each card shows the plan's price, a description, the features it includes (ticked) and its usage limits. The **Recommended** chip marks the suggested plan.
+    Each card shows the plan's price, a description, the features it includes (ticked) and its usage limits.
   </Step>
   <Step title="Choose one">
     - **Subscribe** takes you to secure checkout. When payment is confirmed, you continue to the next step.
@@ -61,11 +61,13 @@ The free trial also limits you to 3 clients and leaves out some features. See [W
 
 ## Usage limits
 
-Your plan caps the number of connections, invoices per month and active users. An organisation admin can see live usage against each limit in **Settings** › **Plan & billing**.
+Your plan sets limits for connections, invoices per month and active users. The free trial stops you when you reach one of its limits. See [Limits and upgrading](/getting-started/free-trial#limits-and-upgrading). An organisation admin can see live usage against each limit in **Settings** › **Plan & billing**.
 
 ## Changing your plan later
 
-You aren't locked in. An organisation admin can open **Settings** › **Plan & billing** at any time:
+Paid plans run on a [12-month commitment](/billing#12-month-commitment). You can upgrade at any time, and an upgrade starts a new 12-month term. Downgrades are locked until the term ends. To cancel, contact Utilified before then.
+
+An organisation admin manages the plan in **Settings** › **Plan & billing**:
 
 - **Change plan** shows the plan options so you can switch.
 - **Manage billing** opens your payment details and invoices.
