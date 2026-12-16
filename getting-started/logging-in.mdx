@@ -1,7 +1,7 @@
 ---
 title: "Logging In & Security"
 description: "Request a free trial of UMS, sign in with your email and password or your organisation's single sign-on, set up two-factor authentication, and reset your password."
-ums_routes: ["/signup", "/onboarding-verify/[token]", "/login", "/login/verify", "/setup-2fa", "/sso/callback", "/password-reset", "/settings"]
+ums_routes: ["/signup", "/onboarding-verify", "/onboarding-verify/[token]", "/login", "/login/verify", "/setup-2fa", "/sso/callback", "/password-reset", "/password-reset/[...confirm]", "/settings"]
 ---
 
 ## Starting a free trial
@@ -71,7 +71,7 @@ With 2FA on, UMS asks for a code as well as your password when you sign in.
     </Frame>
   </Step>
   <Step title="Confirm the code">
-    For an authenticator app, scan the QR code with Google Authenticator, Authy, Microsoft Authenticator or any TOTP app. Enter the 6-digit code it shows and click **Verify**. UMS may also ask for **Your password**. For email, enter the code UMS sends you.
+    For an authenticator app, scan the QR code with Google Authenticator, Authy, Microsoft Authenticator or any TOTP app. Enter the 6-digit code it shows and **Your password**, then click **Verify**. For email, click **Send verification email**. Enter the **Verification code** from the email and **Your password**, then click **Verify**.
   </Step>
   <Step title="Save your backup codes">
     After an authenticator app, UMS asks for backup codes. Confirm it's you, click **Generate backup codes**, store the codes somewhere safe, then click **Complete setup**.
@@ -102,7 +102,7 @@ This step doesn't create backup codes. Generate them afterwards from **Security*
     Enter your email and password.
   </Step>
   <Step title="Choose how to verify">
-    After your password, the sign-in page shows **Verify your identity**. If you've set up more than one method, pick **Authenticator app**, **Email code** or **Backup code**. For email, click **Send email code** first.
+    After your password, the sign-in page shows **Verify your identity**. If you've set up more than one method, pick **Authenticator app**, **Email code** or **Backup code**. To use email, click **Send email code** first. If email is your only method, UMS sends the code automatically and the button reads **Resend email code**.
   </Step>
   <Step title="Enter the code">
     Enter the **Verification code** (or your **Backup code**) and click **Verify**.
@@ -118,10 +118,10 @@ To start again with different details, click **Back to sign in**.
     On the sign-in page, enter your email, click **Continue**, then click **Forgot password?**.
   </Step>
   <Step title="Request the link">
-    On the **Reset Password** page, enter your **Email Address** and click **Request Password Reset**.
+    On the **Reset password** page, enter your **Email address** and click **Request password reset**.
   </Step>
   <Step title="Set a new password">
-    Open the link in the email. On **Set a New Password**, enter a **Password** of at least 12 characters, enter it again in **Confirm Password** and click **Reset Password**. UMS takes you back to the sign-in page. Check spam or junk if the email doesn't arrive within a few minutes.
+    Open the link in the email. On **Set a new password**, enter a **Password** of at least 12 characters, enter it again in **Confirm password** and click **Reset password**. UMS takes you back to the sign-in page. Check spam or junk if the email doesn't arrive within a few minutes.
   </Step>
 </Steps>
 

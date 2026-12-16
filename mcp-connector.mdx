@@ -32,7 +32,19 @@ When you sign in, a consent screen lists what the assistant is asking for. Click
 
 - **Reading** your data is always included.
 - **Making changes** (creating, editing and deleting records) needs write access, the `mcp:write` scope. If the assistant only has read access, every tool that changes data is refused.
-- **Financial changes** are off unless you turn them on. These are payment files, ledger records, invoice reversals, supplier bank details, and the review and autopilot settings that decide what's paid without a person. To allow them, tick **Also allow financial changes (optional)** on the consent screen. Leave it unticked to keep the assistant to everyday changes.
+- **Financial changes** are off unless you turn them on. When the assistant asks for write access, the consent screen shows **Also allow financial changes (optional)**. Tick it to allow them. Leave it unticked to keep the assistant to everyday changes.
+
+If the app registered itself with Utilified, the screen also shows **Unverified third-party app**: *"This app registered itself, so Utilified has not checked who made it and its name was chosen by the app. Only continue if you started this connection yourself."* If you didn't start the connection, click **Deny**.
+
+Financial changes cover:
+
+- **Invoices**: creating, adjusting, reversing and bulk updating invoices and their charges, importing an invoice from a link, and reprocessing inbox emails in bulk. Editing an invoice's amounts, dates, number, supplier or retail account, making it inactive, or leaving it out of payment files also counts.
+- **Validation**: accepting, releasing and reopening validation results, any bulk validation action, resolving invoice exceptions, and recording or updating billing errors.
+- **Payments**: creating, changing, approving and processing payment files, and changing payment groups.
+- **Suppliers and retail accounts**: creating and editing suppliers, including their bank details, creating a retail account, and linking one to an agreement. Changing a retail account's supplier, account, account number, payment terms, payment file, validation or balance settings also counts, as does making it active or inactive.
+- **Ledger records**: adding, changing and deleting retail account transactions, and moving a payment to another invoice.
+- **Service fees**: raising invoices for client service fees.
+- **Automation settings**: Joule's invoice review settings, which decide which invoices pass without a person, and the [assessment autopilot](/scenarios#opportunities-tab) settings.
 
 <Warning>
   Financial changes made by an assistant can cause wrong payments or records. Have a person review them.
