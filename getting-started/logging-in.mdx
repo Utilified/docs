@@ -1,7 +1,7 @@
 ---
 title: "Logging In & Security"
 description: "Request a free trial of UMS, sign in with your email and password or your organisation's single sign-on, set up two-factor authentication, and reset your password."
-ums_routes: ["/signup", "/onboarding-verify", "/onboarding-verify/[token]", "/login", "/login/verify", "/setup-2fa", "/sso/callback", "/password-reset", "/password-reset/[...confirm]", "/settings"]
+ums_routes: ["/signup", "/onboarding-verify", "/onboarding-verify/[token]", "/login", "/login/verify", "/login/claude", "/setup-2fa", "/sso/callback", "/password-reset", "/password-reset/[...confirm]", "/settings"]
 ---
 
 ## Starting a free trial
@@ -48,6 +48,16 @@ If an SSO sign-in doesn't complete, UMS shows **Single sign-on did not finish** 
 <Info>
   SSO is set up by your organisation's administrator. Your identity provider's own policies, including its multi-factor authentication, apply when you sign in through it.
 </Info>
+
+### Signing in with Claude
+
+Click **Continue with Claude** on the sign-in page, or connect Utilified from inside Claude, to use your Claude account instead of a password.
+
+- **You already have a UMS account with the same email:** UMS links the two and signs you in. If Claude hasn't confirmed your email, the page shows **Link your Claude account**: sign in to UMS once and the link is made. If you use 2FA, UMS still asks for your code.
+- **You're new to UMS:** with an eligible work email, the page shows **Start your free trial**. Enter your **Organisation name**, accept the terms and your trial starts. With a personal address such as Gmail, the page shows **We're reviewing your request**, and Utilified emails you within one business day.
+- **Your organisation uses SSO:** UMS takes you to your organisation's identity provider.
+
+UMS emails you when a Claude account is linked. If it wasn't you, reset your password: that removes the link. To see or remove the link yourself, go to [**Security**](/settings/personal#sign-in-with-claude).
 
 ## Two-factor authentication (2FA)
 
@@ -134,4 +144,5 @@ To change a password you know, open **Security** and click **Change password**.
 | Forgotten password | Click **Forgot password?** on the sign-in page |
 | 2FA code not working | Check your device's clock is correct, then wait for the next code |
 | Lost authenticator device | Sign in with a **Backup code**, then set up 2FA on your new device |
+| **Sign in with Claude did not finish** | Return to the sign-in page and click **Continue with Claude** again, or sign in with your email |
 | SSO not working | Ask your IT administrator to check your account is set up for UMS |
