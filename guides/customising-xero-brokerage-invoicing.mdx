@@ -1,7 +1,7 @@
 ---
 title: "Customising Xero brokerage invoicing"
 description: "Connect Xero to UMS, map brokerage data to invoice fields, and customise line descriptions for your organisation or a single invoice."
-ums_routes: ["/brokerage/invoices", "/brokerage/invoices/new", "/brokerage/settings"]
+ums_routes: ["/settings", "/brokerage/invoices", "/brokerage/invoices/new", "/brokerage/settings"]
 ---
 
 Once Xero is connected, you can raise brokerage invoices straight from unbilled revenue in UMS. Every invoice UMS creates is pushed to Xero as a **draft** — nothing is approved or sent automatically.
@@ -30,7 +30,7 @@ There are three places, and they work together:
 
 <Steps>
   <Step title="Open the Integrations section">
-    Go to **Settings → Integrations**. You'll see a **Xero** section with a connection status badge. Xero is the accounting connection available today. If you use another system, click **Tell us** under **Need another accounting system?** (shown when Contact Utilified is available).
+    Go to **Settings → Integrations**. If your plan includes brokerage, or Xero is already connected, you'll see a **Xero** section with a connection status badge. Xero is the accounting connection available today. If you use another system, click **Tell us** under **Need another accounting system?** (**Need an accounting system?** if your plan doesn't include brokerage). It's shown when Contact Utilified is available.
   </Step>
   <Step title="Authorise UMS in Xero">
     Click **Connect Xero**. You're sent to Xero to sign in and choose the organisation to connect. UMS requests access to invoices, contacts, and read-only access to your Xero settings.
@@ -46,7 +46,7 @@ There are three places, and they work together:
 
 To disconnect, click **Disconnect** on the **Xero** section and confirm with **Disconnect Xero**. UMS stops creating draft brokerage invoices in Xero until you connect it again.
 
-Brokerage invoices go to your only connected accounting system automatically. To choose one, set **Accounting connection** in **Brokerage settings** (**Settings** in the Brokerage header).
+Brokerage invoices go to your only connected accounting system automatically. To choose one, set **Accounting connection** in **Brokerage settings** (**More** → **Settings** in the Brokerage header).
 
 ## Setting your organisation-wide mapping
 
@@ -162,7 +162,7 @@ Click **Save mapping** to apply. The mapping applies to all future raises; invoi
 
 ## Overriding a single raise
 
-Start a raise with **Raise invoice** on **Brokerage** › **Invoices & RCTIs** (the same labelled action is on the hub's other tabs). It opens the **Raise invoice from unbilled revenue** wizard at `/brokerage/invoices/new`. Starting from a committed run's **Raise invoice** skips the first step, because the run already fixes the lines.
+Start a raise with **Raise invoice** on **Brokerage** › **Invoices & RCTIs** (on the hub's other tabs, it's in the **More** menu). It opens the **Raise invoice from unbilled revenue** wizard at `/brokerage/invoices/new`. Starting from **Raise invoice** on a committed run's page skips the first step, because the run already fixes the lines. **Raise invoice** in the **Runs** tab's row menu doesn't open the wizard, so you can't override anything there.
 
 <Steps>
   <Step title="Select suppliers">

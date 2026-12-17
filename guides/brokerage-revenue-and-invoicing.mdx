@@ -20,7 +20,7 @@ ums_routes:
 This guide follows brokerage revenue from calculation to a paid invoice, and covers what to do when a figure is wrong or a supplier disputes an invoice. Everything here lives under **Billing** → **Brokerage**.
 
 <Info>
-  The Brokerage hub has six tabs: **Overview**, **Contracts**, **Revenue**, **Runs**, **Invoices & RCTIs** and **Analytics**. The header actions, such as **New run**, **Raise invoice**, **Import** and **Settings**, are available from every tab, each with its label.
+  The Brokerage hub has six tabs: **Overview**, **Contracts**, **Revenue**, **Runs**, **Invoices & RCTIs** and **Analytics**. The header actions, such as **New run**, **Raise invoice** and **Import**, are available from every tab. Actions that don't fit in the header are in the **More** menu, and **Settings** is always there.
 </Info>
 
 ## How revenue gets billed
@@ -56,7 +56,7 @@ You can see and change each supplier's method under **Invoices & RCTIs** → **S
     Approving a run raises invoices for every recipient that isn't held or paid by RCTI. On the **Approval** tab you can **Hold** a recipient to keep it out of this invoice, and **Release hold** later.
   </Step>
   <Step title="Raise the invoice">
-    If invoices weren't raised on approval, click **Raise invoice** on the committed run (or from **Invoices & RCTIs**). The **Raise invoice from unbilled revenue** wizard walks through:
+    If invoices weren't raised on approval, open the committed run and click **Raise invoice** (or start from **Invoices & RCTIs**). The **Raise invoice from unbilled revenue** wizard walks through:
 
     1. **Select suppliers** (skipped when you start from a run, or the supplier is already chosen)
     2. **Unbilled revenue** — tick the lines to bill
@@ -65,9 +65,11 @@ You can see and change each supplier's method under **Invoices & RCTIs** → **S
     5. **Preview & raise** — check the lines and totals, then click **Raise invoice — $X across N line items**
 
     The invoice is created as a draft in Xero. A negative total is raised as a credit note.
+
+    **Raise invoice** in a run's row menu on the **Runs** tab skips the wizard. It queues draft invoices for all the run's eligible lines straight away.
   </Step>
   <Step title="Send and reconcile">
-    Approve and send the invoice in Xero. Under **Invoices & RCTIs**, open **View & reconcile** on an invoice and use **Refresh from Xero** to pick up its status and payment.
+    Approve and send the invoice in Xero. Under **Invoices & RCTIs**, open **View & reconcile** on an invoice and use **Refresh from Xero** to pick up its status and payment. UMS also checks draft and authorised invoices against Xero each day while Xero is connected. If you have several hundred open, some may wait for a later day. If one was voided or deleted in Xero, UMS then releases its lines.
   </Step>
 </Steps>
 
@@ -104,11 +106,11 @@ The wizard has two steps:
   </Step>
 </Steps>
 
-On the run's page, **Overview** shows the run's totals and the **If committed** preview, **Revenue** lists its draft lines and **Records** lists the contracts it covered. From a draft you can **Commit run** (or **Submit for approval**) or **Discard** it. Each asks you to confirm: **Commit this run?** with **Commit run**, or **Discard this run?** with **Discard run**. **Retry calculation** starts a new draft over the same contracts and dates; a draft, waiting or failed original is discarded, and a committed one stays. To analyse revenue outside UMS, use **Export CSV** on the **Revenue** tab.
+On the run's page, **Overview** shows the run's totals and the **If committed** preview, **Revenue** lists its draft lines and **Records** lists the contracts it covered. From a draft you can **Commit run** (or **Submit for approval**) or **Discard** it (in the **More** menu). Each asks you to confirm: **Commit this run?** with **Commit run**, or **Discard this run?** with **Discard run**. **Retry calculation** starts a new draft over the same contracts and dates; a draft, waiting or failed original is discarded, and a committed one stays. To analyse revenue outside UMS, use **Export CSV** on the **Revenue** tab.
 
 ### Approvals
 
-Approval rules live in **Brokerage settings**: click **Settings** in the Brokerage header. In the **Approval** section:
+Approval rules live in **Brokerage settings**: in the Brokerage header, open **More** and click **Settings**. In the **Approval** section:
 
 - Scheduled runs (**Scheduled runs** section) always wait for approval. Manual and backfill runs wait only when **Manual Runs Require Approval** is on.
 - **Approvers** can approve a run. Leave it empty to let anyone with brokerage edit access approve.
@@ -146,9 +148,11 @@ When a supplier sends you a statement of what it is paying (a recipient-created 
     If a row overlaps revenue that's already billed, tick **Adjustment** (or **Mark N overlap(s) as adjustments**) to record it as the supplier's difference instead.
 
     After you tick **Exclude** or **Adjustment**, click **Re-check N changes** before you import.
+
+    Click **Import N rows** to import the statement. If some rows have errors, the button says how many it will skip.
   </Step>
   <Step title="Accept">
-    Click **Open RCTI**. The RCTI opens with the **Accept RCTI** dialog already showing:
+    When the import finishes, click **Open RCTI**. The RCTI opens with the **Accept RCTI** dialog already showing:
 
     - **Raise invoice in Xero** starts on or off from the supplier's **Raise RCTI invoice in Xero** setting under **Supplier billing**. With it on, the whole statement is billed to that supplier on one invoice, whatever each contract's recipient. Rows that need review or are held are listed and left off unless you clear them (see [Rows that need review or are held](#rows-that-need-review-or-are-held)).
     - Every line of that invoice uses the supplier's **RCTI account code** from **Supplier billing**, if one is set. Leave it blank to use your saved invoice field mapping. A supplier with no setting of its own uses its parent supplier's.
@@ -168,7 +172,14 @@ When a supplier sends you a statement of what it is paying (a recipient-created 
 Some revenue rows wait for a person before they're billed. A row is flagged **Needs review** when:
 
 - **It's an evergreen match on a retail agreement.** No agreement covers the row's NMI and period, so the row is matched to the last agreement that expired. This only happens when you turn on **Match to last agreement when no current agreement exists** at import, which needs a supplier selected. With it off, such rows show an error instead. The preview says "Evergreen: matched to the last expired agreement". Check the customer is still on that contract before you bill it.
-- **It was released and overlaps other revenue.** When a voided or released invoice returns a row to unbilled, but a later run has already added revenue for the same period, the released row is flagged so you can choose which copy to bill.
+- **It was released and overlaps other revenue.** When a voided or released invoice returns a row to unbilled, but a later run has already added revenue for the same period, the released row is flagged so the period isn't billed twice.
+- **A run couldn't work out the revenue.** The line's **Notes** say why:
+  - It's a zero-value placeholder from **Raise missing revenue**, because usage or invoice data is missing.
+  - The rate multiplies more than one unit, and one of them has no quantity.
+  - The invoice's usage isn't split by register, so UMS can't tell how much belongs to the rate.
+  - The line is a percentage of tariff-calculated charges, and the usage behind them needs review.
+
+Released rows that overlap, and lines a run flagged, are also marked as not actual: **Based on actual data** is off. Clearing **Needs review** alone doesn't make them billable, and you can't change **Based on actual data** on a committed calculated line. For a line a run flagged, fix the cause, then rerun the period. For a released row that overlaps, bill the newer line and delete the released one, unless it's on an RCTI. If the newer line's amount is wrong, correct it with **Adjust or override**.
 
 Evergreen matches on **metering** agreements aren't flagged: metering providers keep paying after the agreement's term ends, so that's expected. The preview says "Evergreen: paid past the metering agreement's end" and the row bills normally.
 
@@ -178,7 +189,7 @@ When you accept an RCTI with **Raise invoice in Xero** on, or raise its invoice 
 
 - A row that only needs review has a **Clear review flag and include** checkbox. An evergreen row also names the agreement it matched and when that ended.
 - **Held** rows can't be cleared here. Release the hold on the run first.
-- **Review in the revenue detail before billing** rows can't be cleared here either. Open the row and clear the flag there.
+- **Review in the revenue detail before billing** rows can't be cleared here either. They're also marked as not actual, so clearing **Needs review** on the line isn't enough to bill them.
 
 To keep the whole statement on one Xero invoice:
 
@@ -193,7 +204,7 @@ To keep the whole statement on one Xero invoice:
 
 If a row shouldn't be billed, leave it unticked and correct or remove it instead (see [Correcting revenue](#correcting-revenue)).
 
-You can also clear a flag before you accept. Open the RCTI's **Rows** tab, or the **Revenue** tab, and show the **Needs review** column from the column menu (it's hidden by default). Open each flagged row, click **Edit** in **Brokerage revenue details**, untick **Needs review** and save.
+If a row only needs review, you can also clear its flag before you accept. Open the RCTI's **Rows** tab, or the **Revenue** tab, and show the **Needs review** column from the column menu (it's hidden by default). Open each flagged row, click **Edit** in **Brokerage revenue details**, untick **Needs review** and save.
 
 <Warning>
   If you've already accepted the RCTI and raised its invoice, clearing a row doesn't add it to that invoice. Click **Raise invoice in Xero** on the RCTI, tick the rows to include and click **Clear flags and raise** (or **Raise invoice** if they're already cleared). This creates a **second** Xero invoice for the same statement.
@@ -211,7 +222,7 @@ Calculated revenue is read-only once a run is committed, so the original figure 
 | Cancel a line (already paid, duplicate) | **Adjust or override** → **Corrected total** of `0` | The line nets to zero and won't be billed again. |
 | Add or remove a set amount | **Adjust or override** → **Difference** | Negative reduces, positive adds. |
 | Put a line on the right contract | **Move to another opportunity ID** (enter the **New opportunity ID**) | The amount, and any invoice or payment, stay as they are. |
-| Remove a line that shouldn't exist | **Delete**, then **Delete record** to confirm | Only lines not on a live invoice or RCTI. |
+| Remove a line that shouldn't exist | **More** → **Delete**, then **Delete record** to confirm | Only lines not on a live invoice or RCTI. |
 
 <Warning>
   If you move a line but the old opportunity ID still covers that NMI for the period, UMS asks you to confirm. End or remove the NMI on the old opportunity ID's agreement afterwards, or a later run will bill the period there again.
@@ -232,6 +243,21 @@ A run that doesn't go through approval has no **Approval** tab. After you commit
 
 The **Revenue** tab's **Coverage** view shows each connection by month as **Billed**, **Calculated**, **RCTI**, **Gap** or **Excluded**, with the reason for each gap: not installed, no invoice, no meter data, missing tariff rate, account inactive, or not yet run. Fix the cause, then rerun.
 
+With brokerage edit access, you can give a gap an owner and a date to chase it:
+
+<Steps>
+  <Step title="Open the gap">
+    In the **Coverage** view, click the gap's cell and choose **Assign follow-up**.
+  </Step>
+  <Step title="Choose who and when">
+    In the **Gap follow-up** dialog, set the **Owner** and **Follow-up date**, then click **Save follow-up**. The owner must be an active user in your organisation who can see the contract and the connection. Portal users can't be owners.
+  </Step>
+</Steps>
+
+The cell then adds "assigned" to its reason, for example **No invoice · assigned**. Hover over it to see the owner and date. To change them, click the cell and choose **Edit follow-up**.
+
+A **Not installed** gap means no install date is recorded, and metering revenue starts at install. Click the cell and choose **Record install date**, then enter the date in the **In service** field of the agreement connection.
+
 ## When a supplier disputes an invoice
 
 <Steps>
@@ -249,7 +275,7 @@ The **Revenue** tab's **Coverage** view shows each connection by month as **Bill
 </Steps>
 
 <Warning>
-  Void invoices from UMS, not by deleting them in Xero. Voiding in UMS releases the lines so they can be raised again.
+  Void invoices from UMS, not by voiding or deleting them in Xero. Voiding in UMS releases the lines straight away so they can be raised again. After a change in Xero, the lines stay billed until UMS next checks the invoice, either in the daily check or when you click **Refresh from Xero**.
 </Warning>
 
 ## Troubleshooting
@@ -261,11 +287,12 @@ The **Revenue** tab's **Coverage** view shows each connection by month as **Bill
 | "No contract with … covers … on … – …" (RCTI preview) | No contract with that supplier covers the NMI and period | Check the contract's agreement includes the NMI for those dates, or that it's under the right supplier. |
 | "Overlaps existing revenue … for this connection" (revenue import) | The period is already covered | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row. |
 | "… is already invoiced for this connection", "… is already on a statement …" or "… only partly overlaps …" (RCTI preview) | The row clashes with billed, statement or calculated revenue | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row, or correct the file and upload it again. |
-| "N rows need review or are held …, so the Xero invoice leaves them off. Where a row below offers "Clear review flag and include", tick it to bill the row now. Rows left off can be billed later with Raise invoice in Xero." (accepting or raising an RCTI) | Some rows are flagged **Needs review** or held | Tick **Clear review flag and include** on the rows in the dialog, and release any hold on the run. See [Rows that need review or are held](#rows-that-need-review-or-are-held). |
+| "N rows need review or are held …, so the Xero invoice leaves them off. Where a row below offers "Clear review flag and include", tick it to bill the row now. Rows left off can be billed later with Raise invoice in Xero." (accepting or raising an RCTI) | Some rows are flagged **Needs review** or held | Tick **Clear review flag and include** on the rows that offer it, and release any hold on the run. See [Rows that need review or are held](#rows-that-need-review-or-are-held). |
 | "… is not a date (DD/MM/YYYY or YYYY-MM-DD)" (RCTI or revenue import) | A date cell isn't in an accepted format, or isn't a real date | Use `YYYY-MM-DD`, `DD/MM/YYYY` or `DD/MM/YY`. |
-| "RCTI … from this supplier is already uploaded" | That RCTI number exists for the supplier | Delete the earlier RCTI (if not accepted) or use a different number. |
+| "RCTI … from this supplier is already uploaded" | That RCTI number exists for the supplier | Delete the earlier RCTI (if not accepted) or use a different number. UMS refuses some deletions: see [RCTI detail](/brokerage#rcti-detail). |
+| "The original Xero issuance and tenant could not be verified." (voiding, refreshing or applying a credit note) | UMS can't match the invoice to the Xero organisation that issued it, for example because Xero is disconnected or connected to a different organisation | Under **Settings → Integrations**, check that Xero is connected to the organisation that issued the invoice, and reconnect it if not. If the message stays, contact Utilified. |
 | A line can't be edited | Draft and committed calculated revenue is read-only, and lines on a live invoice or RCTI are locked | Correct a committed line with **Adjust or override**. |
-| A line can't be moved | It's draft revenue, an adjustment line or on any RCTI; it's invoiced and the new opportunity ID bills a different party; or the new opportunity ID doesn't cover the NMI for the period or already has revenue for it | Move the line an adjustment corrects instead. Otherwise fix the cause: for an RCTI that isn't accepted, delete it, move the line and upload it again. |
+| A line can't be moved | It's draft revenue, an adjustment line or on any RCTI; it's invoiced and the new opportunity ID bills a different party; or the new opportunity ID doesn't cover the NMI for the period or already has revenue for it | Move the line an adjustment corrects instead. Otherwise fix the cause: for an RCTI that isn't accepted, delete it, move the line and upload it again. UMS refuses some deletions: see [RCTI detail](/brokerage#rcti-detail). |
 | A supplier appears twice in **Select suppliers** (e.g. a parent and its retail entity) | Supplier family | Choose the parent: it covers contracts under every entity in the family. |
 
 ## Related
