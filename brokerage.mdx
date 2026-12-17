@@ -45,7 +45,7 @@ The **Month end** panel lists what needs doing. Each item links to the view that
 - **Open gaps (last 3 months)**, with the value at risk
 - **Contracts ready to close**
 
-The tiles above it show **Billed this month** (recurring and once-off), **Forecast this month**, **Contracted balance** and **Outstanding receivables**, plus **Portal plans via brokerage** when there is data for it. Below are the **Billed and forecast** chart (which also plots the contracted balance), **Renewals in the next 6 months** and **Suppliers** (billed over 12 months, unbilled, outstanding and RCTI variance per supplier).
+The tiles above it show **Billed this month** (recurring and once-off), **Forecast this month**, **Contracted balance** and **Outstanding receivables**, plus **Portal plans via brokerage** when there is data for it. Receivables count only invoices in your organisation's currency that UMS can match to the connected Xero organisation, with a balance checked in the last 48 hours. Below are the **Billed and forecast** chart (which also plots the contracted balance), **Renewals in the next 6 months** and **Suppliers** (billed over 12 months, unbilled, outstanding and RCTI variance per supplier).
 
 ### Contracts
 
@@ -58,13 +58,13 @@ The tiles above it show **Billed this month** (recurring and once-off), **Foreca
 | --- | --- |
 | **Agreement** | The agreement the contract earns commission on |
 | **External ID** | The contract's opportunity ID |
-| **Lifecycle** | Pending, Active, Ended, Closed or Merged, with a chip for each problem: **Overlaps**, **Missing rate**, **Past end** (uninvoiced revenue after the end date), **No revenue** (none after 90 days) or **Ready to close**. Hover for the reasons. |
+| **Lifecycle** | Pending, Active, Ended, Closed or Merged, with a chip for each problem: **Overlaps**, **Missing rate**, **Past end** (uninvoiced revenue after the end date) or **No revenue** (none after 90 days). Hover for the reasons. |
 | **Start** / **End** | The contract's dates |
 | **Supplier** / **Account** | The agreement's supplier and account |
 | **Rate type** / **Rate** | How commission is calculated |
 | **Expected revenue** | The value you expect from the contract |
 
-The review views explain themselves in a banner. **Ready to close** lists ended contracts whose revenue is all invoiced, with a **Close** button on each row. **Missing tariff** lists contracts with no rate basis, which can't earn revenue until you add one, and adds **Rate type** and **Agreement type** filters. **Overlapping** lists open records that share an agreement and some dates.
+The review views explain themselves in a banner. **Ready to close** lists ended contracts that are fully settled: every billable period on every connection on the agreement has been invoiced or paid by RCTI (for a once-off fee, the fee itself), and no actual revenue is left unbilled. Lines marked as not actual don't keep a contract off the list, so check for any that need review before you close it. To close one, open the contract, go to its **Settings** tab and change **Status** to **Closed** under **Brokerage details**. **Missing tariff** lists contracts with no rate basis, which can't earn revenue until you add one, and adds **Rate type** and **Agreement type** filters. **Overlapping** lists open records that share an agreement and some dates.
 
 An agreement can have only one open record (not Closed or Merged) for any date, though records can follow each other in time. UMS refuses a save that would create an overlap.
 
@@ -72,33 +72,38 @@ An agreement can have only one open record (not Closed or Merged) for any date, 
 
 - **Lines**: one row per revenue line, with **Agreement**, **Connection**, **Rate**, **Start**, **End**, **Quantity**, **Revenue**, **Invoice ID**, **Status** and **Source**. Select rows to **Set invoice ID**, **Mark invoiced**, **Unmark invoiced**, **Mark actual**, **Unmark actual**, **Dismiss adjustments** or **Delete**. Calculated and draft lines are read-only. **Dismiss adjustments** applies only to unbilled adjustments that a committed run proposed. It needs brokerage admin access, and an approver if the run required approval.
 - **Grouped**: revenue grouped by external invoice ID, with total, actual and invoiced amounts and counts per invoice.
-- **Coverage**: each connection by month, filtered by **From**, **To**, **Supplier**, **Status** and **Reason**. Click a cell to open its **Revenue lines**, **Invoices** or **Meter reads**. When new data has landed for billed periods, **Rerun N backfilled periods** appears.
+- **Coverage**: each connection by month, filtered by **From**, **To**, **Supplier**, **Status** and **Reason**. Click a cell to open its **Revenue lines**, **Invoices** or **Meter reads**. On a gap you can also **Assign follow-up** to give it an owner and a date, or **Record install date** if it's not installed. See [Gaps](/guides/brokerage-revenue-and-invoicing#gaps). When new data has landed for billed periods, **Rerun N backfilled periods** appears.
 
 Open a line to correct it with **Adjust or override** or **Move to another opportunity ID**. See [Correcting revenue](/guides/brokerage-revenue-and-invoicing#correcting-revenue).
 
 ### Runs
 
-Columns include **State**, **Trigger**, **From**, **To**, **Started**, **Ended** and **Invoice status**. A finished Committed or Invoiced run has **Raise invoice** in its row menu. Users limited to assigned accounts don't see it.
+Columns include **State**, **Trigger**, **From**, **To**, **Started**, **Ended** and **Invoice status**. A finished Committed or Invoiced run has **Raise invoice** in its row menu. This queues draft invoices for the run's eligible lines straight away, with no wizard or preview. To check the lines first, open a committed run and click **Raise invoice** there. Users limited to assigned accounts don't see the row action.
 
 ### Invoices & RCTIs
 
 - **Invoices**: columns **Invoice number**, **Type** (Invoice or Credit note), **Provider**, **Recipient**, **Status**, **Errors**, **External status**, **Subtotal**, **Tax**, **Total** and **Created**. The row menu has **View & reconcile** and, for a draft or authorised invoice, **Void invoice** (**Void credit note** for a credit note). UMS asks you to confirm in a **Void invoice?** dialog (**Void credit note?** for a credit note), then confirms with **Invoice voided** or **Credit note voided**.
 - **RCTIs**: **Supplier**, **RCTI number**, **Date**, **From**, **To**, **State**, **Rows**, **Paid**, **Expected**, **Variance** and **Variances**. Click a row to open the RCTI.
-- **Service fees**: portal service fees, filtered by **Month**, **Account** and **Status**. **Export CSV** downloads them. Organisation admins can also click **Generate** to create the month's fees, and select fees to **Raise in Xero** (one draft invoice per account) or **Void** one.
+- **Service fees**: portal service fees, filtered by **Month**, **Account** and **Status**. **Export CSV** downloads them. Organisation admins can also click **Generate** to create the month's fees, and select fees to **Raise in Xero** (one draft invoice per account) or **Void** one. **Invoice balance** is the balance of the whole Xero invoice, shared across its fees, so don't add the rows together. It shows **Awaiting refresh** when UMS has no balance checked in the last 48 hours, and a dash when there's no verified Xero invoice. UMS stops checking an invoice once it's paid, so its fees can go back to **Awaiting refresh**.
 - **Supplier billing**: whether each supplier pays by **Invoice from Utilified** or **RCTI**, whether to **Raise RCTI invoice in Xero**, and the **RCTI account code** for invoices raised from its RCTIs. Use **Add supplier** to set one.
 
 **View & reconcile** opens the invoice's revenue rows, with **Refresh from Xero**, **Release selected** and **Download extract** (the lines in a supplier's invoice template). A draft invoice also offers **Preview amendment**, which only previews replacement lines and changes nothing. An authorised credit note offers **Apply to open invoices**, which offsets it against the recipient's open invoices. A Pending or Error invoice can't be voided: click **Force release** and enter a **Reason** to free its rows without contacting Xero.
 
+For an invoice raised in Xero, **View & reconcile** also shows how much is due, paid and credited, the date UMS last checked, and an **Open invoice in Xero** link. A credit note shows its remaining credit and the date last checked, with no link. Two warnings can appear:
+
+- **Balance incomplete or older than 48 hours**: click **Refresh from Xero** before you act on the figures.
+- **Xero balance unavailable**: UMS can't match the invoice to the Xero organisation that issued it. See [Troubleshooting](/guides/brokerage-revenue-and-invoicing#troubleshooting).
+
 ### Analytics
 
-- Value at risk: **Ending within 3 months**, **Ending within 6 months** and **Ending within 12 months** (annualised commission), **Coverage gaps**, **Unbilled**, **Overdue receivables** and **RCTI short-payments**. Each tile links to the matching list.
+- Value at risk: **Ending within 3 months**, **Ending within 6 months** and **Ending within 12 months** (annualised commission), **Coverage gaps**, **Unbilled**, **Overdue receivables** and **RCTI short-payments**. Each tile links to the matching list. **Overdue receivables** uses the same rule as **Outstanding receivables** on **Overview**.
 - **Growth**: earned commission for the last 24 months and the forecast for the next 24. Switch between **Contracted only** and **Assume retention**.
 - **Revenue by source**: monthly **Brokerage**, **Portal plans via brokerage** and **Service fees** revenue over the last 12 months.
 - Performance: **Retention (12 months)**, **New contracts (12 months)**, **New contracted value per month**, **Net growth per month**, **Top customers**, **Top suppliers**, **Commission by contract**, **Contracted balance movement** and **Forecast vs actual**.
 
 ## Header actions
 
-Every tab carries the same actions, and they show their labels; only the documentation link is an icon. The current tab's main action is the primary button.
+Every tab carries the same actions, apart from the two marked below. The current tab's main action is the primary button. Actions that don't fit in the header are in the **More** menu, and **Settings** is always there.
 
 | Action | Primary on | What it does |
 | --- | --- | --- |
@@ -124,7 +129,7 @@ A run's page shows its calculation status (**Raised**, **In progress**, **Comple
 
 | Run state | Actions |
 | --- | --- |
-| **Draft** | **Commit run**, or **Submit for approval** when the run needs approval; **Discard** |
+| **Draft** | **Commit run**, or **Submit for approval** when the run needs approval; **Discard** (in the **More** menu) |
 | **Awaiting approval** | **Approve** (approvers); **Reject** (approvers, or whoever started or submitted the run) |
 | **Committed** | **Raise invoice** |
 | **Invoiced** | **View invoices** |
@@ -139,10 +144,10 @@ Open an RCTI from **Invoices & RCTIs** › **RCTIs**. Its tabs are **Overview** 
 
 | RCTI state | Actions |
 | --- | --- |
-| **Uploaded** | **Accept**, **Delete** |
+| **Uploaded** | **Accept**; **Delete** (in the **More** menu) |
 | **Accepted** | **Raise invoice in Xero**, if the RCTI was accepted without an external invoice number |
 
-**Delete** asks **Delete this RCTI?**; click **Delete RCTI** to go ahead. Deleting an RCTI returns its rows to the calculated figures and removes rows it added.
+**Delete** asks **Delete this RCTI?**; click **Delete RCTI** to go ahead. Deleting an RCTI returns its rows to the calculated figures and removes rows it added. UMS refuses if a supplier file split one of the RCTI's rows out of a longer calculated period, because it can't put the calculated revenue back. Keep the RCTI and record any correction as an adjustment on a later statement.
 
 ## Import
 
@@ -170,6 +175,7 @@ Scheduled runs always wait for approval. Manual and backfill runs wait only when
 | Run state | Draft, Awaiting approval, Committed, Invoiced, Discarded, Failed |
 | Invoice | Pending, Draft, Authorised, Paid, Voided, Error |
 | RCTI | Uploaded, Accepted |
+| Service fee | Unbilled, Invoiced, Void |
 
 ## Related guides
 
