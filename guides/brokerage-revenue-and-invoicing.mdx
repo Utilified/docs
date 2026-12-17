@@ -179,7 +179,7 @@ Some revenue rows wait for a person before they're billed. A row is flagged **Ne
   - The invoice's usage isn't split by register, so UMS can't tell how much belongs to the rate.
   - The line is a percentage of tariff-calculated charges, and the usage behind them needs review.
 
-Released rows that overlap, and lines a run flagged, are also marked as not actual: **Based on actual data** is off. Clearing **Needs review** alone doesn't make them billable, and you can't change **Based on actual data** on a committed calculated line. For a line a run flagged, fix the cause, then rerun the period. For a released row that overlaps, bill the newer line and delete the released one, unless it's on an RCTI. If the newer line's amount is wrong, correct it with **Adjust or override**.
+Released rows that overlap, and lines a run flagged, are also marked as not actual: **Based on actual data** is off. Clearing **Needs review** alone doesn't make them billable, and you can't change **Based on actual data** on a committed calculated line. For a line a run flagged, fix the cause, then rerun the period. Open a released line and follow **current copy** to compare the two amounts. Choose **Use released copy** or **Keep current copy**, then confirm. Only the chosen line stays available for billing. Both must be unclaimed calculated lines covering exactly the same period. If the choice is unavailable, check the periods, holds, adjustments and invoice or RCTI claims before proceeding.
 
 Evergreen matches on **metering** agreements aren't flagged: metering providers keep paying after the agreement's term ends, so that's expected. The preview says "Evergreen: paid past the metering agreement's end" and the row bills normally.
 
