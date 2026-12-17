@@ -93,6 +93,21 @@ Add the server from your terminal, then run `/mcp` inside Claude Code to sign in
 claude mcp add --transport http ums https://mcp.ums.utilified.com/mcp
 ```
 
+## Workflows
+
+Choose a workflow from your assistant's MCP prompts. If your assistant doesn't show prompts, ask it to call `get_workflow` with no arguments to list the workflows your connection can use.
+
+| Workflow | When to use it |
+| --- | --- |
+| Month-end validation review | Rank failed and held validations by the amount at stake. Specify a month such as `2026-11` or use the last full calendar month. |
+| Payment run check | Find blocked, held or rejected payments before you send a run for approval. |
+| Invoice exception triage | Group outstanding exceptions by cause and review proposed resolutions. |
+| Connection onboarding review | Find overdue steps for sites, connections and supplier agreements. |
+
+For example, ask “Run the payment run check. Show me what needs attention before approval.” If you leave out the payment group, the assistant asks you to choose one.
+
+A workflow gives your assistant instructions. It uses your existing access. Review proposed changes before confirming them.
+
 ## Charts and invoice summaries
 
 In assistants that support them, some answers come with an interactive view beside the text:
