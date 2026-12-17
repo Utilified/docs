@@ -1,13 +1,13 @@
 ---
 title: "Connect Claude and other AI assistants"
-description: "Connect Claude or another AI assistant to UMS with the Utilified MCP server, and control what it may change."
+description: "Connect Claude, ChatGPT or another AI assistant to UMS with the Utilified MCP server, and control what it may change."
 ums_routes: []
 ---
 
 The Utilified MCP server gives AI assistants live access to your portfolio. Each assistant signs in as you and sees only what you can see in UMS.
 
 <Note>
-  Connecting an assistant needs a plan with API access. Starter and the [free trial](/getting-started/free-trial) don't include it. Without it, the consent screen shows *"Your plan doesn't include API and AI-client access."* and doesn't connect the assistant.
+  On the [free trial](/getting-started/free-trial), an assistant can read your data but can't change it. Making changes needs a plan with API access. Starter doesn't include AI assistants.
 </Note>
 
 ## The server URL
@@ -31,7 +31,7 @@ It gives the assistant the same access through a search tool that finds what it 
 When you sign in, a consent screen lists what the assistant is asking for. Click **Authorize** to connect it, or **Deny**.
 
 - **Reading** your data is always included.
-- **Making changes** (creating, editing and deleting records) needs write access, the `mcp:write` scope. If the assistant only has read access, every tool that changes data is refused.
+- **Making changes** (creating, editing and deleting records) needs write access, the `mcp:write` scope, and a plan with API access. If the assistant only has read access, every tool that changes data is refused.
 - **Financial changes** are off unless you turn them on. When the assistant asks for write access, the consent screen shows **Also allow financial changes (optional)**. Tick it to allow them. Leave it unticked to keep the assistant to everyday changes.
 
 If the app registered itself with Utilified, the screen also shows **Unverified third-party app**: *"This app registered itself, so Utilified has not checked who made it and its name was chosen by the app. Only continue if you started this connection yourself."* If you didn't start the connection, click **Deny**.
@@ -66,6 +66,25 @@ A connected assistant can't manage API keys, single sign-on or two-factor authen
   </Step>
 </Steps>
 
+## Add a connector in ChatGPT
+
+ChatGPT supports custom MCP servers on the web for Business, Enterprise and Edu workspaces. A workspace admin may need to add it or give you permission.
+
+<Steps>
+  <Step title="Add a custom server">
+    Open [ChatGPT Plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**.
+  </Step>
+  <Step title="Enter the details">
+    Enter a name and description. Under **Connection**, paste `https://mcp.ums.utilified.com/mcp`. Choose OAuth for authentication.
+  </Step>
+  <Step title="Create and sign in">
+    Accept the risk warning and select **Create as a plugin**. Install the plugin, then sign in with your UMS account and approve the consent screen.
+  </Step>
+  <Step title="Use it in a chat">
+    Start a new conversation, type `@` and select the plugin.
+  </Step>
+</Steps>
+
 ## Add a connector in Claude Code
 
 Add the server from your terminal, then run `/mcp` inside Claude Code to sign in:
@@ -73,6 +92,16 @@ Add the server from your terminal, then run `/mcp` inside Claude Code to sign in
 ```bash
 claude mcp add --transport http ums https://mcp.ums.utilified.com/mcp
 ```
+
+## Charts and invoice summaries
+
+In assistants that support them, some answers come with an interactive view beside the text:
+
+- **An invoice**: its charges, GST, payment status and validation result.
+- **Usage for a site or connection**: daily or interval usage, split by time of use.
+- **Load and demand for a site or connection**: the average day, peak demand by month and an hour-by-hour heatmap.
+
+The views only show data. Their buttons send a question to the chat or open UMS.
 
 ## If you connected a group URL
 
