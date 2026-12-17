@@ -120,6 +120,7 @@
         "icon": "chart-line",
         "pages": [
           "reports",
+          "council-tools",
           "dashboards",
           "esg",
           "esg-customer-data",
