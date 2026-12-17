@@ -27,7 +27,7 @@ If Utilified invoices your organisation directly, the section shows *"Your subsc
 
 On the [free trial](/getting-started/free-trial), **Current plan** shows the **Trial** status. When you reach a trial limit or try a feature the trial doesn't include, UMS opens an upgrade prompt. **Upgrade** brings you here, and **Not now** closes it. Only org admins can upgrade. Other users are asked to contact one.
 
-To upgrade, click **Change plan**, then **Subscribe** on the plan you want. Confirm in the **Switch to** dialog, which names the plan. Stripe Checkout then takes your payment details, and when payment succeeds your organisation moves to the new plan with full access.
+To upgrade, click **Change plan**, then **Subscribe** on the plan you want. If you don’t have a subscription, review your plan and enter payment details in Stripe Checkout. When payment succeeds, your organisation moves to the new plan with full access.
 
 ### When the trial ends
 
@@ -65,7 +65,7 @@ If your email already has a UMS account, we email you a sign-in link instead. Si
 
 ## Choose or change a plan
 
-Each plan card shows the plan's name, price, features and limits. Your current plan shows **Current plan**.
+Each plan card shows the plan's name, price, features and limits. If you subscribe, your current plan shows **Current plan**.
 
 <Steps>
   <Step title="Open the plan picker">
@@ -74,17 +74,16 @@ Each plan card shows the plan's name, price, features and limits. Your current p
   <Step title="Pick a plan">
     Click **Subscribe** on the plan you want.
   </Step>
-  <Step title="Confirm the switch">
-    A confirmation such as **Switch to Business?** shows the plan's monthly price. Click **Switch to Business** (the plan's name) to continue. This applies on the free trial too.
-  </Step>
-  <Step title="Complete the change">
-    - If you don't have an active subscription, such as on the free trial, you go to Stripe Checkout to enter payment details. When payment succeeds, Stripe returns you to **Plan & billing** and the new plan is active.
-    - Existing subscribers change plan in place on their current subscription. The change takes effect today, with the difference prorated on your next invoice. During a commitment term, an upgrade also restarts the 12-month commitment. The page then shows the new plan.
+  <Step title="Review and confirm">
+    - If you don’t have a subscription, Stripe Checkout collects your payment details. After payment, Stripe returns you to **Plan & billing**.
+    - If you already subscribe, review the monthly price in the confirmation dialog, then click **Switch to** followed by the plan name. The change takes effect today. Your next invoice includes the prorated difference. Upgrading during a commitment term restarts the 12-month commitment.
+
+    If UMS can’t confirm your subscription status, it asks you to confirm before continuing. Stripe may still ask you to complete checkout.
   </Step>
 </Steps>
 
 <Tip>
-  A plan change is prorated, so you pay only the difference for the rest of the current billing period.
+When you switch an existing subscription, you pay only the difference for the rest of the current billing period.
 </Tip>
 
 ### Request-only plans
@@ -111,12 +110,12 @@ When the term ends, it renews automatically for another 12 months. You can't can
 | Subscription active or in trial | Full access, no banner. |
 | Free trial running | Full access within the trial limits, with the trial banner. |
 | Free trial ended | Read-only access, with the trial-ended banner. |
-| A payment failed and is being retried | Full access, plus a warning banner on every page with an **Update billing** button. |
+| A payment failed and is being retried | Full access. A warning banner offers **Update billing** to org admins and asks other users to contact an administrator. |
 | The subscription has lapsed | The **Subscription action required** screen replaces the app. |
 
 ### Payment warning banner
 
-When a payment fails and is still being retried, a banner reads *"We couldn't process your latest payment. Update your billing details to avoid interruption."* For org admins, **Update billing** opens **Plan & billing**. You can dismiss the banner in that browser tab, but it comes back in new tabs until the payment is resolved.
+While Stripe retries a payment, org admins can click **Update billing** in the warning banner to open **Plan & billing**. If you’re not an org admin, ask one to update the payment details.
 
 ### Subscription action required
 
