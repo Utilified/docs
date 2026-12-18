@@ -13,6 +13,7 @@ These [Settings](/settings) sections affect everyone in your organisation. Open 
 | [**Plan & billing**](#billing) | Organisation | Org admins |
 | [**Integrations**](#integrations) | Access & integrations | Org admins |
 | [**Invoice autopilot**](#invoice-autopilot) | Operations | Org admins |
+| [**Validation**](#validation) | Operations | Org admins |
 | [**Alert routing**](#alert-routing) | Operations | Everyone |
 
 For the customer portal and single sign-on, see [Portal & custom domain](/settings/portal-domain) and [Portal theme and single sign-on](/settings/white-label).
@@ -84,7 +85,7 @@ Connect **Zoho Desk** or **Zendesk** to let your team create external tickets fr
 
 ## Invoice autopilot
 
-**Invoice autopilot** sets how much of invoice processing runs on its own, from intake through validation. Turn on **Enable auto-pilot** to let high-confidence invoices flow through automatically. Low-confidence items still surface in your Inbox for review. With it off, items move through the Inbox and Invoices pages by hand.
+**Invoice autopilot** controls inbox processing and invoice creation. Turn on **Enable auto-pilot** to let high-confidence invoices flow through automatically. Low-confidence items still surface in your Inbox for review. With it off, items move through the Inbox and Invoices pages by hand.
 
 Once items have flowed through, the section shows **Auto-processed**, **Manual overrides** and **Automation rate**.
 
@@ -98,6 +99,10 @@ These settings can be changed only while **Enable auto-pilot** is on.
 | **Auto-create invoices from high-confidence OCR** | Creates invoices automatically when OCR confidence clears the threshold. |
 | **Auto-archive email types** | Emails of the types you tick are archived without entering the inbox queue: **Overdue notice**, **General notice**, **Supply disruption**, **Rate change notice**, **Payment receipt**, **Payment remittance** or **Other**. |
 
+## Validation
+
+Open **Settings → Validation** to manage automatic checks, tariff derivation, email notifications and [tolerances](/validation). You can also follow **Validation settings** from **Invoice autopilot**.
+
 ### Validation stage
 
 | Setting | What it does |
@@ -110,7 +115,16 @@ These settings can be changed only while **Enable auto-pilot** is on.
 | **Use AI for tariff derivation** | Lets the model interpret rate structures the parser can't. Available only when **Derive tariffs from invoices** is on. |
 | **Require AI PASS recommendation** | The AI must also recommend PASS before an invoice passes automatically. |
 
-The validation settings, apart from **Smart validation namespaces**, need **Enable auto-pilot** and **Auto-run validation after invoice creation** on. Changes are held until you click **Save changes**. **Discard changes** goes back to the saved configuration.
+Turn on **Enable auto-pilot** in **Invoice autopilot** to use automatic validation. You can set namespaces and email notifications independently. Changes are held until you click **Save changes**. **Discard changes** goes back to the saved configuration.
+
+### Email notifications
+
+Both options start off. Set one or both and select **Save changes**.
+
+- Enter a dollar amount to receive email when a failed invoice’s absolute error variance exceeds it. With a $50 threshold, a $60 undercharge or overcharge qualifies. A $50 difference does not. Clear the amount to turn these emails off.
+- Select **Weekly summary** to receive a count of invoices still awaiting review for each account with outstanding errors. The summary runs on Monday at 7 am in your organisation’s time zone.
+
+Select **Manage alert recipients** and create a separate [alert routing](#alert-routing) rule for each event you want to receive. Use `validation.errors_found` for individual invoices and `validation.weekly_digest` for summaries. Only contacts on the affected account can receive its emails.
 
 ## Alert routing
 
