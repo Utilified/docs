@@ -50,7 +50,7 @@ Open a group to see its tabs:
 | **Overview** | The group's eligible invoices and the generate flow           |
 | **Invoices** | Invoices already batched on this group's payment files. Invoices the group is eligible to pay show on **Coverage** until a file batches them |
 | **Files**    | Payment files generated from this group                       |
-| **Coverage** | Every unpaid invoice on this group's account, including invoices issued outside the current run window, with **Eligible**, **Batched**, **Blocked**, **Excluded** and **Paid** counts. Click any count except **Paid** to filter the list |
+| **Coverage** | Every unpaid invoice on this group's account, including invoices issued outside the current run window, with **Eligible**, **Batched**, **Blocked**, **Excluded** and **Paid** counts. Select any count except **Paid** to filter the list. Select it again to clear it. Under **Quick filters**, select **Needs attention** to see unresolved exceptions within that selection. The counts cover the whole account |
 | **Settings** | Group configuration, including code assignments               |
 
 <Warning>
@@ -74,6 +74,10 @@ You can generate a file from a group or from the **Files** tab.
 ## Payment file details
 
 Each payment file has four tabs: **Overview**, **Line items**, **Review** and **Activity**. The **Other files in this group** menu jumps to the group's other files.
+
+On **Line items**, open **Line filters** to combine **Overdue**, **Short paid**, **Rejected** and **Flagged**. A line must match every filter you select. Choose **Clear** to see all lines again.
+
+On **Review**, select a **Fail**, **Warn** or **Pass** count to filter by status. Select the same count again to clear it. Open **Quick filters** and choose a **Check** to narrow the results further.
 
 ### Payment file statuses
 
