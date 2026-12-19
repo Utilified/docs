@@ -53,7 +53,7 @@ Use the view switch at the top of the grid to change the list:
 | **Contribution**    | How a sub-connection rolls into its parent: **Additive submeter**, **Subtractive**, **Generation asset** or **Informational** |
 | **Sub-connections** | The number of active sub-connections                                |
 | **Status**          | Active or Inactive                                                  |
-| **Contestability**  | Whether the connection is contestable for metering: **Eligible**, **Check** (customer size unknown) or **Not contestable**. Hover the chip for the reason |
+| **Contestability**  | **Eligible** when the connection is contestable for metering: a large customer on the NEM that can appoint its own metering coordinator. Hover the chip for the reason. A blank cell means the connection isn't contestable or its customer size isn't confirmed |
 
 To keep a set of columns, sorting and filters, click **Views** › **Save current view…**, name it and click **Save**. Saved views are personal to you.
 
@@ -121,6 +121,7 @@ Click a connection's ID to open it. The header shows the connection ID and an **
 | **Connect data feed**      | Connects an external metering feed, such as an inverter API, to the connection             |
 | **New meter**              | Adds a physical meter to the connection                                                    |
 | **New retail account**     | Records the supplier's account reference so invoices match this connection                 |
+| **Compare published offers** | Opens the [published offer comparison](/tariffs#compare-published-offers) for this connection. Only shown on an electricity connection that isn't a sub-connection, if your organisation has access to published offers |
 | **Tender this**            | Opens **Ready to tender** in the Utilified tender product in a new tab, with this connection selected. Only shown when your organisation runs energy tenders as a broker |
 
 Actions show their labels, except the documentation link, which is an icon with the tooltip **View documentation**. Actions that don't fit sit under **More**.
@@ -130,7 +131,7 @@ Actions show their labels, except the documentation link, which is an icon with 
 - Consumption chart: reads over the last 12 months, with drill-down. Download the visible data as CSV from the chart. For a full export, use **Metering** › **Reads**.
 - **Billing and contract**: the active retail account and its status, the supplier, and the current energy and metering agreements. Links to **All retail accounts** and **All agreements** open the **Accounts** tab. A sub-connection doesn't show this panel.
 - **Details**: **Identifier**, **Utility**, **Namespace**, the **Annual estimate** (**Annual generation estimate** on a generation sub-connection), loss factors when set, and the parent or sub-connection count.
-- **Sites**: the sites the connection is linked to. Click **Add to site** on the panel to link another.
+- **Sites**: the sites the connection is linked to. Click **Add to site** on the panel to link another. A sub-connection doesn't show this panel.
 - **Location**: the site on a map.
 
 With site analytics enabled for your organisation and access to analytics, the tab also shows a 12-month summary band and **Contract** and **Data and billing** panels. A connection with no reads then shows **Spend and usage** from its invoices in place of the chart.
@@ -147,7 +148,7 @@ Pick a segment with the switch at the top of the tab.
 | **Data feeds**      | Metering feeds connected to this connection. See [Metering data feeds](#metering-data-feeds)                                      |
 | **Usage analytics** | How the connection uses its utility and what drives its cost                                                                     |
 
-**Usage analytics** only appears when it's enabled for your organisation and you have access to analytics. The **Data feeds** segment also shows **SolisCloud access** and **Sungrow iSolarCloud access** panels to users who can view inverter sign-ins. Adding a sign-in with **Connect SolisCloud** or **Connect Sungrow iSolarCloud** needs permission to create them.
+**Usage analytics** only appears when it's enabled for your organisation and you have access to analytics. The **Data feeds** segment also shows **SolisCloud access**, **Sungrow iSolarCloud access** and **Enphase access** panels to users who can view inverter sign-ins. Adding a sign-in with **Connect SolisCloud**, **Connect Sungrow iSolarCloud** or **Connect Enphase** needs permission to create them. An **Active** Enphase sign-in has **Connect feed** rather than **Add plant**: it opens **Connect Enphase feed**, where you enter the **System ID**.
 
 #### Metering data feeds
 
@@ -202,7 +203,7 @@ A sub-connection gets its site, retail accounts and agreements through its paren
 - The **Accounts** and **Budgets** tabs are hidden.
 - **Add to site**, **Add sub-connection** and **New retail account** are hidden.
 - **Metering** has no **Sub-connections** segment, because a sub-connection can't have its own.
-- **Overview** shows **Sub-connection of** with a link to the parent, and the **Contribution**.
+- **Overview** shows **Sub-connection of** with a link to the parent, and the **Contribution**. It has no **Billing and contract** or **Sites** panel.
 
 ## Related guides
 
