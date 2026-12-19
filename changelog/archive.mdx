@@ -5,6 +5,71 @@ description: "Full release history for earlier UMS versions, from the initial la
 
 Browse the release notes for earlier versions of UMS.
 
+<Update label="v4.94.0" description="2026-12-12">
+  ## Dashboard PDFs by email, your market's currency and site components
+
+  This release covers everything since v4.78.0.
+
+  ### Dashboards
+
+  - **Export PDF** — Download a dashboard as a PDF of every block for its period with Export PDF on the dashboard page.
+  - **Scheduled PDFs** — Email a published dashboard's PDF on a schedule, for one of its audience Accounts and a period such as last week, with Schedule.
+  - **Gauge block** — Compare a measure with its target, coloured by whether the target was met.
+  - **Comparison table** — Set each measure beside an earlier period with the change and % change, per Site or Account if you choose.
+  - **Same period last year** — Line, area and bar charts can overlay the same period last year, and viewers can switch to an intensity such as energy per tonne.
+  - **Notes block** — List the period's commentary, findings and actions, and see them printed in the PDF.
+  - **Completeness block** — See how complete readings are per Site and component, and split or filter Site metrics by component.
+  - **New measures** — Site consumption (grid import plus generation, less export) and daily usage from counter readings, with Site metrics summed, averaged or taking the last value to suit their type.
+
+  ### Currency and tax
+
+  - **Organisation country** — Organisation admins can set the country in Settings, General, so tax labels and currency default to that market.
+  - **Your market's currency** — Money across UMS shows in the market's currency (AU$, NZ$) and uses the market's own tax name instead of a fixed $ and GST.
+  - **Invoice currency from the bill** — Imported Invoices take their currency from the printed bill or their Connections instead of assuming AUD.
+  - **One currency at a time** — Spend charts and the Opportunities card show one currency at a time with a toggle, and a month with mixed-currency bills no longer drops out of the spend chart.
+
+  ### Sites
+
+  - **Components read from a meter** — Link a Site's components to the Meter they're read from in the Components panel on the Details tab, so manual readings fill in days with no interval data.
+  - **Components in uploads** — The Site data upload template has an optional Component column for bulk component readings.
+  - **Reading alerts** — A new alert tells your contacts when a saved Site reading looks wrong.
+  - **Site notes** — Site pages list the Site's notes, newest first.
+
+  ### Accounts
+
+  - **Needs attention** — The Account overview leads with the soonest Agreement expiries and Retail Account changes.
+  - **Details tab** — An Account's Settings tab is now called Details.
+  - **Email address names** — UMS suggests a short name when you generate an Account's email address.
+  - **ESG supplier data** — Switch on ESG supplier data per Account in Portal access. This appears only when ESG is enabled for your organisation.
+
+  ### Invoices and validation
+
+  - **Validation shows its working** — Findings show how the expected amount was calculated and which tolerance applied.
+  - **Upload dialog** — Invoice upload opens in a dialog that keeps the page still, gives each file a clear status and accepts long filenames.
+  - **Overlapping Registers** — Overlapping Meter Registers are flagged instead of added together.
+  - **Retailer and network fixes** — Origin's 2026 C&I collective CSV and Shell NMI reversals import, Ergon rates printed ex GST get the right GST basis, solar window charges read as consumption, and United Energy Peak network lines are no longer flagged as new charges.
+
+  ### Solar and scenarios
+
+  - **Savings from your bills** — Solar monitoring estimates savings from your bills for months without grid interval data, then prices them exactly once interval data arrives.
+  - **Solar savings inc GST** — Solar list and system pages show savings inc GST with Show ex GST, and the savings tile counts systems.
+  - **No double GST** — Scenario and DER costing no longer counts GST twice on Tariff rates stored inc GST.
+
+  ### Tariffs, reports and payments
+
+  - **Tariff wizard** — New Tariff versions default to today in your timezone, and the Tariffs tab is hidden from users without Connection access.
+  - **Accrual report columns** — The Monthly Spend Accrual Report can add cost centre, company code and other payment codes, plus custom fields and tags, as columns.
+  - **Payment file edits** — Editing a generated payment file that hasn't been rendered keeps its line amounts.
+
+  ### Other improvements
+
+  - **Steadier pages** — Pages fade in, and list, Home, Site and scenario pages no longer jump while loading.
+  - **Consistent look** — One date format everywhere, consistent status labels, KPI rows and list rows, and page titles named for their section.
+  - **Larger tables** — Tables offer 25, 50 or 100 rows a page, and pickers and detail panels load every match beyond 1,000.
+  - **Accessibility** — Screen-reader names for grid controls, tiles and tabs, and better dark-mode contrast.
+  - **Reload page** — A Reload page button appears when an update leaves a tab stuck.
+</Update>
+
 <Update label="v4.78.0" description="2026-12-05">
   ## Solar in one place, GST shown as billed and opportunities on the Account page
 
