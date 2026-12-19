@@ -6,7 +6,7 @@ ums_routes: ["/invoices/exceptions", "/invoices/gaps", "/invoices/billing-errors
 
 Exceptions are invoices UMS can't settle on its own: a missing bill, a charge that doesn't match the tariff, an invoice it can't match to an account, a suspected duplicate. Open **Invoices** in the **Operations** group of the sidebar, then the **Exceptions** tab.
 
-Two related pages sit under the Invoices hub: **Billing gaps** (missing bills by account) and **Billing errors** (disputed charges and their credits).
+Two related pages sit under the Invoices hub: **Billing gaps** (missing bills by account) and **Billing errors** (disputed charges and their credits). Both open from related links at the end of the tab row (on narrower screens, in the **Related pages** menu).
 
 ## Exceptions tab
 
@@ -28,13 +28,15 @@ The **Exceptions** strip counts open exceptions, the accounts they span and the 
 | **Reconciliation** | Correction candidates, balance mismatches, ledger divergence, gaps, standalone credits and payment receipts. |
 | **Legacy** | Reviews raised by the old review queue. |
 
-**Quick filters** also holds **Root account**, **Connection** and **Group by**, which groups the queue by **Retail account**, **Supplier**, **Client organisation**, **Age bucket** or **Billing month**. Once you group, **Sort groups by** orders the groups: **Count (high to low)**, **Count (low to high)**, **Oldest first** or **Label A → Z**. The button shows how many quick filters are set, and **Clear** resets them all.
+**Quick filters** also holds **Root account**, **Connection** and **Group by**: **No grouping** (the default), **Retail account**, **Supplier**, **Client organisation**, **Age bucket** or **Billing month**. Once you group, **Sort groups by** orders the groups: **Count (high to low)**, **Count (low to high)**, **Oldest first** or **Label A → Z**. The button shows how many quick filters are set, and **Clear** resets them all.
+
+Grouped rows show the group, a **Count** and a **Supplier mix** bar. When you group by **Supplier**, a group's **Group actions** menu offers **Chase / export…**, with **Copy chase list** (copies the supplier's missing periods to the clipboard) and **Export CSV** (opens the invoice gap report for that supplier).
 
 When you arrive from a supplier, a retail account or a billing gap, the queue is scoped to it. The scope shows under **Scoped to** in **Quick filters**: remove one there, or click **Clear**.
 
 The **Views** rail on the left holds saved views, and below them the suppliers with the most open gaps. Click a supplier to scope the queue to it.
 
-The full queue shows **Type**, **Why queued**, **Age** and **Severity** (**Info**, **Warning** or **Blocker**). While an exception is open beside the queue, the list narrows to a single **Exception** column.
+The full queue shows **Exception** (the type, and why it was queued), **Age** and **Severity** (**Info**, **Warning** or **Blocker**). While an exception is open beside the queue, the list narrows to the **Exception** column alone.
 
 ### Age and snoozed
 
@@ -48,7 +50,9 @@ When invoices have open exceptions for lines read with GST included while a GST 
 
 Click a row to open it beside the queue. The detail shows why it was queued and a layout for that type, with the resolve buttons at the bottom. The buttons depend on the type, for example **Accept**, **Dismiss**, **Merge**, **Upload invoice**, **Not expected**, **Snooze**, **Correct tariff**, **Dispute** or **Post to ledger**. **Dismiss** means the check is never raised on that invoice again.
 
-In the full queue, hover a row for quick actions: **Upload**, **Not expected**, **Snooze**, **Acknowledge** and **Dismiss**. **Not expected** asks for a reason (**Account paused**, **One-off skip** or **Manual override**). **Snooze** asks how long (**1 week**, **2 weeks**, **Next month** or a date you pick).
+A **Variance** exception's detail includes the invoice's billing errors, where you can record one, and its resolve buttons are **Accept** and **Dismiss**. Recording a billing error resolves the exception.
+
+In the full queue, hover a row for quick actions: **Upload**, **Not expected**, **Snooze**, **Acknowledge** and **Dismiss**. **Upload** and **Not expected** apply to missing-invoice (gap) exceptions. **Not expected** asks for a reason (**Account paused**, **One-off skip** or **Manual override**) and has a **Notes (optional)** field. **Snooze** asks how long (**1 week**, **2 weeks**, **Next month** or a date you pick).
 
 **Upload** opens the **Uploads** tab scoped to the gap's retail account and period. Uploading the missing invoice closes the gap.
 
@@ -56,10 +60,11 @@ Press <kbd>?</kbd>, or click **Keyboard shortcuts** in the header, to open the s
 
 ### Header actions
 
-Header actions show their labels; only the documentation link is an icon. **Detect gaps** is the primary action.
+- **Detect gaps** (the primary action): checks for missing invoices across the accounts in scope.
+- **Keyboard shortcuts** (icon): opens the shortcuts sheet.
 
-- **Detect gaps**: checks for missing invoices across the accounts in scope.
-- **Upload invoices**: opens the **Uploads** tab to upload invoices that resolve gaps.
+Related links at the end of the tab row:
+
 - **Billing gaps**: opens [Billing gaps](#billing-gaps), grouped by account.
 - **Gap report**: opens the invoice gap report.
 
@@ -73,9 +78,9 @@ New invoices without a printed number no longer raise a missing-number exception
 
 ## Billing gaps
 
-**Billing gaps** lists tracked retail accounts with missing bills. Open it from **Billing gaps** on the **Exceptions** tab. Check it before a payment run, report or validation sweep.
+**Billing gaps** lists tracked retail accounts with missing bills. Open it from the **Billing gaps** link on the **Exceptions** tab. Check it before a payment run, report or validation sweep.
 
-Tiles show **Tracked retail accounts**, **With gaps**, **Missing periods**, **Partial periods**, **Requested**, **Follow-ups due** and **Completeness, last 12 months**.
+Five tiles show **Tracked retail accounts** (captioned with how many have gaps), **Missing periods** (captioned with how many are partial), **Requested**, **Follow-ups due** and **Completeness, last 12 months**.
 
 Group rows **By account** or **By supplier**, and filter by **Client account**, **Supplier**, **Utility**, **Request state** (**Not requested**, **Requested**, **Follow-up due**, **Snoozed**) and **Missing for** (**Up to 30 days** to **Over 180 days**). Columns are **Tracked RAs**, **Complete**, **Missing**, **Partial**, **Oldest missing**, **Requested**, **Not requested**, **Follow-ups due** and **Last bill**. In **By account**, clicking an account opens its invoice completeness view. In **By supplier**, clicking a supplier switches to **By account**, filtered to the accounts that supplier bills.
 
@@ -97,7 +102,7 @@ To ask retailers for the missing bills:
 
 ## Billing errors
 
-**Billing errors** tracks confirmed invoice errors from identified to credited. Open it from the **Billing errors** button on the **Validations** tab. Click **Record billing error** to record one from a run's review panel, the **Dispute** tab of a validation run, an invoice's **Review** tab, or a **Variance** exception. The review panel and **Review** tab offer it on failed or needs-review runs only. See [Validation](/validation).
+**Billing errors** tracks confirmed invoice errors from identified to credited. Open it from the **Billing errors** link on the **Validations** tab. Click **Record billing error** to record one from a run's review panel, the **Dispute** tab of a validation run, an invoice's **Review** tab, or a **Variance** exception. The review panel and **Review** tab offer it on failed or needs-review runs only. See [Validation](/validation).
 
 | View | Shows |
 | --- | --- |
@@ -108,7 +113,7 @@ To ask retailers for the missing bills:
 
 Columns are **Invoice**, **Supplier**, **Account**, **Direction** (**Overcharge** or **Undercharge**), **Status**, **Reason**, **Identified**, **Agreed**, **Credited**, **Days open** and **Retailer ref**. Click a row to open the invoice's **Review** tab, where the error's card lives.
 
-Statuses: **Identified**, **Raised with retailer**, **Accepted, credit expected**, **Credited**, **Rejected by retailer** and **Abandoned**. Move an error along from its card with **Mark raised**, **Retailer accepted**, **Record credit**, **Retailer rejected**, **Abandon**, **Move back a step** or **Reopen**.
+Statuses: **Identified**, **Raised with retailer**, **Accepted, credit expected**, **Credited**, **Rejected by retailer** and **Abandoned**. Move an error along from its card with **Mark raised**, **Retailer accepted**, **Record credit**, **Retailer rejected**, **Abandon**, **Move back a step** or **Reopen**. The card's overflow menu also has **Hold from payment** (or **Release payment hold**) while the error is open, and **Not an error (withdraw)**, which asks why and returns the bill to the validation queue.
 
 To draft a dispute letter for an error, use the **Dispute** tab of its validation run. See [Validation run detail](/validation#validation-run-detail).
 
