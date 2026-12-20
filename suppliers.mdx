@@ -15,7 +15,7 @@ Suppliers are the energy retailers, network operators, metering providers and ot
 
 ## Suppliers list
 
-Tiles above the grid show **Active suppliers** and **New suppliers** (last 30 days and last 12 months).
+Tiles above the grid show **Active suppliers**, **Inactive**, **New, last 30 days** and **New, last 12 months**.
 
 Suppliers form a hierarchy: a parent supplier can have associated (child) suppliers. The grid opens on top-level suppliers, sorted by name. Click the expand control on a row to show its associated suppliers.
 
@@ -41,7 +41,7 @@ Click **New supplier** to open the **New supplier** drawer. Type at least three 
 
 ## Supplier detail page
 
-The header shows the supplier name and an **Active** or **Inactive** status chip.
+The header shows the supplier name, a link to its parent supplier (for an associated supplier), and an **Active** or **Inactive** status chip.
 
 | Tab                 | What it shows                                                                                  |
 | ------------------- | ---------------------------------------------------------------------------------------------- |
@@ -49,7 +49,7 @@ The header shows the supplier name and an **Active** or **Inactive** status chip
 | **Agreements**      | [Agreements](/agreements) with this supplier                                                   |
 | **Retail accounts** | [Retail accounts](/retail-accounts) held with this supplier                                    |
 | **Invoices**        | [Invoices](/invoices) issued by this supplier                                                  |
-| **Brokerage**       | **Brokerage records** and **Revenue data** segments for this supplier. See [Brokerage](/brokerage). |
+| **Brokerage**       | **Brokerage records** and **Revenue data** segments for this supplier. Only shown when your plan includes brokerage. See [Brokerage](/brokerage). |
 | **Settings**        | Supplier settings (see below)                                                                  |
 
 ### Actions
@@ -65,6 +65,6 @@ The header shows the supplier name and an **Active** or **Inactive** status chip
 | -------------------- | --------------------------------------------------------------------------------------------------- |
 | **Supplier details** | Edit **Name**, **Type**, **Parent**, **Tax ID**, **Tax URL**, **Location** and **Entity type**        |
 | **Payment details**  | Set the **Payment method** and **Remittance email**, and the bank details used in ABA direct-entry [payment files](/payments): **BSB**, **Account number** and **Account name**. Only organisation admins can change the bank details. |
-| **Contacts**         | The supplier's contacts. Turn on **Receives submissions** for each contact who should be emailed the signed retail agreement pack. |
+| **Contacts**         | The supplier's contacts, with **First name**, **Last name**, **Email**, **Phone**, **Receives submissions** and **Status** columns. Turn on **Receives submissions** for each contact who should be emailed the signed retail agreement pack. |
 | **Learned rules**    | Rules learned while resolving invoice exceptions for this supplier. They apply immediately; click **Remove** to start flagging again. |
 | **Danger zone**  | **Archive supplier** (set it inactive) or **Delete supplier** (permanent)                            |
