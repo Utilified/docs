@@ -1,73 +1,101 @@
 ---
 title: "Latest"
-description: "UMS v4.94.0 — dashboard PDFs by email, currency and tax by market, site components read from a meter and validation that shows its working. Released 12 December 2026."
+description: "UMS v4.118.0 — agreement discounts, validation emails, payment files that match your finance system and supplier transfers. Released 18 December 2026."
 ---
 
 Stay up to date with the latest features and improvements in UMS.
 
-<Update label="v4.94.0" description="2026-12-12">
-  ## Dashboard PDFs by email, your market's currency and site components
+<Update label="v4.118.0" description="2026-12-18">
+  ## Agreement discounts, validation emails and payment files that match your finance system
 
-  This release covers everything since v4.78.0.
+  This release covers everything since v4.94.0.
 
-  ### Dashboards
+  ### Agreements and validation
 
-  - **Export PDF** — Download a dashboard as a PDF of every block for its period with Export PDF on the dashboard page.
-  - **Scheduled PDFs** — Email a published dashboard's PDF on a schedule, for one of its audience Accounts and a period such as last week, with Schedule.
-  - **Gauge block** — Compare a measure with its target, coloured by whether the target was met.
-  - **Comparison table** — Set each measure beside an earlier period with the change and % change, per Site or Account if you choose.
-  - **Same period last year** — Line, area and bar charts can overlay the same period last year, and viewers can switch to an intensity such as energy per tonne.
-  - **Notes block** — List the period's commentary, findings and actions, and see them printed in the PDF.
-  - **Completeness block** — See how complete readings are per Site and component, and split or filter Site metrics by component.
-  - **New measures** — Site consumption (grid import plus generation, less export) and daily usage from counter readings, with Site metrics summed, averaged or taking the last value to suit their type.
+  - **Agreement discounts** — Record, review and archive discounts on an Agreement's new Discounts tab, including which charges, dates and Sites they cover.
+  - **Discounts checked on bills** — Validation checks confirmed Agreement discounts per Connection, on the usage and supply rates or as a separate credit.
+  - **Validation emails** — Choose per-invoice emails for failed Invoices above your error threshold, or a weekly summary of outstanding errors on Monday morning, for your Account contacts. Both start off and sit beside your validation tolerances in Settings.
+  - **Variances explained** — A failed validation whose variance stays within your review limits now says so beside Failed.
+  - **Retailer disputes** — Record the retailer's reference and an evidence note when you raise a billing error, with the current payment hold shown first.
+  - **Account alias preview** — Preview the bills an Account alias could affect before you resolve an Invoice mismatch.
+  - **Ambiguous rows held** — Imported rows that could match more than one Retail Account are held for review instead of stored against a guess, and the rest of the file still imports.
+  - **Failed imports** — Failed imports group the most frequent validation errors and show example rows to check.
+  - **Billing fixes** — A part credit no longer cancels a whole charge, a Site's energy is expected once when a bill combines its Meters, a rebill is booked at its original amount beside its reversal, a rebill overlapping a stored bill is held, and documents that fail the malware scan can't be linked.
 
-  ### Currency and tax
+  ### Payments
 
-  - **Organisation country** — Organisation admins can set the country in Settings, General, so tax labels and currency default to that market.
-  - **Your market's currency** — Money across UMS shows in the market's currency (AU$, NZ$) and uses the market's own tax name instead of a fixed $ and GST.
-  - **Invoice currency from the bill** — Imported Invoices take their currency from the printed bill or their Connections instead of assuming AUD.
-  - **One currency at a time** — Spend charts and the Opportunities card show one currency at a time with a toggle, and a month with mixed-currency bills no longer drops out of the spend chart.
+  - **File columns** — Set out a payment group's file to match your finance system's columns under File columns, with a preview built from real bills.
+  - **Supplier transfers** — Record and reverse supplier payment transfers between Retail Accounts from the ledger, after a review step.
+  - **Local dates** — Scheduled payment groups run on your local date, and quarterly runs stay three months apart.
+  - **SAP journal groups** — Settings open again on SAP journal payment groups.
 
-  ### Sites
+  ### Tariffs and scenarios
 
-  - **Components read from a meter** — Link a Site's components to the Meter they're read from in the Components panel on the Details tab, so manual readings fill in days with no interval data.
-  - **Components in uploads** — The Site data upload template has an optional Component column for bulk component readings.
-  - **Reading alerts** — A new alert tells your contacts when a saved Site reading looks wrong.
-  - **Site notes** — Site pages list the Site's notes, newest first.
+  - **Site questions** — When you compare network tariffs for a Site in Model opportunities, UMS asks the questions that decide which tariffs it can use and shows why each one is in or out.
+  - **Eligibility notes** — Tariff reviews say what each alternative tariff's eligibility assumes, or why it isn't confirmed.
+  - **Tariff review reports** — Reports headline the largest saving, count each correction once and measure savings against the Tariff being replaced.
+  - **Demand pricing** — Scenarios charge one demand unit per window, bill daily average demand where the rate says so, and price SA Power Networks demand on the distributor's measure.
+
+  ### Sites and Connections
+
+  - **Deactivate a component** — Deactivate a Site component from the Components panel on the Details tab, with Undo, and reactivate it later.
+  - **Remove a sub-connection** — Remove a sub-connection added under the wrong Connection, moving its Meter readings and data feeds to the right one first.
+
+  ### Dashboards and reports
+
+  - **Incomplete data flagged** — Gauge and KPI blocks show how complete their data is and no longer say a target was met when days are missing.
+  - **Fair comparisons** — A running period is compared with the same number of days in the earlier period.
+  - **Recorded line amounts** — Group recorded line amounts by supplier, charge category, Tariff and time of use.
+  - **Clearer PDFs** — Dashboard PDFs follow the grid, name their filters, break pages by section and carry a branded footer.
+  - **Edit report schedules** — Edit a custom report's email schedule from Scheduled reports.
+  - **Invoice Batch Report by Site** — Limit the Invoice Batch Report to one or more of the chosen Account's Sites.
 
   ### Accounts
 
-  - **Needs attention** — The Account overview leads with the soonest Agreement expiries and Retail Account changes.
-  - **Details tab** — An Account's Settings tab is now called Details.
-  - **Email address names** — UMS suggests a short name when you generate an Account's email address.
-  - **ESG supplier data** — Switch on ESG supplier data per Account in Portal access. This appears only when ESG is enabled for your organisation.
+  - **Branded email** — Compose and preview branded emails on an Account, save drafts and review its correspondence in one place.
 
-  ### Invoices and validation
+  ### Solar
 
-  - **Validation shows its working** — Findings show how the expected amount was calculated and which tolerance applied.
-  - **Upload dialog** — Invoice upload opens in a dialog that keeps the page still, gives each file a clear status and accepts long filenames.
-  - **Overlapping Registers** — Overlapping Meter Registers are flagged instead of added together.
-  - **Retailer and network fixes** — Origin's 2026 C&I collective CSV and Shell NMI reversals import, Ergon rates printed ex GST get the right GST basis, solar window charges read as consumption, and United Energy Peak network lines are no longer flagged as new charges.
+  - **Savings from billed consumption** — Solar savings are estimated wherever a Site has solar generation and billed consumption, even when no bill shows its export.
+  - **Solar pricing fixes** — Savings are priced ex GST from GST-inclusive bills, apply verified usage discounts, and read bills that print export as energy.
 
-  ### Solar and scenarios
+  ### ESG
 
-  - **Savings from your bills** — Solar monitoring estimates savings from your bills for months without grid interval data, then prices them exactly once interval data arrives.
-  - **Solar savings inc GST** — Solar list and system pages show savings inc GST with Show ex GST, and the savings tile counts systems.
-  - **No double GST** — Scenario and DER costing no longer counts GST twice on Tariff rates stored inc GST.
+  These items appear only when ESG is enabled for your organisation.
 
-  ### Tariffs, reports and payments
+  - **Utility coverage by Site** — See billed, recorded, estimated and missing days for each Site and month on the ESG overview.
+  - **Bills across periods** — New reporting periods split a bill that spans two periods by the days it covers.
+  - **Fuel and waste data** — Upload fleet fuel card and waste data, with each row matched to a sourced emission factor.
 
-  - **Tariff wizard** — New Tariff versions default to today in your timezone, and the Tariffs tab is hidden from users without Connection access.
-  - **Accrual report columns** — The Monthly Spend Accrual Report can add cost centre, company code and other payment codes, plus custom fields and tags, as columns.
-  - **Payment file edits** — Editing a generated payment file that hasn't been rendered keeps its line amounts.
+  ### Councils
+
+  These pages appear only when your organisation is on a council plan.
+
+  - **Council view** — A UMS view for councils, with Streetlights, Recharges and Projects in the menu.
+  - **Streetlights** — Import a streetlight inventory and compare the kWh each bill should show with what was billed.
+  - **Recharges** — Charge tenants and departments for their share of a utility bill.
+  - **Projects** — Record efficiency projects and see what each one saved, measured from your own bills.
+
+  ### Brokerage
+
+  - **RCTI account code** — Set an RCTI account code per supplier in Supplier billing settings, so its RCTIs post to their own revenue account in Xero.
+  - **Coverage follow-ups** — Assign or reschedule a follow-up on an open gap from Coverage.
+  - **Xero amounts** — Xero reconciliation matches on the amounts actually sent, and settled contracts show Close.
+
+  ### Security and settings
+
+  - **Sign out everywhere** — Sign out of all devices and connected apps from Security settings.
+  - **Portal two-step sign-in** — Require two-step sign-in for everyone who uses your customer portal.
+  - **Sessions after MFA changes** — Removing a two-step sign-in method ends your other sessions.
+  - **SSO settings** — Settings show the saved SSO policy instead of a false Off, and the automation account no longer counts as an SSO sign-in.
+  - **AI clients on trial** — On the free trial you can connect Claude or ChatGPT to read your data.
 
   ### Other improvements
 
-  - **Steadier pages** — Pages fade in, and list, Home, Site and scenario pages no longer jump while loading.
-  - **Consistent look** — One date format everywhere, consistent status labels, KPI rows and list rows, and page titles named for their section.
-  - **Larger tables** — Tables offer 25, 50 or 100 rows a page, and pickers and detail panels load every match beyond 1,000.
-  - **Accessibility** — Screen-reader names for grid controls, tiles and tabs, and better dark-mode contrast.
-  - **Reload page** — A Reload page button appears when an update leaves a tab stuck.
+  - **Trial usage** — Trial usage shows against the correct limits, and plan changes say whether you're checking out or changing a subscription.
+  - **Help requests** — Help requests are paginated, and only the requester can reply.
+  - **Read-only views** — Reference data and tariff review actions show as read-only to users who can't change them.
+  - **Stale pages** — UMS asks before reloading a page left behind by an update, and page titles stay readable in narrow windows.
 </Update>
 
-See [Previous Releases](/changelog/archive) for v4.78.0 (5 December 2026) and older versions, including the Solar page, invoices shown inc GST and tariff review opportunities.
+See [Previous Releases](/changelog/archive) for v4.94.0 (12 December 2026) and older versions, including dashboard PDFs by email, currency and tax by market and site components.
