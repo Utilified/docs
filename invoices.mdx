@@ -44,7 +44,7 @@ The **All invoices** tab lists every invoice. The invoice number links to the in
 
 ### Actions
 
-- **Edit selected**: select rows, then click it on the selection bar above the list (or in the toolbar's **Bulk** menu) to set one field across them. You can change **Retail account**, **Due date**, **Issue date**, **Exclude from payment files** (with a reason) or **Payment exclusion reason**, then click **Apply to** the selected count. The list refreshes in place.
+- **Edit selected**: select rows, then click it on the selection bar above the list (or from the toolbar's bulk actions icon, tooltip **Bulk actions**) to set one field across them. You can change **Retail account**, **Due date**, **Issue date**, **Exclude from payment files** (with a reason) or **Payment exclusion reason**, then click **Apply to** the selected count. The list refreshes in place.
 - **Auto-link retail accounts**: asks **Auto-link retail accounts?**, then matches unlinked invoices to retail accounts, reports how many it linked and refreshes the list.
 - **Validation queue**: goes to the **Validations** tab.
 - The documentation icon (tooltip **View documentation**) opens this page.
@@ -58,23 +58,24 @@ The **Uploads** tab is where you upload invoice files and follow their extractio
 ### Uploading files
 
 <Steps>
-  <Step title="Open the upload area">
-    Click **Upload invoices** in the header. The drop area opens above the queue.
+  <Step title="Open the upload dialog">
+    Click **Upload invoices** in the header. The **Upload invoices** dialog opens.
   </Step>
   <Step title="Add your files">
-    Drag files onto the area, or click it to choose files. It accepts PDF, CSV and Excel (`.xlsx`, `.xls`) files, several at a time.
+    Drag files onto the drop area, or click it to choose files. It accepts PDF, CSV and Excel (`.xlsx`, `.xls`) files, several at a time.
   </Step>
   <Step title="Follow the upload">
-    Each file shows its progress. Uploaded files join the queue below, and UtiliRead extracts them and matches them to accounts and connections.
+    Each file shows its progress. Each drop becomes an import batch: click **View batch** (or **View latest batch** after several drops) to open it, or **Done** to close the dialog. Uploaded files join the queue, and UtiliRead extracts them and matches them to accounts and connections.
   </Step>
 </Steps>
 
-On the [free trial](/getting-started/free-trial), UMS asks which client the bills are for before you can add files, unless you came from a billing gap's upload link. Pick one in **Client**, or click **Add client** to create one; it's selected once saved. The sample client isn't offered, because it's read-only.
+On the [free trial](/getting-started/free-trial), UMS asks which customer the bills are for before you can add files, unless you came from a billing gap's upload link. Pick one in **Customer** (*Choose the customer these bills are for.*), or click **Add customer** to create one; it's selected once saved. Until you choose one, the drop area is disabled and reads *Choose a customer first.* The sample client isn't offered, because it's read-only.
 
-Other header actions:
+The header's other action is **Import from CSV**, which opens **Import from CSV (advanced)** to import invoice data from a CSV file instead of extracting documents.
+
+Two related pages are linked at the end of the tab row (on narrower screens, in the **Related pages** menu):
 
 - **Import history**: opens the list of upload batches (see [Import batches](#import-batches)).
-- **Import from CSV**: opens **Import from CSV (advanced)**, which imports invoice data from a CSV file instead of extracting documents.
 - **Auto-pilot settings**: opens the Auto-pilot section of **Settings**.
 
 When you arrive from a billing gap's **Upload** action, a banner names the retail account and period. Uploading invoices for that period closes the gap.
@@ -164,6 +165,8 @@ The page title is `Invoice #` and the invoice number. The supplier and account n
 | **Activity** | The invoice's audit trail: field changes, Joule actions, exceptions and manual ledger rows. |
 | **Details** | Editable **Invoice details**, **Financials** and **Custom fields**, plus a **Danger zone** to reverse, adjust or delete the invoice. This tab was called **Settings**. |
 
+On the **Review** tab, a **Failed** run can also show a **Within tolerance** notice: when validation ran, the invoice and line variances were within your review limits. The checks still failed, but those variances didn't raise a variance exception.
+
 ### Corrections
 
 The **Corrections** card on **Overview** reverses or adjusts the invoice and holds it from payment. Its **More** menu also offers **Record payment**, **Apply supplier credit** and, for organisation admins only, **Not an invoice**. **Reverse**, **Adjust** and **More** also sit in the **Danger zone** on **Details**, without the payment hold. See [Editing invoices](/guides/editing-invoices#correct-or-reverse-an-invoice).
@@ -172,6 +175,7 @@ The **Corrections** card on **Overview** reverses or adjusts the invoice and hol
 
 | Action | When it shows |
 | --- | --- |
+| **Compare published offers** | Published offers are enabled for your organisation and you can view utilities. Opens [Compare published offers](/tariffs#compare-published-offers) for this invoice. |
 | **Show document** / **Hide document** | The invoice has a source document and the window is at least 1400px wide. Docks the PDF beside the tabs and remembers your choice. |
 | **Validate** | You can update validation. Opens **Run validation** and **Re-run with Joule detectors**. When the invoice has a retail account, it also offers **Tariff review for this account**, which starts a new scenario set up to review that account's tariffs. |
 | **Match retail accounts** | The invoice has no retail account. |

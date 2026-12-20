@@ -33,9 +33,7 @@ Queue columns include **Invoice**, **Supplier**, **Retail account**, **Invoice d
 
 ### Review panel
 
-Click a run to open its review panel beside the queue. It shows the status, whether the tariff is confirmed, the **Error variance**, **Age** and **Tariff basis**, then the run's findings. Outcomes:
-
-A **Failed** run can also say **Within tolerance**. When validation ran, both the invoice variance and the individual line variances were within your review limits. Those differences did not trigger a variance exception. The failed checks remain visible for review.
+Click a run to open its review panel beside the queue. It shows the status, whether the tariff is confirmed, the **Error variance**, **Age** and **Tariff basis**, then the run's findings. If some billed connections were outside your validation namespaces, a notice says how many weren't checked; their variance isn't in the panel's figures. Outcomes:
 
 | Action | What it does |
 | --- | --- |
@@ -46,7 +44,9 @@ A **Failed** run can also say **Within tolerance**. When validation ran, both th
 | **Re-run validation** | Runs validation again. |
 | **Open invoice review** | Opens the invoice's **Review** tab. |
 
-Below the outcomes, the panel lists the billing errors already recorded on the invoice, each as a card with its next step.
+Below the outcomes, the panel lists the billing errors already recorded on the invoice, each as a card with its next step. A card's overflow menu also offers **Hold from payment** (or **Release payment hold**) while the error is open, and **Not an error (withdraw)**, which asks why and returns the bill to the validation queue. See [Billing errors](/invoice-exceptions#billing-errors).
+
+A failed run whose variances were within your review limits shows a **Within tolerance** notice on the invoice's **Review** tab. See [Invoice detail](/invoices#invoice-detail).
 
 #### Fix tariff drawer
 
@@ -60,9 +60,9 @@ The drawer lists the tariff's rates with **Billed**, **Derived** and **Corrected
 ### Actions
 
 - Select rows for **Accept selected**, **Re-run selected** or **Hold selected**. Accept and re-run ask you to confirm; hold applies straight away.
-- **Run validation**: re-runs the invoices the current view and filters match, after you confirm. It queues at most 200 at a time, and the confirmation says so when more match.
-- **Billing errors**: opens the billing errors tracker. See [Invoice exceptions](/invoice-exceptions#billing-errors).
-- **Keyboard shortcuts**: <kbd>j</kbd>/<kbd>k</kbd> to step through runs, <kbd>a</kbd> to accept, <kbd>f</kbd> to fix the tariff, <kbd>h</kbd> to hold or release, <kbd>r</kbd> to re-run, <kbd>Esc</kbd> to close the panel and <kbd>?</kbd> for the full list.
+- **Run validation** (header): re-runs the invoices the current view and filters match, after you confirm. It queues at most 200 at a time, and the confirmation says so when more match.
+- **Billing errors**: a related link at the end of the tab row (on narrower screens, in the **Related pages** menu). Opens the billing errors tracker. See [Invoice exceptions](/invoice-exceptions#billing-errors).
+- **Keyboard shortcuts** (header icon): <kbd>j</kbd>/<kbd>k</kbd> to step through runs, <kbd>a</kbd> to accept, <kbd>f</kbd> to fix the tariff, <kbd>h</kbd> to hold or release, <kbd>r</kbd> to re-run, <kbd>Esc</kbd> to close the panel and <kbd>?</kbd> for the full list.
 
 ## Overview dashboard
 
@@ -88,7 +88,7 @@ Open a run from **Validation runs** on an invoice's **Review** tab. The page tit
 
 | Tab | What it shows |
 | --- | --- |
-| **Overview** | The run's status and review state, with **Pass**, **Fail** and (once reviewed) **Edit Review**, plus the invoice PDF. |
+| **Overview** | The run's status and review state, with **Pass**, **Fail** and (once reviewed) **Edit Review**, plus the invoice PDF. **Pass** and **Fail** open a dialog where you add **Review comments**, then click **Confirm Pass** or **Confirm Fail**. |
 | **Line items** | The saved comparison: expected, invoiced and variance for each finding. |
 | **AI analysis** | **Run AI Analysis**, **Re-run with Fresh Data** and **Error Analysis**, with the result and its confidence score. |
 | **Dispute** | **Billing errors** recorded against the invoice, and **Generate Dispute Letter** to draft a letter you can edit, copy or download. Available for failed or needs-review runs. |

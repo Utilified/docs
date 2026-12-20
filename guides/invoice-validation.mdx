@@ -19,6 +19,8 @@ To validate a single invoice:
   </Step>
   <Step title="Read the result">
     When the run finishes, the **Review** tab shows each line beside its finding. The tab badge counts unresolved errors.
+
+    A **Failed** run can also show **Within tolerance**. When validation ran, both the invoice variance and the individual line variances were within your review limits. Those differences did not trigger a variance exception. The failed checks remain visible for review.
   </Step>
 </Steps>
 
@@ -39,8 +41,6 @@ To re-run a whole set, open **Invoices** › **Validations**, narrow the queue t
   </Step>
   <Step title="Open a run">
     Click a row. The review panel shows the error variance, the tariff basis and every finding.
-
-    A **Failed** run can also say **Within tolerance**. When validation ran, both the invoice variance and the individual line variances were within your review limits. Those differences did not trigger a variance exception. The failed checks remain visible for review.
   </Step>
   <Step title="Decide the outcome">
     - **Accept variance** if the charge is right. Tick **Record the variance as justifiable so validation learns from it** when the variance is legitimate.
@@ -77,9 +77,9 @@ A billing error records a charge the retailer got wrong and follows it until it 
     On the run's **Dispute** tab, click **Generate Dispute Letter**. Edit the draft, then **Copy** or **Download** it.
   </Step>
   <Step title="Track the outcome">
-    After contacting the retailer, choose **Mark raised** on the error card. Add the retailer’s reference and a note about the evidence you supplied. Check the payment hold shown in the drawer, then choose **Mark raised** to save. This leaves the hold unchanged and sends nothing to the retailer.
+    After contacting the retailer, choose **Mark raised** on the error card. The **Mark as raised with the retailer** drawer opens. Add the **Retailer reference** and a **Note** about the evidence you supplied. Check the payment hold shown in the drawer, then choose **Mark raised** to save. This leaves the hold unchanged and sends nothing to the retailer. To change the hold later, use **Hold from payment** or **Release payment hold** in the card's overflow menu.
 
-    If the retailer agrees, choose **Retailer accepted**, then **Record credit** when the credit arrives. Use **Retailer rejected** or **Abandon** if it goes no further.
+    If the retailer agrees, choose **Retailer accepted**, then **Record credit** when the credit arrives. Use **Retailer rejected** or **Abandon** if it goes no further. If it turns out not to be an error, choose **Not an error (withdraw)** from the card's overflow menu; the bill returns to the validation queue.
   </Step>
 </Steps>
 
