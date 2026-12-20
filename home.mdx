@@ -16,7 +16,7 @@ The page is built from four bands, top to bottom:
 | ------------------- | -------------------------------------------------------------------------------------- |
 | Greeting            | A greeting with your first name and a one-line count of accounts, connections and sites |
 | Attention strip     | Tiles for work that needs doing, each linking to the list behind it                     |
-| **Market news**     | A scrolling ticker of the latest market headlines                                      |
+| **Market news**     | A scrolling ticker of the latest market headlines, when your plan includes market data |
 | Modules             | The modules you have chosen, in your order                                             |
 
 ## Scope
@@ -45,11 +45,13 @@ Each tile shows a count and opens the list it counts. A tile with nothing to rep
 | **Failed uploads (30 days)** | Imports that failed, or failed validation, in the last 30 days | [Import](/imports) › **History**, failed            |
 | **Off supply**               | Connections affected by a current network outage              | Connection outages, in progress         |
 
+**Failed uploads (30 days)** only appears when your role can view imports. If you are limited to assigned accounts, it reads **Your failed uploads (30 days)**.
+
 **Billing errors** and **Failed uploads (30 days)** can't be narrowed by account, so they only appear under **All accounts**. Under a narrowed scope the other counts follow the scope, but the lists they open aren't filtered.
 
 ## Market news
 
-The **Market news** ticker scrolls the latest headlines and pauses when you hover over it. Click a headline to open the story, or click **Market news** to open the news on the [Market](/market) page. The ticker is hidden when there are no headlines.
+The **Market news** ticker scrolls the latest headlines and pauses when you hover over it. Click a headline to open the story, or click **Market news** to open the news on the [Market](/market) page. With no headlines to show, it reads "No market headlines right now". The ticker is hidden when your plan doesn't include market data.
 
 ## Modules
 
@@ -67,6 +69,17 @@ The **Market news** ticker scrolls the latest headlines and pauses when you hove
 | **Processing**                | Invoices in flight, by pipeline stage                                                |
 | **Contracted annual volumes** | Contracted annual cost per utility, from connection records rather than billed data  |
 
+Some modules, such as **Market**, **Budgets this year** and **Emissions**, say so in place of their content when your plan doesn't include their data or your role can't view it, for example "Budgets aren’t included in your plan" or "Budgets aren’t enabled for you".
+
+### Home on other plans
+
+Some plans start Home with a different set of modules:
+
+- On plans for solar providers, Home opens on **Projects**, **New project** and **Recent studies**, and has no attention strip.
+- On plans for councils, Home opens on **Spend over time**, **Budgets this year**, **Bills to review**, **Emissions**, **Sites**, **Renewals** and **Data quality**, and has no **Market news** ticker or **Market** module.
+
+These plans also get their own getting-started steps.
+
 ### Customising Home
 
 <Steps>
@@ -79,6 +92,8 @@ The **Market news** ticker scrolls the latest headlines and pauses when you hove
 </Steps>
 
 Changes apply straight away and are saved to your user, so Home looks the same on any device.
+
+If your saved layout can't be loaded, Home shows the default modules with a **Default layout** chip beside the title, and **Customise home** is unavailable. Click the chip to try loading your layout again.
 
 ## During a free trial
 

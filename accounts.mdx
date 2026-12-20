@@ -4,7 +4,7 @@ description: "Manage the businesses you supply energy for. Accounts are the top-
 ums_routes: ["/accounts", "/accounts/[id]"]
 ---
 
-Go to **Accounts** in the sidebar. The **Accounts** hub has tabs for **Accounts**, **Sites**, **Retail accounts**, **Contacts** and **Suppliers**; this page covers the **Accounts** tab. The **Retail accounts** tab only appears when your role can view **Validation**, and the **Suppliers** tab only when it can view **Suppliers**.
+Go to **Accounts** in the sidebar. The **Accounts** hub has tabs for **Accounts**, **Sites**, **Retail accounts**, **Contacts** and **Suppliers**; this page covers the **Accounts** tab. The **Retail accounts** tab only appears when your plan includes retail accounts and your role can view **Validation**, and the **Suppliers** tab only when it can view **Suppliers**.
 
 Accounts represent the businesses or entities you manage energy for. Each account is the top-level container for its sites, connections, agreements, invoices and contacts. An account can have associated (child) accounts, for example the entities in a group.
 
@@ -15,7 +15,7 @@ Accounts represent the businesses or entities you manage energy for. Each accoun
 
 ## Accounts list
 
-Tiles above the grid show **Active accounts**, **New accounts** (last 30 days and last 12 months) and **Expiring agreements** (within the next 90 days).
+Tiles above the grid show **Active accounts**, **Inactive**, **New, last 30 days**, **New, last 12 months** and **Agreements expiring in 90 days**.
 
 The grid opens on active, top-level accounts. Click the expand control on a row to show its associated accounts. Click an account name, or **See details**, to open it.
 
@@ -67,6 +67,7 @@ The **Opportunities** tab only appears when your role can view Solar & Battery M
 
 | Action                                 | What it does                                                                                     |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Email**                              | Opens the mail workspace to compose email and view correspondence for the account. Needs edit access to accounts. Not shown on the sample client. |
 | **Set up with Joule**                  | Opens guided onboarding for this account                                                         |
 | **New**                                | Opens a menu: **New associated account**, **New contact**, **New site**, **New retail account**, **New connection**, **New agreement** |
 | **View in portal**                     | Previews the account as a portal user sees it. Only shown when your organisation has a customer portal. |
@@ -84,7 +85,7 @@ The main column shows:
 
 The side column shows:
 
-- **Account details**: email, ABN, entity type, parent account and created date. When the account has associated accounts, pick one from **Go to associated account** under **Associated accounts** to open it.
+- **Account details**: email, ABN, entity type, parent account, created date and any tags. When the account has associated accounts, pick one from **Go to associated account** under **Associated accounts** to open it.
 - **Budgets**: spend is shown including GST, with any **Unallocated spend (inc GST)**.
 - **People**: the account's contacts, with an option to add one.
 - **Solar**: for an account with solar and when you have access to analytics, the [energy flow](/solar#energy-flow-on-sites-and-accounts) summed over its sites with solar for the last complete day.
