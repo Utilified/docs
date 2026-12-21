@@ -14,8 +14,10 @@ ums_routes:
   - "/payments"
   - "/payments/groups"
   - "/payments/groups/[id]"
+  - "/payments/groups/create"
   - "/payments/files"
   - "/payments/files/[id]"
+  - "/payments/files/create"
 ---
 
 This guide walks through paying invoices in UMS, from setting up a payment group to marking the payment as made. For a reference of the Payments screens and statuses, see [Payments](/payments).
@@ -40,7 +42,7 @@ Click **New payment group** on the **Overview** or **Groups** tab. The **Create 
 
 **Filters** and **Distribution and approval** start collapsed. Click **Create payment group** to save.
 
-Templates include **Xero Bills CSV**, **MYOB Service Purchases**, **NetSuite Vendor Bill CSV**, **SAP S/4HANA Vendor Invoice**, **Australian Standard CSV**, **New Zealand Standard CSV**, **Generic CSV**, **Custom (configure fields)** and **ABA (bank direct entry)**.
+Templates include **Xero bills CSV**, **MYOB service purchases**, **NetSuite vendor bill CSV**, **SAP S/4HANA vendor invoice**, **Australian standard CSV**, **New Zealand standard CSV**, **Generic CSV**, **Custom (configure fields)** and **ABA (bank direct entry)**.
 
 <Note>
   Only organisation admins can create payment groups or change who approves a payment, which invoices a group covers, or its bank details, recipients and validation holds.
@@ -56,11 +58,11 @@ Templates include **Xero Bills CSV**, **MYOB Service Purchases**, **NetSuite Ven
     | --- | --- |
     | **Blocked invoices** | Invoices held back by exceptions. Resolve the exception, or tick the invoice to pay it anyway |
     | **In-credit invoices** | Credits you can net on this run (see below). Shown only when there are any |
-    | **Exception warnings** | Exceptions that don't block payment but need a look |
+    | **Exception warnings** | Exceptions that don't block payment but need a look. Click **Fix** on a row to resolve the exception |
     | **Ledger attention** | Retail account ledgers with open issues |
     | **Expected but missing** | Bills the cadence says should have arrived |
     | **Bills not yet received** | Supplier accounts past their billing cadence |
-    | **Validation warnings** | Unreviewed validation failures |
+    | **Validation warnings** | Unreviewed validation failures. Click **Accept & pay** on a row to accept the failure, with a **Review comment**, and pay the invoice |
     | **Discounts at risk** | Early-payment discounts that lapse before the next run |
     | **Currency mismatches** | Invoices in a different currency to the group's. Payment files are single-currency, so these are excluded from this run |
     | **This run** | How many invoices this run will pay, and their total |
@@ -75,7 +77,7 @@ Templates include **Xero Bills CSV**, **MYOB Service Purchases**, **NetSuite Ven
   </Step>
 
   <Step title="Generate the file">
-    Choose a **Format** in the **Eligible invoices** panel, then click **Generate payment file** in the group header. The button shows only on the **Overview** tab and is disabled when nothing is eligible. You can also click **Generate payment file** on the **Files** tab (choose the **Payment Group**, **File Format** and **Due within (days)**).
+    Choose a **Format** in the **Eligible invoices** panel, then click **Generate payment file** in the group header. The button shows only on the **Overview** tab and is disabled when nothing is eligible. You can also click **Generate payment file** on the **Files** tab (choose the **Payment group**, **File Format** and **Due within (days)**, check the pre-flight checklist, then click **Generate Payment File**).
 
     The formats are CSV, XLSX, PDF, XML and ABA, limited to what the group's template can produce. An ABA group produces an ABA file only.
 
@@ -103,8 +105,10 @@ Templates include **Xero Bills CSV**, **MYOB Service Purchases**, **NetSuite Ven
   <Step title="Approve">
     The approver clicks **Approve** and can add a comment. Approvers also see the file under **Your approvals** on the Payments **Overview** tab.
 
+    New groups start with **Require separate approver** on (in the group's **Settings**): whoever generated or submitted the file can't approve it, unless they are the group's primary approver.
+
     <Warning>
-      If the file total exceeds the group's dual-approval threshold, or it's an ABA file in which a payee's bank details changed recently (whatever the amount), click **Escalate to secondary approval**. The secondary approver clicks **Grant secondary approval**, then the primary approver clicks **Final approve**. Each approval records the approver and time.
+      If the file total exceeds the group's dual-approval threshold, or it's an ABA file in which a payee's bank details changed recently (whatever the amount), click **Escalate to secondary approval**. The secondary approver clicks **Grant secondary approval**, then the primary approver clicks **Final approve**. The secondary approver can't be anyone who created, submitted or changed the file, nor the group's approver, and whoever gave secondary approval can't give **Final approve**. Each approval records the approver and time.
     </Warning>
 
     <Frame>
@@ -113,7 +117,7 @@ Templates include **Xero Bills CSV**, **MYOB Service Purchases**, **NetSuite Ven
   </Step>
 
   <Step title="Send">
-    Once the file is **Approved** (or **Release ready**), click **Send** to dispatch it to the group's recipients.
+    Once the file is **Approved**, click **Send** to dispatch it to the group's recipients.
 
     <Tip>
       Click **Download** to save the file itself. Click **Download audit pack** for a **PDF report**, a **CSV bundle (zip)** or **Invoice copies (zip)**.
@@ -125,7 +129,7 @@ Templates include **Xero Bills CSV**, **MYOB Service Purchases**, **NetSuite Ven
   </Step>
 </Steps>
 
-**Hold** puts a file on hold at any point before it's sent. The **Hold payment file** dialog needs a reason; leaving it empty shows an error on the field. **Release hold** returns the file. While a file is unreleased (**Created**, **Invoices linked**, **Processed**, **Review raised** or **On hold**) and has never been approved, sent or rejected, **Regenerate** rebuilds it and **Delete file** removes it. A held file can't be rebuilt or deleted once it has been submitted for approval.
+**Hold** puts a file on hold at any point before it's sent. The **Hold payment file** dialog needs a reason; leaving it empty shows an error on the field. **Release hold** returns the file to **Processed**. While a file is unreleased (**Created**, **Invoices linked**, **Processed**, **Review raised** or **On hold**) and has never been approved, sent or rejected, **Regenerate** rebuilds it and **Delete file** removes it. A held file can't be rebuilt or deleted once it has been submitted for approval. **Regenerate** is also refused for a file that reissues rejected lines and for a file with short-paid lines.
 
 To approve or hold several files together, tick them on the **Files** tab. A strip above the list shows how many files are selected and their total, and **Approve selected** and **Hold selected** appear on the list's selection bar. Each asks you to confirm, with an optional comment or reason.
 

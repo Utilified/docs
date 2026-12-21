@@ -39,7 +39,7 @@ A payment group defines a set of invoices that are paid together on a schedule. 
 
 Tiles above the **Groups** list count **Active** and **Inactive** groups. The **Files** list has tiles such as **Approved** and **Sent**.
 
-Tick files on the **Files** list to act on them together: **Approve selected** and **Hold selected** appear on the selection bar above the list.
+Tick files on the **Files** list to act on them together: **Approve selected** and **Hold selected** appear on the selection bar above the list. The view switch shows **All files**, **Awaiting approval**, **On hold** or **Has rejections**. Under **Quick filters**, **Due** narrows the list to **Any due date**, **Due within 7 days** or **Overdue**.
 
 The **Groups** and **Files** lists keep their filters, sort and page in the page address, so they're still there when you come back.
 
@@ -51,11 +51,18 @@ Open a group to see its tabs:
 | **Invoices** | Invoices already batched on this group's payment files. Invoices the group is eligible to pay show on **Coverage** until a file batches them |
 | **Files**    | Payment files generated from this group                       |
 | **Coverage** | Every unpaid invoice on this group's account, including invoices issued outside the current run window, with **Eligible**, **Batched**, **Blocked**, **Excluded** and **Paid** counts. Select any count except **Paid** to filter the list. Select it again to clear it. Under **Quick filters**, select **Needs attention** to see unresolved exceptions within that selection. The counts cover the whole account |
-| **Settings** | Group configuration, including code assignments               |
+| **Settings** | Group configuration, including code assignments and approvals (see below) |
 
 <Warning>
   Unsaved code assignment changes on the **Settings** tab are discarded if you leave the tab. UMS asks you to confirm first.
 </Warning>
+
+Approval settings on the group's **Settings** tab include the **Primary approver**, **Secondary approver** and **Dual approval threshold**, plus:
+
+- **Remind approver after (days)**: reminds the approver when a file waits this long. Leave it blank to turn reminders off.
+- **Escalate after (days)** and **Escalation approver**: after this many days, the escalation approver can approve the file instead. Leave it blank to turn escalation off.
+- **Require separate approver**: whoever generated or submitted a file can't approve it, unless they are the primary approver. New groups start with it on.
+- **Portal approvals**: lets client portal users action approvals. Leave it off unless Utilified asks you to turn it on.
 
 ## Generating a payment file
 
@@ -64,10 +71,13 @@ You can generate a file from a group or from the **Files** tab.
 <Steps>
   <Step title="Start the file">
     - **From a group**: on the group's **Overview** tab, choose a **Format** in the **Eligible invoices** panel, then click **Generate payment file** in the header. The file is generated straight away from the eligible invoices you've left ticked.
-    - **From the Files tab**: click **Generate payment file**. In the drawer, select the **Payment Group**, the **File Format**, and how many days ahead to include under **Due within (days)**.
+    - **From the Files tab**: click **Generate payment file**. In the drawer, select the **Payment group**, the **File Format**, and how many days ahead to include under **Due within (days)**. The drawer runs the pre-flight checklist for the group, ending with **This run**, which states how many invoices the file will pay and their total. If you tick blocked or in-credit invoices to pay anyway, enter a reason. Click **Generate Payment File**.
+  </Step>
+  <Step title="Process">
+    A new file starts as **Created**. Open it and click **Process** to link its invoices and build the file content.
   </Step>
   <Step title="Review and approve">
-    Open the file to check it, then submit it for approval. Approvers see it under **Your approvals**.
+    Check the file, then click **Submit for approval**. Approvers see it under **Your approvals**.
   </Step>
 </Steps>
 
@@ -75,9 +85,15 @@ You can generate a file from a group or from the **Files** tab.
 
 Each payment file has four tabs: **Overview**, **Line items**, **Review** and **Activity**. The **Other files in this group** menu jumps to the group's other files.
 
-On **Line items**, open **Line filters** to combine **Overdue**, **Short paid**, **Rejected** and **Flagged**. A line must match every filter you select. Choose **Clear** to see all lines again.
+On **Line items**, open **Line filters** to combine **Overdue**, **Short paid**, **Rejected** and **Flagged**. A line must match every filter you select. Choose **Clear** to see all lines again. While the file can still be edited, you can:
 
-On **Review**, select a **Fail**, **Warn** or **Pass** count to filter by status. Select the same count again to clear it. Open **Quick filters** and choose a **Check** to narrow the results further.
+- Click **Add invoice** to put another invoice on the file.
+- Use a row's icons to edit the instructed amount or remove the line from the file.
+- Tick lines and click **Short-pay selected**.
+
+At any stage, a row's payment icon records a payment made outside UMS, and **Record rejections** records lines whose payment was rejected.
+
+On **Review**, select a **Fail**, **Warn** or **Pass** count to filter by status. Select the same count again to clear it. Open **Quick filters** and choose a **Check** to narrow the results further. Switch on **Check source documents** to also read each invoice's source document. This can take a minute on a large file.
 
 ### Payment file statuses
 

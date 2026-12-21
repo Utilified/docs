@@ -42,15 +42,16 @@ The detail page has these tabs:
 - **Overview**: agreement summary, dates, supplier and key details
 - **Connections**: connections covered by this agreement
 - **Tariffs**: retail account tariff assignments that use this agreement's tariff groups
-- **Brokerage**: brokerage records linked to this agreement
+- **Discounts**: discounts recorded on the agreement, with **Add discount** if you can create agreements
+- **Brokerage**: brokerage records linked to this agreement (only when your plan includes brokerage)
 - **Activity**: who changed the agreement's details, and when
 - **Details**: the agreement's editable fields (this tab was called **Settings**)
 
-Header actions cover the rest, each with its label: **Extract from contract**, **New tariff** (on the **Tariffs** tab), **New retail account**, **Upload documents**, **Add connection**, **Bulk add connections**, **Merge into this agreement** and **Add brokerage record** (only when your plan includes brokerage).
+Header actions cover the rest: **Extract from contract**, **New tariff** (on the **Tariffs** tab), **New retail account**, **Upload documents**, **Add connection**, **Bulk add connections**, **Merge into this agreement** and **Add brokerage record** (only when your plan includes brokerage). The header shows **Extract from contract** and a few others; the rest sit under **More**.
 
 ## Managing connections
 
-The **Connections** tab lists the **Agreement Connections**: the meter connections this agreement covers. Click a row to open it.
+The **Connections** tab lists the **Agreement connections**: the meter connections this agreement covers. Click a row to open it.
 
 <Frame>
   ![Agreement connections tab in UMS](/images/agreements/agreement-connections-tab.png)
@@ -58,7 +59,7 @@ The **Connections** tab lists the **Agreement Connections**: the meter connectio
 
 ### Adding connections
 
-- **One connection**: click **Add connection**. The drawer starts with the agreement's dates; pick the connection and, optionally, its retail account.
+- **One connection**: click **Add connection**. The drawer starts with the agreement's dates; pick the connection and, optionally, its retail account. Under **Agreed capacity**, you can also enter the contracted demand in kVA or, for gas, the maximum daily quantity (MDQ) in GJ/day.
 - **Many connections**: click **Bulk add connections** to open **Link connections to agreement**.
 
 Everything happens on the wizard's single **Connections** screen:
@@ -110,4 +111,4 @@ See the [Managing Tariffs](/guides/managing-tariffs) guide for creating and edit
 - **New retail account** creates a retail account with the agreement's account, supplier and dates filled in.
 - **Upload documents** switches to the **Overview** tab and opens the file picker, so you can attach a contract or other file to the agreement and watch it upload.
 - **Add brokerage record** creates a [brokerage](/brokerage) record for this agreement, starting as pending, with its dates filled in from the agreement. It only appears when your plan includes brokerage.
-- **Merge into this agreement** opens the merge flow with this agreement as the root. Pick the duplicate agreements to fold into it, review, then merge. The merge cannot be undone. You can also start a merge from **Merge agreements** on the Agreements list.
+- **Merge into this agreement** opens the merge flow with this agreement as the root. Pick the duplicate agreements to fold into it, review, then merge. Their connections, brokerage records, tariff groups and documents move to the root, the moved brokerage records are marked **Merged**, and the merged agreements are archived. The merge cannot be undone. You can also start a merge from **Merge agreements** on the Agreements list.
