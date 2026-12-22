@@ -12,6 +12,10 @@ The **Inbox** is where emails sent by energy retailers land. Each account has it
 
 Click **Inbox** in the unlabelled group at the top of the sidebar, under **Home**.
 
+<Note>
+  **Inbox** only appears when your plan includes the email inbox.
+</Note>
+
 <Frame>
   ![The UMS Inbox with its status filters, message list and preview pane](/images/navigation/inbox.png)
 </Frame>
@@ -26,7 +30,14 @@ Click **Inbox** in the unlabelled group at the top of the sidebar, under **Home*
     Mail that fails the sender (DMARC) check is held and shows as **Held — sender check failed**. Forwarded supplier mail often fails this check. Utilified staff can release it once the sender is confirmed genuine.
   </Step>
   <Step title="It is classified">
-    The message is given a type such as **Invoice**, **Statement**, **Overdue Notice** or **Data File**. Non-invoice types are marked **Skipped — non-invoice category**.
+    The message is given a type such as **Invoice**, **Statement**, **Overdue Notice** or **Data File**. What happens next depends on the type:
+
+    - **Invoice**, **Credit Note**, **Data File**, **Meter Data**, **Account Data Feed File**, **Bulk Upload Source File** and **Other** are processed.
+    - A **Payment Receipt** is recorded on the ledger.
+    - An **Overdue Notice** that attaches the bill it chases is processed too.
+    - Every other type (such as **Statement**, **General Notice**, **Rate Change Notice** or **Welcome Pack**) is marked **Skipped — non-invoice category**. To process one anyway, change its type and reprocess it.
+
+    A message with no type, the type **Other**, or the status **Skipped — non-invoice category** shows **Classification needed** with a **Re-classify** button, which runs the classification again.
   </Step>
   <Step title="UtiliRead reads the attachments">
     For invoice emails, UtiliRead runs OCR over the PDF attachments to extract line items, totals and meter data.
@@ -57,7 +68,9 @@ On a phone the list fills the screen. Tap a message to open it, and **Back to em
 
 Each row shows the subject (bold when unread), sender, received date and chips for the type, status and pipeline outcome, for example `2 invoices`, `OCR failed` or `OCR review`. Tick rows to **Exclude** or **Archive** them in bulk. The list refreshes every 30 seconds; click **Refresh** in the page header to refresh it now. **Load more** pages through older messages.
 
-Keyboard shortcuts: `j`/`k` (or the arrow keys) move through the list, `a` archives, `x` excludes, `r` reprocesses, and `Enter` marks the selected message read.
+Keyboard shortcuts: `j`/`k` (or the arrow keys) move through the list, `a` archives, `x` excludes, `r` reprocesses, and `Enter` marks the selected message read. `r` works only on a message that can be reprocessed (**Received**, **Failed**, **No data match**, **Processed with errors** or **Skipped — non-invoice category**) and asks **Reprocess this email?** first.
+
+If the email already produced invoices, reprocessing asks you to confirm **Delete and reprocess**: its invoices are deleted and created again from the new run.
 
 ## Message statuses
 
@@ -85,7 +98,7 @@ Selecting a message opens its sender, recipient, date and linked account, the em
 
 The toolbar has **Forward to me**, **Reprocess** (when the message can be reprocessed), **Mark excluded**, **Archive**, **Refresh** and **Close**.
 
-A message opened on its own page (`/inbox/[id]`) has two header actions: **Forward email** and **Reprocess with OCR**.
+A message opened on its own page (`/inbox/[id]`) has two header actions: **Forward email** and **Reprocess with OCR**. Its **More actions** menu has **Archive email** and **Delete email**. Deleting is permanent and asks you to confirm.
 
 <Info>
   The same inbox appears on an account's detail page as the **Inbox** view of its **Invoices** tab, scoped to that account. The view shows only when the account has an inbox email address.

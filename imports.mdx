@@ -18,13 +18,14 @@ Open the account menu at the bottom of the sidebar (your name and organisation) 
 
 | Tab | What it shows |
 | --- | --- |
-| **New import** | Asks what you're importing and opens the matching flow: **Invoices** opens the [Uploads](/invoices#uploads) tab of Invoices, **Portfolio data** opens the bulk upload wizard, and **Brokerage revenue** opens the [brokerage import](/brokerage). |
-| **History** | Past imports, in two views: **Portfolio data** for bulk imports and **Invoice PDFs** for [import batches](/invoices#import-batches) of uploaded invoices. Click a batch to see each file's status. |
+| **New import** | Asks what you're importing and opens the matching flow: **Invoices** opens the [Uploads](/invoices#uploads) tab of Invoices, **Inbox** opens the [Inbox](/inbox) to review invoices received by email (only when your plan includes the email inbox), **Portfolio data** opens the bulk upload wizard, and **Brokerage revenue** opens the [brokerage import](/brokerage). Plans for councils don't offer **Brokerage revenue**. |
+| **History** | Past imports, in two views: **Portfolio data** for bulk imports and **Invoice PDFs** for [import batches](/invoices#import-batches) of uploaded invoices. Click a batch to see each file's status. **Add data** in the header offers the same choices as **New import**. |
 
 <Note>
   Everyone sees **Import** in the account menu. The options on **New import** and the views on **History** depend on your permissions.
 </Note>
 
+{/* screenshot-stale */}
 <Frame>
   ![UMS Imports page](/images/imports/imports-page.png)
 </Frame>
@@ -41,7 +42,6 @@ On the **History** tab, the **Portfolio data** view lists your bulk imports, mos
 | **Status**    | The current processing state (see below)              |
 | **Started**   | When processing began                                 |
 | **Ended**     | When processing finished                              |
-| **Added By**  | The user who started the import                       |
 | **Succeeded** | Rows imported successfully                            |
 | **Errors**    | Rows that failed                                      |
 
@@ -77,10 +77,10 @@ Each row has a menu for reviewing the outcome:
 | **Download**    | Downloads the original file you uploaded                                      |
 | **Exceptions**  | Prepares a CSV of the rows that failed (**Row Number**, **Type**, **Message**, **Record**) and shows a download link in a pop-up message at the bottom left of the screen |
 | **Result Data** | Downloads a CSV with every row's outcome and any failure reason               |
-| **Refresh**     | Re-runs the whole import: clears its counts and exceptions and processes the file again |
+| **Re-run import** | Re-runs the whole import: clears its counts and exceptions and processes the file again. Confirm in the **Re-run import** dialog |
 
 <Warning>
-  **Refresh** starts straight away, with no confirmation. It isn't available while an import is **Validating** or **Ready to review**. Because it processes the whole file again, rows that already imported may be added a second time for some import types, such as **Retail Account Ledger Upload**. Use it only on an import that failed or is stuck.
+  **Re-run import** works only on an import that is **Failed**, **Success**, **Partly imported**, **Validation failed** or **Rolled back**, or one stuck **In progress**. Because it processes the whole file again, rows the import already created may be duplicated or overwritten. Use it only on an import that failed or is stuck.
 </Warning>
 
 <Note>

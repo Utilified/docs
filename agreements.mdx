@@ -14,6 +14,10 @@ Agreements are the energy contracts between your accounts and suppliers. They ho
 
 Open **Agreements** in the **Commercial** group of the sidebar. The page has two tabs: **Agreements** and **Pipeline**.
 
+<Note>
+  **Agreements** only appears when your plan includes agreements.
+</Note>
+
 <Frame>
   ![UMS Agreements list showing agreements in a data grid](/images/agreements/agreements-list.png)
 </Frame>
@@ -47,7 +51,7 @@ Every view hides archived agreements by default. Clear the filter in the grid to
 | Action               | What it does                                                         |
 | -------------------- | -------------------------------------------------------------------- |
 | **New agreement**    | Opens a drawer to create an agreement                                |
-| **Merge agreements** | Merges duplicate agreements into one root agreement. The merge cannot be undone |
+| **Merge agreements** | Merges duplicate agreements into one root agreement. The merged agreements are archived. The merge cannot be undone |
 
 <Tip>
   For a walkthrough of creating an agreement and adding its connections, see [Managing agreements](/guides/managing-agreements).
@@ -59,7 +63,7 @@ The **Pipeline** tab tracks every agreement connection's onboarding, from signin
 
 Metric tiles across the top count connections at each stage, plus **Overdue**, **Blocked** and the median **Signed to live** time. Click a stage tile to filter the grid to that stage. You can also filter by **Type**, **Stage**, **Supplier** and **Account**, and toggle **Overdue**, **Blocked** and **Follow-up due**.
 
-The grid shows each connection's **Stage**, account, connection, agreement, type and supplier, the date each milestone was reached, **Days in stage**, **Overdue**, **Blocker** and **Follow-up**. Click a row to open the agreement connection and record a hand-off, a blocker or a follow-up date.
+The grid shows each connection's **Stage**, account, connection, agreement, type and supplier, the date each milestone was reached, **Days in stage**, **Overdue**, **Blocker** and **Follow-up**. Click a row to open the agreement connection. There you can record the hand-off (**Submitted**, **Submission reference**, **Service reference (MRF)** and **In service**), a **Blocker** with a **Blocker note**, and a **Follow-up** date.
 
 | Stage          | Reached when                                                   |
 | -------------- | -------------------------------------------------------------- |
@@ -69,21 +73,30 @@ The grid shows each connection's **Stage**, account, connection, agreement, type
 | **Started**    | The connection's start date has passed                         |
 | **In service** | Metering: an in-service date is recorded. Retail: an invoice shows the supply is in service |
 | **Data**       | Meter data is arriving (metering agreements only)              |
-| **Live**       | The first brokerage revenue is recorded                        |
+| **Live**       | The first brokerage revenue is invoiced (in Xero, externally or as an RCTI) or paid. Only counts when the agreement has an active brokerage record |
 
 A connection shows the furthest stage it has reached, even when an earlier milestone has no date. For example, a connection whose start date has passed shows **Started** even if the agreement has no execution date.
 
-A connection is flagged **Overdue** when it misses one of these rules: not submitted by 14 days before start, not in service 60 days after start, no data 30 days after in service (metering), or no brokerage revenue 60 days after data or in service.
+A connection is flagged **Overdue** when it misses one of these rules:
+
+- Not submitted by 14 days before start. This only applies until the connection is in service.
+- Not in service 60 days after start.
+- No data 30 days after in service (metering only).
+- No brokerage revenue 60 days after data or in service. This only applies when the agreement has an active brokerage record.
+
+A connection is never overdue while it is **Unsigned** or **Live**, or once its agreement connection has expired or been cancelled.
 
 ## Agreement types
 
-| Type                     | Code            |
-| ------------------------ | --------------- |
-| **Electricity Retail**   | `ELEC_RETAIL`   |
-| **Electricity Metering** | `ELEC_METERING` |
-| **Natural Gas Retail**   | `NGAS_RETAIL`   |
-| **Energy Retail**        | `ENERGY_RETAIL` |
-| **LPG Retail**           | `LPG_RETAIL`    |
+The **Type** column and the agreement itself show the full name. Some filters, such as the Pipeline **Type** filter, use the short name.
+
+| Type                               | Short name               |
+| ---------------------------------- | ------------------------ |
+| **Electricity Retail Agreement**   | **Electricity Retail**   |
+| **Electricity Metering Agreement** | **Electricity Metering** |
+| **Natural Gas Retail Agreement**   | **Natural Gas Retail**   |
+| **Energy Retail Agreement**        | **Energy Retail**        |
+| **LPG Retail Agreement**           | **LPG Retail**           |
 
 ## Statuses
 
@@ -100,7 +113,19 @@ UMS calculates an agreement's status from its dates. An operator can pin a statu
 
 ## Agreement detail
 
-Open an agreement to see its **Overview**, **Connections**, **Tariffs**, **Brokerage**, **Activity** and **Details** tabs. **Details** holds the agreement's editable fields; it was called **Settings**. **Activity** shows who changed the agreement's details, and when. The header links to the account and supplier. Header actions show their labels; only the documentation link is an icon.
+Open an agreement to see its tabs. The header links to the account and supplier.
+
+| Tab             | What it shows |
+| --------------- | ------------- |
+| **Overview**    | **Agreement details**; a **Brokerage** panel with **View brokerage record** (only when your plan includes brokerage); **Documents**, where you can download or delete each file (a new upload shows **Not available yet** until its malware check passes); and, on retail agreements, **Submissions**, the submission packs sent to the supplier. Users who can edit accounts see **Send submission pack**, or **Resend** once one has gone |
+| **Connections** | **Agreement connections**: the connections the agreement covers. A warning icon marks a connection that is also on another agreement of the same type for overlapping dates |
+| **Tariffs**     | Retail account tariff assignments that use the agreement's tariff groups |
+| **Discounts**   | Discounts recorded on the agreement. Users who can create agreements see **Add discount** |
+| **Brokerage**   | The agreement's brokerage records. Only appears when your plan includes brokerage |
+| **Activity**    | Who changed the agreement's details, and when |
+| **Details**     | The agreement's editable fields. It was called **Settings** |
+
+The header shows **Extract from contract** and a few other actions; the rest sit under **More**.
 
 | Action                            | What it does                                                         |
 | --------------------------------- | -------------------------------------------------------------------- |

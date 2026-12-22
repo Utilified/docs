@@ -33,7 +33,7 @@ The view switch above the grid filters the list:
 | **All**              | Every retail account                                                   |
 | **Active**           | Status Active only                                                     |
 | **Inactive**         | Status Inactive only                                                   |
-| **Transfer Pending** | Accounts in transition: pending active, pending inactive, draft or suggested active |
+| **Transfer Pending** | Accounts in transition: **Activation pending**, **Deactivation pending**, **Draft** or **Suggested** |
 
 | Column                 | Description                                                    |
 | ---------------------- | -------------------------------------------------------------- |
@@ -52,13 +52,15 @@ The grid also shows whether invoice validation and gap checks are switched on fo
 
 ### Header actions
 
+The header shows **New retail account** and the first two other actions. The rest sit under **More**.
+
 | Action                       | What it does                                                  |
 | ---------------------------- | ------------------------------------------------------------- |
 | **New retail account**       | Opens a drawer to create a retail account                     |
 | **Update from CSV**          | Bulk-updates existing retail accounts from a spreadsheet      |
-| **Generate retail accounts** | Generates retail accounts for agreement connections on retail agreements that have none and start no later than 30 days from today. If an unlinked retail account already exists, UMS links it instead of creating a new one. New accounts start as **Drafted** on the **Review** step, where you can change the status |
+| **Generate retail accounts** | Generates retail accounts for agreement connections on retail agreements that have none and start no later than 30 days from today. If an unlinked retail account already exists, UMS links it instead of creating a new one. Work through the **Select**, **Review**, **Load** and **Results** steps: click **Apply Selection** to move your selection to **Review**, where new accounts show as **Draft** and you can change the status, then click **Apply Update** |
 | **Merge retail accounts**    | Combines duplicate accounts (see below)                       |
-| **Merge recommendations**    | Lists accounts with the **Activation pending** status alongside any previous account UMS finds on the same connection. Tick **Merge** or **Close previous** on each row, then click **Process Changes** |
+| **Merge recommendations**    | Lists retail accounts with the **Activation pending** status alongside any previous account UMS finds on the same connection. To combine duplicates, use **Merge retail accounts** |
 
 ### Creating a retail account
 
@@ -67,21 +69,19 @@ Click **New retail account** to open the drawer. Enter the supplier's account re
 Set validation, billing and payment file settings, such as match tolerance, expected billing frequency and payment terms, on the detail page's **Settings** tab. Switch gap checks on or off on its **Validation** tab.
 
 <Note>
-  A retail account links one connection to one supplier reference. When a connection transfers between suppliers, keep a separate retail account per supplier so each keeps its own billing history: activate the new account (which closes the old one), close the old account yourself, or use **Close previous** in **Merge recommendations**.
+  A retail account links one connection to one supplier reference. When a connection transfers between suppliers, keep a separate retail account per supplier so each keeps its own billing history: activate the new account (which closes the old one) or close the old account yourself.
 </Note>
 
 ## Statuses
 
-The list and the detail page header label the same statuses slightly differently:
-
-| Status value       | In the list          | On the detail page       | Meaning                                                   |
-| ------------------ | -------------------- | ------------------------ | --------------------------------------------------------- |
-| `ACTIVE`           | **Active**           | **Active**               | Currently billing: the live account for the connection    |
-| `PENDING_ACTIVE`   | **Pending active**   | **Activation pending**   | Activation in progress, for example an unconfirmed transfer-in |
-| `SUGGESTED_ACTIVE` | **Suggested active** | **Suggested**            | UMS suggests this is the active account; awaiting confirmation |
-| `PENDING_INACTIVE` | **Pending inactive** | **Deactivation pending** | Closure in progress, for example an unconfirmed transfer-out |
-| `INACTIVE`         | **Inactive**         | **Inactive**             | Closed: no longer billing                                 |
-| `DRAFT`            | **Draft**            | **Draft**                | Created but not yet activated                             |
+| Status                   | Meaning                                                        |
+| ------------------------ | -------------------------------------------------------------- |
+| **Active**               | Currently billing: the live account for the connection         |
+| **Activation pending**   | Activation in progress, for example an unconfirmed transfer-in |
+| **Suggested**            | UMS suggests this is the active account; awaiting confirmation |
+| **Deactivation pending** | Closure in progress, for example an unconfirmed transfer-out   |
+| **Inactive**             | Closed: no longer billing                                      |
+| **Draft**                | Created but not yet activated                                  |
 
 ## Retail account detail page
 
@@ -95,12 +95,21 @@ The header shows the supplier's account reference, a status chip and links to it
 | -------------- | ----------------------------------------------------------------------------------------------- |
 | **Overview**   | **Retail account details**, a **Validation** summary and, if you have Modelling access, a **Scenarios** card |
 | **Invoices**   | **Calendar** (billing-period calendar) and **Grid** (invoice list with a document preview) views |
-| **Validation** | Validation and gap-check state, and open gaps. **Run validation** opens **Generate a validation invoice**, which asks for a **Period from** and **Period to**. Click **Generate invoice** to run it. The badge counts open items |
-| **Ledger**     | Charges and payments with the outstanding balance. Add a **Payment**, **Adjustment** or **Opening balance** row and click **Add row**. **Set opening balance** records a starting balance. To remove a row, confirm **Delete this invoice row?** with **Delete row** |
+| **Validation** | **Invoice validation** and **Gap check** switches, tiles for **Total validations**, **Passed**, **Failed**, **For review** and **Gaps**, open gaps and the validation results. **Run validation** is available only while **Invoice validation** is on: it opens **Generate a validation invoice**, which asks for a **Period from** and **Period to**. Click **Generate invoice** to run it. The badge counts open items |
+| **Ledger**     | Charges and payments with running balances (see [Ledger](#ledger)) |
 | **Agreements** | **Agreements** view: linked [agreement](/agreements) connections. **Tariffs** view: [tariff](/tariffs) assignments, with **Assign / switch tariff** |
-| **Settings**   | Account details, validation and billing settings, payment file settings and the change history |
+| **Settings**   | **Retail account details**; **Validation & billing settings** (such as **Transaction validation active**, **Match tolerance**, **Quantity calculation method**, **Billing calculation method**, **Expected billing frequency**, **Expected billing business day**, and the read-only **Observed billing interval (days)**); **Payment file settings**; **Learned rules**, the rules UMS learned while you resolved exceptions, each with **Remove**; **Payment codes**, with an editable **Vendor code**; and the **Change history** |
 
 The **Scenarios** card lists tariff-review [scenarios](/scenarios) for the account. Use **Model opportunities** to start a new one, or **Bulk tariff review** for a multi-period review.
+
+### Ledger
+
+A summary shows the **Outstanding** balance with the amounts invoiced, paid and adjusted, plus any open issues. Filter rows by **From**, **To** and **Type**.
+
+- **Add a row:** choose a **Payment**, **Adjustment** or **Opening balance**, fill in the amount and click **Add row**. An adjustment needs a **Reason**: **Billing error**, **Credit note**, **Write-off**, **Rebate**, **Goodwill credit**, **Reconciliation correction** or **Other**.
+- **Set opening balance** records a starting balance.
+- **Delete a row:** only rows that come from an invoice can be deleted. Enter a **Reason** in **Delete this invoice row?** and click **Delete row**. This is refused while the invoice has a payment or sits on a payment file.
+- **Transfer payment** opens **Supplier payment transfer**, to record money the supplier moved from this account to another one. Choose **Record transfer** or **Reverse transfer**, then the **Destination account**, **Transfer amount**, **Supplier reference** and **Effective date**. The oldest open invoices on the destination account are paid first. It only appears if you have admin access to both Validation and Invoices.
 
 ### Header actions
 
@@ -109,7 +118,7 @@ The **Scenarios** card lists tariff-review [scenarios](/scenarios) for the accou
 | **Assign tariff**                  | Opens the **Tariffs** view of the **Agreements** tab and the assign/switch tariff dialog |
 | **New associated retail account**  | Creates a retail account linked under this one                               |
 | **Activate**                       | Activates the account. Hidden when it is already active                      |
-| **Close account**                  | Closes the account on a date you choose. Hidden when it is already inactive  |
+| **Close account**                  | Closes the account on a date you choose. Sits under **More**. Hidden when it is already inactive |
 | **Tender this**                    | Opens **Ready to tender** in the Utilified tender product in a new tab, with the account's connection selected. Only shown when your organisation runs energy tenders as a broker |
 
 Status and close date are read-only in **Settings**. The close date is also read-only in **Overview**. Use **Activate** or **Close account** in the page actions to change the account’s status.
@@ -118,11 +127,11 @@ Activating an account also closes the other **Active**, **Activation pending**, 
 
 ## Merging retail accounts
 
-When duplicate retail accounts exist for the same connection, merge them into a single root. The merge is **irreversible**: agreement connections, invoices and other related data move into the root account.
+When duplicate retail accounts exist for the same connection, merge them into a single root. The accounts must share the same connection, supplier and account. The merge is **irreversible**: agreement connections, invoices and other related data move into the root account, and the merged accounts are deleted.
 
 <Steps>
   <Step title="Select">
-    Click **Merge retail accounts**. Choose the root account to keep, then add the accounts to merge into it.
+    On the retail accounts list, open **More** and click **Merge retail accounts**. Choose the root account to keep, then add the accounts to merge into it.
   </Step>
   <Step title="Review">
     Click **Review**. Check the root and the accounts being merged, each with its supplier reference and open and close dates.
@@ -136,7 +145,7 @@ When duplicate retail accounts exist for the same connection, merge them into a 
 </Steps>
 
 <Tip>
-  When a new account is **Activation pending**, use **Merge recommendations** to see the previous account UMS finds on the same connection and merge or close it.
+  When a new account is **Activation pending**, merge any duplicate into it with **Merge retail accounts**, or activate the new account.
 </Tip>
 
 ## Related

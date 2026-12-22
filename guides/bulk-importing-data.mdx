@@ -6,6 +6,7 @@ ums_routes:
   - "/import"
   - "/import/history"
   - "/import/new"
+  - "/brokerage/import"
 ---
 
 When you are onboarding a large portfolio or loading data from another system, the bulk upload wizard imports many records at once. Each import uses a template that defines the expected columns, so you can download a sample, fill it in and upload it back.
@@ -21,6 +22,7 @@ The import options you see depend on your permissions. For a reference of the Im
   <Step title="Review previous imports">
     Open the **History** tab. The **Portfolio data** view lists your previous imports with their type, file name, status and timestamps.
 
+    {/* screenshot-stale */}
     <Frame>
       ![UMS Imports page listing previous upload tasks with their status and timestamps](/images/imports/imports-page.png)
     </Frame>
@@ -57,12 +59,16 @@ The first step, **Template**, lists **Recommended Templates** and, below them, *
 | **Onboarding Upload**              | A whole hierarchy from one file (see below)                   |
 | **Emissions Activity Upload**      | ESG activity data such as fuel, refrigerant, waste and travel |
 | **Emissions Supplier Spend Upload** | A customer's spend by supplier, for [spend-based Scope 3](/guides/spend-based-scope-3) |
+| **Streetlight Inventory Upload**   | The streetlights on your unmetered connections, one row per light or per group of identical lights |
+| **Lamp Load Table Upload**         | The watts each lamp type draws, from a published load table   |
+
+**Auto-Generated Templates** include **Agreement Connection Upload**, which links connections to agreements. Plans for councils don't offer the brokerage templates.
 
 The steps that follow depend on the template.
 
 ## Import most data types
 
-Every template except the two brokerage templates uses these steps: **Template**, **Method**, **Data**, **Map columns** (meter reads only, when needed) and **Upload**.
+Every template except those listed under [Import with a preview](#import-with-a-preview) uses these steps: **Template**, **Method**, **Data**, **Map columns** (meter reads only, when needed) and **Upload**.
 
 <Steps>
   <Step title="Method">
@@ -101,19 +107,24 @@ The **Site Data Upload** template has an optional **Component** column (`activit
 - A name that isn't a component on that site is a row error: `Component 'X' not found on site 'Y'`.
 - Uploading a row again updates the existing reading with the same site, data type, component, stream and dates. A row with no component only ever updates the whole-site reading.
 
-## Import brokerage records and revenue
+## Import with a preview
 
-**Brokerage Records Upload** and **Brokerage Revenue Upload** preview every row before anything is saved. The steps are **Template**, **File**, **Map columns**, **Preview** and **Import**.
+**Brokerage Records Upload**, **Brokerage Revenue Upload**, **Emissions Activity Upload**, **Streetlight Inventory Upload** and **Lamp Load Table Upload** preview every row before anything is saved. They take a CSV or `.xlsx` file, and the steps are **Template**, **File**, **Map columns** (for templates that need it), **Preview** and **Import**, with an extra **Activity** step for emissions activity.
 
 <Steps>
+  <Step title="Activity (emissions activity only)">
+    For **Emissions Activity Upload**, an **Activity** step comes first: choose the **Type of activity** and, if the file is for one customer, the **Customer (optional)**.
+  </Step>
   <Step title="File">
-    Drop a CSV or Excel file, or click **Download CSV template** to start from the template. For a workbook, choose the **Sheet**; set the **Header row** if the column headings aren't on the first row.
+    Drop the file, or click **Download CSV template** to start from the template. For a workbook, choose the **Sheet**; set the **Header row** if the column headings aren't on the first row.
   </Step>
   <Step title="Map columns">
     Match the file's columns to the fields being imported. For revenue, map the NMI/MIRN for new rows, or the revenue ID for existing rows.
   </Step>
   <Step title="Preview">
-    UMS checks every row and shows what each will do, with a **Result**, **Agreement match** and **Message** per row. Use **Errors only** to focus on problems, and tick **Exclude** on rows you want to skip.
+    UMS checks every row and shows what each will do, with a **Result**, **Agreement match** and **Message** per row. Use **Errors only** to focus on problems.
+
+    For **Brokerage Revenue Upload**, you can tick **Exclude** on a row that has an error or an evergreen match, and **Evergreen only** shows just the evergreen matches and excluded rows. After changing your choices, click **Re-check** (for example **Re-check 2 changes**) to update the preview before importing.
   </Step>
   <Step title="Import">
     Click the import button, for example **Import 120 rows**. Rows with errors are skipped and counted in the label.
@@ -121,7 +132,7 @@ The **Site Data Upload** template has an optional **Component** column (`activit
 </Steps>
 
 <Note>
-  You can also import brokerage data from the [Brokerage](/brokerage) area. That route adds a **Details** step after **Template** for who the file is from.
+  You can also import brokerage data from the [Brokerage](/brokerage) area. That route already knows the template, so it starts at a **Details** step for who the file is from.
 </Note>
 
 ## Onboarding upload (all-in-one)
@@ -151,7 +162,7 @@ The required minimum per row is `account_name`, `connection_identifier`, `retail
 | **Site** | `site_name`, `site_address`, `site_city`, `site_state`, `site_postcode`, `site_type` | Optional per row; leave `site_name` blank to skip. The site links to the connection automatically. |
 | **Connection** | `connection_identifier` *(required)*, `utility_name`, `connection_namespace`, `connection_address`, `annual_utility_cost`, `annual_utility_consumption` | `utility_name` is looked up (must exist). `connection_namespace` defaults to `AU_DEFAULT`. |
 | **Retail Account** | `retail_supplier_name` *(required)*, `retail_supplier_account_id` *(required)*, `retail_status`, `retail_open_date` | `retail_supplier_name` is looked up (must exist). Status defaults to `ACTIVE`. |
-| **Agreement** | `agreement_name`, `agreement_type`, `agreement_supplier_name`, `agreement_date_start`, `agreement_date_end`, `agreement_status`, `ac_date_start`, `ac_date_end` | `agreement_type` is required when `agreement_name` is set. The connection and retail account are linked to the agreement automatically; `ac_date_start` and `ac_date_end` set the dates of that link. |
+| **Agreement** | `agreement_name`, `agreement_type`, `agreement_supplier_name`, `agreement_date_start`, `agreement_date_end`, `agreement_status`, `ac_date_start`, `ac_date_end` | `agreement_type` and `ac_date_start` are required when `agreement_name` is set. The connection and retail account are linked to the agreement automatically; `ac_date_start` and `ac_date_end` set the dates of that link. `agreement_status` accepts only `active`, `blocked` or `cancelled`; any other value is ignored. |
 
 <Tip>
   Fill in only the columns you have. A row with just the four required columns is valid; you can add sites and agreements later.
@@ -164,7 +175,7 @@ Back on the **History** tab, each import has a row menu:
 - **Download**: the original file you uploaded.
 - **Exceptions**: prepares a CSV of the rows that failed, with the reason for each, and shows a download link in a pop-up message at the bottom left of the screen.
 - **Result Data**: a CSV with every row's outcome.
-- **Refresh**: re-runs the whole import, clearing its counts and exceptions. It starts straight away with no confirmation, and for some import types, such as **Retail Account Ledger Upload**, rows that already imported may be added again, so use it only on an import that failed or is stuck.
+- **Re-run import**: re-runs the whole import, clearing its counts and exceptions, after you confirm. Rows the import already created may be duplicated or overwritten, so use it only on an import that failed or is stuck.
 
 <Note>
   Invalid files are skipped during upload rather than blocking the rest. Review the **Exceptions** report to see which rows were rejected and why, then fix and re-import just those rows.
