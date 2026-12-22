@@ -14,7 +14,7 @@ Dashboards let you build views of spend and usage and publish them to the white-
 
 ## The dashboards list
 
-The grid shows each dashboard's **Name**, **Status**, **Audience** (how many accounts it is published to), **Template**, and **Updated** date. Row actions let you **Duplicate** a dashboard (the copy starts as a draft) or **Delete** it. Deleting asks **Delete this dashboard?**; confirm with **Delete dashboard**. It removes the dashboard for portal users too.
+The grid shows each dashboard's **Name**, **Status**, **Audience** (how many accounts are in its audience, or **None**), **Template**, and **Updated** date. Row actions let you **Duplicate** a dashboard (the copy starts as a draft) or **Delete** it. Deleting asks **Delete this dashboard?**; confirm with **Delete dashboard**. It removes the dashboard for portal users too.
 
 **Status** is one of:
 
@@ -32,7 +32,7 @@ The grid shows each dashboard's **Name**, **Status**, **Audience** (how many acc
     Leave **Start with a standard layout** ticked to begin with a set of spend blocks, or untick it to start empty. Click **Create**.
   </Step>
   <Step title="Add blocks">
-    Click a block button above the canvas (see [Block types](#block-types)). Drag a block to move it, or use the arrow keys (Shift+arrows to resize). Click **Edit block** to set its **Title**, measures, the dimension, comparison, filters and other options. The dimension is **X axis** on line, area and bar charts, **Group by** (or **No grouping**) on a comparison table, **Split by** (or **Whole period**) on reading completeness, and **Rows** on the other blocks. KPI, gauge and **Notes** blocks have none, and a site map only offers **Site**. A text block has a **Text (Markdown)** field instead of measures and a dimension.
+    Click a block button above the canvas (see [Block types](#block-types)). Drag a block to move it, or use the arrow keys (Shift+arrows to resize). Click **Edit block** to change its **Type** or set its **Title**, measures, the dimension, comparison, filters and other options. The dimension is **X axis** on line, area and bar charts, **Group by** (or **No grouping**) on a comparison table, **Split by** (or **Whole period**) on reading completeness, and **Rows** on the other blocks. KPI, gauge and **Notes** blocks have none, and a site map only offers **Site**. A text block has a **Text (Markdown)** field instead of measures and a dimension.
   </Step>
   <Step title="Set the audience">
     Click **Settings** and choose the **Audience**. Portal users of these accounts, and of every account beneath them, see the dashboard once published.
@@ -93,7 +93,7 @@ Click **Settings** to open the settings drawer:
 - **Name** and **Description**
 - **Audience**: the accounts the dashboard is published to
 - **Template (a starting point to duplicate for other accounts)**
-- **Dashboard filters**: filters applied to every block
+- **Dashboard filters**: filters applied to every block. **Components** affects site metrics only; its **Whole site** option is the site's own readings
 - **Filters viewers can change**: which of **Period**, **Account**, **Agreement**, **State**, **Site**, **Utility** and **Site tag** portal users can adjust
 
 ## Previewing and unpublishing
@@ -108,15 +108,16 @@ The PDF is a report of the dashboard's figures, not a picture of the page:
 
 - KPIs print as figures, text blocks as text and **Notes** blocks as notes
 - Gauges, and line, area and bar charts, print as drawings. A chart with more than six series, or with measures in different units, prints as a table instead
-- Comparison tables keep their own layout
+- Comparison tables and reading completeness blocks keep their own layouts
 - Every other block prints as a table
 - Blocks run in reading order, top to bottom and left to right
+- If allocation rules affected the figures, an **Allocations applied** list prints after the blocks
 
-The PDF shows only what you are allowed to see. A block that takes too long to load prints a message asking you to open the dashboard to view it. Internal notes never appear in a PDF. If the dashboard has no **Notes** block, the period's client notes are printed at the end.
+The PDF shows only what you are allowed to see. In a PDF you export yourself, a block that takes too long to load prints a message asking you to open the dashboard to view it. Internal notes never appear in a PDF. If the dashboard has no **Notes** block, the period's client notes are printed at the end.
 
 ## Scheduling a dashboard by email
 
-A schedule emails the published dashboard as a PDF on a regular cadence. You can schedule a dashboard once it is published, if you can edit it.
+A schedule emails a link to a PDF of the published dashboard on a regular cadence. You can schedule a dashboard once it is published, if you can edit it.
 
 <Steps>
   <Step title="Open the schedules">
@@ -126,10 +127,10 @@ A schedule emails the published dashboard as a PDF on a regular cadence. You can
     Click **New schedule** to open **Schedule dashboard**. It's disabled until the dashboard has an **Audience**; add one in **Settings** first.
   </Step>
   <Step title="Choose the account and period">
-    Enter a **Schedule name** and choose the **Account**. Each run covers this account and every account beneath it. Choose a **Period**, such as **Last week** or **Last 3 months**, or keep **The dashboard's own period**. The period is worked out on each run, so **Last week** is always the week before the email is sent.
+    Enter a **Schedule name** and choose the **Account**. Each run covers this account and every account beneath it. Choose a **Period**, or keep **The dashboard's own period**. You can choose the last 3, 6, 12 or 24 months, **This financial year**, **Last financial year**, **Financial year to date**, **Calendar year to date**, **This week**, **Last week**, **Period to date** or **Same period last year**. The period is worked out on each run, so **Last week** is always the week before the email is sent.
   </Step>
   <Step title="Add recipients and timing">
-    In **Email addresses**, type each address and press Enter. The format is always PDF. Under **Schedule configuration**, choose the **Frequency** (**Daily**, **Weekly**, **Monthly** or **Yearly**), the **Time**, and the **Day of week** or **Day of month** where it applies.
+    In **Email addresses**, type each address and press Enter. The format is always PDF. Under **Schedule configuration**, choose the **Frequency** (**Daily**, **Weekly**, **Monthly** or **Yearly**), the **Time**, and the **Day of week**, **Day of month** or **Month** where it applies. The person who created the schedule is always emailed too.
   </Step>
   <Step title="Save">
     Click **Schedule**. When you edit a schedule, the button is **Save schedule**.
@@ -138,9 +139,9 @@ A schedule emails the published dashboard as a PDF on a regular cadence. You can
 
 Each run sends the dashboard as last published, so publish your changes for them to appear in the next email. The PDF is built with the access of the person who created the schedule.
 
-The schedules list shows each schedule's **Name**, **Frequency**, **Next run**, **Last run**, **Recipients** and whether it is **Enabled**. Use the switch to pause or resume a schedule, the edit icon to change its name, recipients or timing, and the delete icon to remove it. A schedule's account and period can't be changed once it is created; delete it and create another instead.
+The schedules list shows each schedule's **Name**, **Frequency**, **Next run**, **Last run**, **Recipients** and whether it is **Enabled**. Use the switch to pause or resume a schedule, the edit icon to change its name, recipients or timing, and the delete icon to remove it. A schedule's account and period can't be changed once it is created; delete it and create another instead. Only the person who created a schedule or an organisation admin can change, pause or delete it.
 
-A schedule stops sending if the dashboard is unpublished, its account is removed from the audience, or the person who created it loses access. A schedule whose account has left the audience shows the account as **(no longer in audience)** until you delete it.
+A schedule stops sending if the dashboard is unpublished, its account is removed from the audience, or the person who created it loses access. A schedule whose account has left the audience shows the account as **(no longer in audience)** until you delete it. If a block takes too long to load, that run fails and nothing is sent; narrow the dashboard's blocks or period.
 
 ## Notes
 
@@ -149,7 +150,7 @@ Notes are commentary recorded against an account, or one of its sites, for a per
 - **Client**: shown to staff and to portal users who can see the account or site
 - **Internal**: shown to staff only. Internal notes never reach the portal or a PDF, and are marked **Internal** where staff see them
 
-A **Notes** block lists the notes whose period overlaps the dashboard's period, for the accounts and sites its filters select, latest first. Each note shows its dates, kind, site and author above the text. An account-wide note shows whenever a site of that account is selected. A block shows up to 200 notes; narrow the period to see older ones.
+A **Notes** block lists the notes whose period overlaps the dashboard's period, for the accounts and sites its filters select, latest first. Each note shows its dates, kind and site above the text. An account-wide note shows whenever a site of that account is selected. A block shows up to 200 notes; narrow the period to see older ones.
 
 A site's notes are also listed on the site page. See [Sites](/sites#site-detail-page).
 
@@ -170,9 +171,11 @@ To add a rule, click **New rule** and fill in:
 | Method            | The target receives                                                                 |
 | ----------------- | ----------------------------------------------------------------------------------- |
 | **Measured**      | The target's own readings of a **Site metric**, in the utility's unit               |
-| **Driver × rate** | A **Driver** times a **Rate**, times an optional **Scale**. The driver is **Calendar days** or a site metric. The rate is a fixed number or a site metric. |
+| **Driver × rate** | A **Driver** times a **Rate**, times an optional **Scale**. The driver is **Calendar days** or a site metric. **Rate from** is **A fixed number** or a site metric. |
 
 A fixed recharge is **Calendar days** times an amount per day. A production-based share is a production site metric times a rate, with a scale such as `0.001` to convert units.
+
+Click a rule's **Label** to edit it. To remove one, use its **Delete** row action and confirm with **Delete rule**.
 
 How rules apply:
 

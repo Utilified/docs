@@ -30,9 +30,9 @@ This guide covers running a report from the **Library**, finding its output in *
     Click **Run** on the report's card. A **Parameters required** chip means you must fill in filters first.
   </Step>
   <Step title="Fill in the parameters">
-    Depending on the report, either a full page or a **Generate report** dialog opens with its filters, such as dates, accounts and connections.
+    Depending on the report, either a full page or a dialog opens with its filters, such as dates, accounts and connections.
 
-    On the full page you can save the filters you use often: name the preset and click **Save preset**. Click a saved preset under **Saved presets** to apply it.
+    On the full page you can save the filters you use often: name the preset and click **Save preset**. Click a saved preset under **Saved presets** to apply it, or its delete icon to remove it. Each report keeps your 10 most recent presets. Where the page has an **Account scope**, tick **Include descendant accounts** to cover every account beneath the one you choose.
   </Step>
   <Step title="Generate it">
     Click **Generate report**. The report is queued and runs in the background.
@@ -40,7 +40,7 @@ This guide covers running a report from the **Library**, finding its output in *
 </Steps>
 
 <Tip>
-  **Invoice Batch Export** has its own form: choose the **Root account** and **Date from** (both required) and optionally **Date to (optional)**. Use **Additional columns** to add site, account and connection columns, including custom fields and tags, to each CSV row. Click **Start export**. It produces a ZIP of an invoice CSV and the invoice PDFs.
+  **Invoice Batch Export** has its own form: choose the **Root account** and **Date from** (both required), and optionally **Sites (optional)** and **Date to (optional)**. Leave the sites blank to include them all. If an invoice covers several sites, the CSV lists only the chosen ones, but the PDF is the whole invoice. Use **Additional columns** to add site, account and connection columns, including custom fields and tags, to each CSV row. Click **Start export**. It produces a ZIP of an invoice CSV and the invoice PDFs.
 </Tip>
 
 ## Find the output
@@ -71,14 +71,14 @@ This guide covers running a report from the **Library**, finding its output in *
     Enter a **Schedule name** and pick the **Report**.
   </Step>
   <Step title="Set the parameters">
-    Fill in **Report parameters**. For a date field, turn on **Use relative date** and pick a **Relative date** such as **Previous month** or **Since last successful run**, so each run covers a new period.
+    Fill in **Report parameters**. For a date field, turn on **Use relative date** and pick a **Relative date** such as **Previous month** or **Since last successful run**. Check the first run in **History** to confirm it covers the dates you expect.
   </Step>
   <Step title="Choose the format and recipients">
-    Under **Output format**, pick the **Format** (**CSV**, **Excel (XLSX)** or **JSON**). Under **Recipients**, enter the **Email addresses** that should receive it.
+    Under **Output format**, pick the **Format** (**CSV**, **Excel (XLSX)** or **JSON**). The two sync exports are always delivered as CSV. Under **Recipients**, enter the **Email addresses** to send to. Each run emails a link to the file. You are always emailed as the schedule's owner.
   </Step>
   <Step title="Set when it runs">
     Choose the **Frequency** and **Time**, plus the **Day of week**, **Day of month** or **Month** where needed. Leave **Enable schedule** on, then click **Create schedule**.
   </Step>
 </Steps>
 
-Manage schedules on the **Schedules** tab: use the **Enabled** switch to pause one, or **Edit** and **Delete** in the **Actions** column. Scheduled runs also appear in **History**.
+Manage schedules on the **Schedules** tab: use the **Enabled** switch to pause one, or **Edit** and **Delete** in the **Actions** column. Only the schedule's owner or an organisation admin can change, pause or delete it. Scheduled runs also appear in **History**.
