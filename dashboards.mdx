@@ -111,9 +111,9 @@ The PDF is a report of the dashboard's figures, not a picture of the page:
 - Comparison tables and reading completeness blocks keep their own layouts
 - Every other block prints as a table
 - Blocks run in reading order, top to bottom and left to right
-- If allocation rules affected the figures, an **Allocations applied** list prints after the blocks
+- If allocation rules affected the figures, an **Allocations applied** list prints last
 
-The PDF shows only what you are allowed to see. In a PDF you export yourself, a block that takes too long to load prints a message asking you to open the dashboard to view it. Internal notes never appear in a PDF. If the dashboard has no **Notes** block, the period's client notes are printed at the end.
+The PDF shows only what you are allowed to see. In a PDF you export yourself, a block that takes too long to load prints a message instead of its figures. Internal notes never appear in a PDF. If the dashboard has no **Notes** block, the period's client notes are printed after the blocks.
 
 ## Scheduling a dashboard by email
 
@@ -127,7 +127,7 @@ A schedule emails a link to a PDF of the published dashboard on a regular cadenc
     Click **New schedule** to open **Schedule dashboard**. It's disabled until the dashboard has an **Audience**; add one in **Settings** first.
   </Step>
   <Step title="Choose the account and period">
-    Enter a **Schedule name** and choose the **Account**. Each run covers this account and every account beneath it. Choose a **Period**, or keep **The dashboard's own period**. You can choose the last 3, 6, 12 or 24 months, **This financial year**, **Last financial year**, **Financial year to date**, **Calendar year to date**, **This week**, **Last week**, **Period to date** or **Same period last year**. The period is worked out on each run, so **Last week** is always the week before the email is sent.
+    Enter a **Schedule name** and choose the **Account**. Each run covers this account and every account beneath it. Choose a **Period**, or keep **The dashboard's own period**. You can choose the last 3, 6, 12 or 24 months, **This financial year**, **Last financial year**, **Financial year to date**, **Calendar year to date**, **This week**, **Last week**, **Period to date** or **Same period last year**. You can't use the last four if a block shows a monthly measure, such as **Spend** or **Consumption**. The period is worked out on each run, so **Last week** is always the week before the email is sent.
   </Step>
   <Step title="Add recipients and timing">
     In **Email addresses**, type each address and press Enter. The format is always PDF. Under **Schedule configuration**, choose the **Frequency** (**Daily**, **Weekly**, **Monthly** or **Yearly**), the **Time**, and the **Day of week**, **Day of month** or **Month** where it applies. The person who created the schedule is always emailed too.

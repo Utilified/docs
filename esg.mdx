@@ -17,7 +17,7 @@ ums_routes:
 Select **ESG** in the **Insights** group of the sidebar (`/esg`).
 
 <Note>
-  ESG is a gated module. **ESG** only appears in the sidebar when your role includes the emissions permission. If you don't see it, contact your administrator. ESG must also be included in your plan. If it isn't, **ESG** shows a lock icon and selecting it opens an upgrade prompt. Some plans have a shorter menu that leaves **ESG** out until the plan includes it.
+  ESG is a gated module. **ESG** only appears in the sidebar when your role includes the emissions permission. If you don't see it, contact your administrator. ESG must also be included in your plan. If it isn't, **ESG** shows a lock icon and selecting it opens an upgrade prompt. Some plans have a shorter menu that leaves **ESG** out instead of showing it locked.
 </Note>
 
 ESG tracks greenhouse gas emissions across Scope 1, Scope 2 (location and market) and Scope 3. You record activity data against reporting periods, calculate emissions with emission factors, review data quality, and prepare disclosures. For an overview of emissions preparation in UMS, see [emissions](https://utilified.com/products/ums#emissions) on utilified.com.
@@ -41,7 +41,7 @@ Every tab also has three related links at the end of its tab row:
 
 ## Overview
 
-The **Overview** tab shows one reporting period at a time, starting with the newest one that has calculations. It opens with KPI cards:
+The **Overview** tab shows one reporting period at a time, starting with the newest one that has calculations. If none has, it shows the newest period. It opens with KPI cards:
 
 - **Total emissions**: the period's emissions in tCO2-e, using Scope 2 (location-based)
 - **Open periods**: reporting periods that aren't **Locked**, with a link showing how many you have in total
@@ -50,7 +50,7 @@ The **Overview** tab shows one reporting period at a time, starting with the new
 
 Below the cards:
 
-- **Emissions by scope**, titled with the period's name: the period's emissions split by scope. When you have more than one period, choose another in the **Period** picker. It lists up to eight of the newest periods with the same coverage: the whole organisation, or the same customer. Click **Open period** to open it.
+- **Emissions by scope**, titled with the period's name: the period's emissions split by scope. When more than one period has the same coverage (the whole organisation, or the same customer), choose another in the **Period** picker. It lists up to eight of the newest. Click **Open period** to open it.
 - **Utility data completeness** shows connection-days by site and month through yesterday. For example, two connections active for 30 days each account for 60 connection-days. A bill takes precedence over other approved records, followed by accruals. **Missing** counts days with no record or estimate. This breakdown does not change the emissions totals.
 - **Emissions trend by scope (Scope 2 location-based)**: emissions by scope across the same recent periods. It needs at least two periods
 - **Reduction targets**, titled with the period's name: progress against your targets for the period, each marked **On track**, **Behind** or **No data**. **All targets** opens the **Targets** tab
@@ -85,7 +85,7 @@ Estimated activity comes from the connection's forecast or its billing history, 
 
 ### Statuses
 
-A reporting period moves through **Open**, **Collecting data**, **Calculating**, **In review**, **Submitted** and **Locked**. A period shows **Calculating** while **Prepare data** runs. When it finishes, a period the customer has already signed off returns to **Submitted**; any other period moves to **In review**. If a run fails, the period returns to its previous status. Check **Review items** for the reason. **Locked** is final: the period's data is frozen until you unlock it.
+A reporting period moves through **Open**, **Collecting data**, **Calculating**, **In review**, **Submitted** and **Locked**. A period shows **Calculating** while **Prepare data** runs. When it finishes, a period the customer has already signed off returns to **Submitted**; any other period moves to **In review**. If a run fails, the period returns to its previous status. **Review items** usually shows which step failed. **Locked** is final: the period's data is frozen until you unlock it.
 
 A customer's own period can also be signed off by the customer: their portal admin submits it from **In review** and it moves to **Submitted**. A submitted period takes no more data from the customer and its Scope 3 screening is frozen, but you can still run **Prepare data** on it. Lock it to finalise it. See [Period sign-off](/esg-customer-data#period-sign-off).
 

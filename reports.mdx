@@ -146,7 +146,7 @@ Every run is queued and generated in the background.
 
 Either way, the run appears on the **History** tab as **Pending**, then **Completed** or **Failed**. You get a notification when it's ready.
 
-You don't choose a file format when you run a report from the Library. Most reports produce a CSV. **Emissions Summary Report** and **Data Quality Report** produce JSON. **Brokerage Go-Live & Revenue Commencement** and the NGER, NPI, ASRS S2 and GHG Protocol reports produce Excel files.
+You don't choose a file format when you run a report from the Library. Most reports produce a CSV. **Invoice Batch Export** and **Invoice Sync Export** produce a ZIP. **Emissions Summary Report** and **Data Quality Report** produce JSON. **Brokerage Go-Live & Revenue Commencement** and the NGER, NPI, ASRS S2 and GHG Protocol reports produce Excel files.
 
 ## Schedules
 
@@ -169,8 +169,8 @@ The grid also lists schedules set up from a dashboard or a custom report. **Edit
 Click **New schedule** to add one. The form asks for:
 
 - **Schedule name** and **Report**
-- **Report parameters**, where any date field can **Use relative date** instead of a fixed date: **Since last successful run**, **Last 30 days**, **Last 60 days**, **Last 90 days**, **Previous month**, **Previous quarter**, **Current month** or **Year to date**. Check the first run in **History** to confirm it covers the dates you expect
-- **Output format**: **CSV**, **Excel (XLSX)** or **JSON**. **Interval Consumption Sync Export** and **Invoice Sync Export** are always delivered as CSV
+- **Report parameters**, where any date field can **Use relative date** instead of a fixed date: **Since last successful run**, **Last 30 days**, **Last 60 days**, **Last 90 days**, **Previous month**, **Previous quarter**, **Current month** or **Year to date**. Relative dates suit **Monthly Spend Accrual Report**, **Interval Consumption Sync Export** and **Invoice Sync Export**. For any other report, check in **History** that the first run completes before you rely on the schedule
+- **Output format**: **CSV**, **Excel (XLSX)** or **JSON**. Two reports ignore this choice: **Interval Consumption Sync Export** is always a CSV, and **Invoice Sync Export** is always a ZIP of CSV files and the invoice documents
 - **Recipients**: the **Email addresses** to send to
 - **Schedule configuration**: **Frequency**, **Time**, and the **Day of week**, **Day of month** or **Month** the frequency needs
 - **Enable schedule**
@@ -179,11 +179,11 @@ Click **Create schedule** to save it. Deleting a schedule asks **Delete this sch
 
 Clicking **Schedule** on a Library card opens the same form with the report already chosen. Scheduled runs of standard reports also land in **History**.
 
-Each run emails a link to the file, not an attachment. UMS users in your organisation get a link to **History** and a notification in UMS; other recipients get a download link. For a custom report or dashboard, only the schedule's owner gets the **History** link. The owner is always emailed, even if they aren't listed. **Network Tariff Review** goes only to the owner.
+Each successful run emails a link to the file, not an attachment. A failed run emails nobody. UMS users in your organisation get a link to **History** and a notification in UMS. Other recipients get a download link, which expires after an hour. For a custom report or dashboard, only the schedule's owner gets the **History** link; everyone else gets the download link. The owner is the person who created the schedule. They are always emailed, even if they aren't listed. **Network Tariff Review** goes only to the owner.
 
 ## History
 
-The **History** tab lists recent runs, newest first. Alongside report runs, it includes **Invoice Batch Export** jobs, custom reports exported in the background, and scheduled custom reports and dashboard PDFs. Other people's custom report and dashboard runs aren't shown to you. Filter it with the search box (report name or user), **Status** (**All**, **Completed**, **Pending**, **Failed**) and **From** / **To** dates.
+The **History** tab lists recent runs, newest first. Alongside report runs, it includes **Invoice Batch Export** jobs, custom reports exported in the background, and scheduled custom reports and dashboard PDFs. Other people's custom report and dashboard runs aren't shown to you, nor are runs of reports your role can't open. If your access is limited to certain accounts, you see only your own runs. Filter it with the search box (report name or user), **Status** (**All**, **Completed**, **Pending**, **Failed**) and **From** / **To** dates.
 
 Each row shows the report, who requested it and when, the file format, and its status. A failed run shows its reason. Row actions:
 
