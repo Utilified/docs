@@ -125,7 +125,11 @@ Templates include **Xero bills CSV**, **MYOB service purchases**, **NetSuite ven
   </Step>
 
   <Step title="Mark the payment as made">
-    After your bank or ERP confirms the transfer, click **Mark payment made**. If the payment is rejected, click **Mark rejected**, or **Record rejections** to log which lines failed. From **Payment rejected**, **Reissue rejected lines** creates a new file containing only the rejected invoices.
+    After your bank or ERP confirms the transfer, click **Mark payment made**. If the whole payment is rejected, click **Mark rejected**.
+
+    If only some lines are rejected, click **Record rejections** and list them. The file stays **Sent**, so its other lines aren't paid again by a later run. Click **Mark payment made** once those lines are paid; the rejected ones are left out. **Reissue rejected lines** creates a new file containing only the rejected invoices. A file with rejected lines can't be approved or sent again.
+
+    An invoice marked **May already be paid** on a payment group is on a rejected file where only other lines were recorded as rejected. Open that file and click **Mark payment made** if the invoice was paid, or **Record rejections** if it wasn't. If UMS can't tell whether the file paid an invoice, for example because it's also on a later file, it names the invoice and asks you to record the payment or the rejection first.
   </Step>
 </Steps>
 
