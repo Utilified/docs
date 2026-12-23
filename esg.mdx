@@ -17,7 +17,7 @@ ums_routes:
 Select **ESG** in the **Insights** group of the sidebar (`/esg`).
 
 <Note>
-  ESG is a gated module. **ESG** only appears in the sidebar when your role includes the emissions permission. If you don't see it, contact your administrator. ESG must also be included in your plan. If it isn't, **ESG** shows a lock icon and selecting it opens an upgrade prompt.
+  ESG is a gated module. **ESG** only appears in the sidebar when your role includes the emissions permission. If you don't see it, contact your administrator. ESG must also be included in your plan. If it isn't, **ESG** shows a lock icon and selecting it opens an upgrade prompt. Some plans have a shorter menu that leaves **ESG** out instead of showing it locked.
 </Note>
 
 ESG tracks greenhouse gas emissions across Scope 1, Scope 2 (location and market) and Scope 3. You record activity data against reporting periods, calculate emissions with emission factors, review data quality, and prepare disclosures. For an overview of emissions preparation in UMS, see [emissions](https://utilified.com/products/ums#emissions) on utilified.com.
@@ -27,10 +27,10 @@ ESG tracks greenhouse gas emissions across Scope 1, Scope 2 (location and market
 | Tab                   | Route                    | What it holds                                                    | Create button              |
 | --------------------- | ------------------------ | ---------------------------------------------------------------- | -------------------------- |
 | **Overview**          | `/esg`                   | KPI cards and emissions charts                                    | —                          |
-| **Reporting periods** | `/esg/reporting-periods` | The periods you report emissions against                         | **New Reporting Period**   |
-| **Activity data**     | `/esg/activity`          | Activity records (fuel, electricity and so on) by scope and category | **New Activity Record** |
-| **Targets**           | `/esg/targets`           | Emission-reduction targets with base and target values           | **New Target**             |
-| **Disclosures**       | `/esg/disclosures`       | Disclosure content by section and reporting period               | **New Disclosure**         |
+| **Reporting periods** | `/esg/reporting-periods` | The periods you report emissions against                         | **New reporting period**   |
+| **Activity data**     | `/esg/activity`          | Activity records (fuel, electricity and so on) by scope and category | **New activity record** |
+| **Targets**           | `/esg/targets`           | Emission-reduction targets with base and target values           | **New target**             |
+| **Disclosures**       | `/esg/disclosures`       | Disclosure content by section and reporting period               | **New disclosure**         |
 | **Scope 3**           | `/esg/scope3`            | Scope 3 materiality screening for an **Industry Sector**         | —                          |
 
 Every tab also has three related links at the end of its tab row:
@@ -41,19 +41,19 @@ Every tab also has three related links at the end of its tab row:
 
 ## Overview
 
-The **Overview** tab shows one reporting period at a time, starting with your most recent. It opens with KPI cards:
+The **Overview** tab shows one reporting period at a time, starting with the newest one that has calculations. If none has, it shows the newest period. It opens with KPI cards:
 
-- **Total emissions**: the period's Scope 1, Scope 2 (location-based) and Scope 3 emissions, in tCO2-e
+- **Total emissions**: the period's emissions in tCO2-e, using Scope 2 (location-based)
 - **Open periods**: reporting periods that aren't **Locked**, with a link showing how many you have in total
 - **Active sites**: the active sites you have access to
 - **Open review items**: the period's review items that are still open
 
 Below the cards:
 
-- **Emissions by scope**, titled with the period's name: the period's emissions split by scope. When you have more than one period, choose another in the **Period** picker. Click **Open period** to open it.
+- **Emissions by scope**, titled with the period's name: the period's emissions split by scope. When more than one period has the same coverage (the whole organisation, or the same customer), choose another in the **Period** picker. It lists up to eight of the newest. Click **Open period** to open it.
 - **Utility data completeness** shows connection-days by site and month through yesterday. For example, two connections active for 30 days each account for 60 connection-days. A bill takes precedence over other approved records, followed by accruals. **Missing** counts days with no record or estimate. This breakdown does not change the emissions totals.
-- **Emissions trend by scope (Scope 2 location-based)**: emissions by scope across your recent periods
-- **Reduction targets**, titled with the period's name: progress against your targets for the period
+- **Emissions trend by scope (Scope 2 location-based)**: emissions by scope across the same recent periods. It needs at least two periods
+- **Reduction targets**, titled with the period's name: progress against your targets for the period, each marked **On track**, **Behind** or **No data**. **All targets** opens the **Targets** tab
 
 If you have no reporting periods yet, a get-started message appears above the cards, with a **Set up** button that opens the **Reporting periods** tab.
 
@@ -85,13 +85,13 @@ Estimated activity comes from the connection's forecast or its billing history, 
 
 ### Statuses
 
-A reporting period moves through **Open**, **Collecting data**, **Calculating**, **In review**, **Submitted** and **Locked**. A period shows **Calculating** while **Prepare data** runs. When it finishes, a period the customer has already signed off returns to **Submitted**; any other period moves to **In review**. If a run fails, the period returns to its previous status and the failure appears on **Review items**. **Locked** is final: the period's data is frozen until you unlock it.
+A reporting period moves through **Open**, **Collecting data**, **Calculating**, **In review**, **Submitted** and **Locked**. A period shows **Calculating** while **Prepare data** runs. When it finishes, a period the customer has already signed off returns to **Submitted**; any other period moves to **In review**. If a run fails, the period returns to its previous status. **Review items** usually shows which step failed. **Locked** is final: the period's data is frozen until you unlock it.
 
 A customer's own period can also be signed off by the customer: their portal admin submits it from **In review** and it moves to **Submitted**. A submitted period takes no more data from the customer and its Scope 3 screening is frozen, but you can still run **Prepare data** on it. Lock it to finalise it. See [Period sign-off](/esg-customer-data#period-sign-off).
 
 ### Scope 3 screening
 
-On the period's **Calculations** tab, switch the view to **Scope 3 screening**. It lists the 15 Scope 3 categories with each one's **Status** (**Included**, **Excluded** or **Not relevant**), **Reason**, **tCO2-e** and **Method mix**: the share of its emissions that is **Supplier-specific**, **Average data** or **Spend-based**. Click **Edit** to screen a category. A category you leave out needs a reason, which is recorded in the evidence pack. The screening can't change once the period is submitted or locked.
+On the period's **Calculations** tab, switch the view to **Scope 3 screening**. It lists the 15 Scope 3 categories with each one's **Status** (**Included**, **Excluded**, **Not relevant** or **Not screened**), **Reason**, **tCO2-e** and **Method mix**: the share of its emissions that is **Supplier-specific**, **Average data**, **Spend-based** or **Not recorded**. Click **Edit** to screen a category. A category you leave out needs a reason, which is recorded in the evidence pack. The screening can't change once the period is submitted or locked.
 
 This is separate from the hub's **Scope 3** tab, which screens materiality for an industry sector. For the full workflow, see [Spend-based Scope 3 and supplier data](/guides/spend-based-scope-3).
 
@@ -123,9 +123,9 @@ Each of these buttons opens the report in **Reports** with this period already s
 | **ASRS S2 Climate Disclosure Report**     | Scope 1, Scope 2 location- and market-based and Scope 3 by category, by site, with targets and progress, instruments, intensity and disclosure status                          |
 | **GHG Protocol Corporate Inventory**      | Scope 1, dual Scope 2 and Scope 3 by category, by site                                                                                                                          |
 
-Totals add Scope 1, location-based Scope 2 and, where the framework includes it, Scope 3. The market-based figure is shown beside them, never added. New reporting periods allocate invoice usage by the days that fall in each period. For example, a 30-day bill covering 15 days in June and 15 in July contributes half its usage to each financial year. Other activity follows its start date.
+Totals add Scope 1, location-based Scope 2 and, where the framework includes it, Scope 3. The ASRS S2 and GHG Protocol reports also give a second total that uses market-based Scope 2 instead. The two Scope 2 figures are never added together. New reporting periods allocate invoice usage by the days that fall in each period. For example, a 30-day bill covering 15 days in June and 15 in July contributes half its usage to each financial year. Other activity follows its start date.
 
-Choose **Bill start date** when creating a period to count each whole invoice in the period when it starts. Existing periods retain their original basis. The **Basis of preparation** sheet states the method and warns when it differs from the previous period. NABERS keeps whole bills.
+Choose **Bill start date** when creating a period to count each whole invoice in the period when it starts. You can't change this after the period is created. The **Basis of preparation** sheet states the method and warns when it differs from the previous period.
 
 <Note>
   The NGER and NPI threshold screens are indicative, not an obligation assessment or assurance. They are worked out from your billing data, so they can't account for everything the schemes test. The NGER corporate screen sums every account in your organisation and counts energy consumed only, not energy produced, and your sites may not match NGER facility boundaries. The NPI screen can't assess the 1 tonne in any hour or 20 MW tests, or deduct electricity used for lighting, computing or motive purposes. The NPI report lists the substances to report, but you estimate their quantities yourself with the NPI emission estimation technique manuals.
@@ -144,10 +144,10 @@ The **Reports** tab also has an **Exports** panel with two Excel downloads:
 
 <Steps>
   <Step title="Create the period">
-    On the **Reporting periods** tab, click **New Reporting Period** and set its name, date range and applicable frameworks.
+    On the **Reporting periods** tab, click **New reporting period** and set its name, date range and applicable frameworks.
   </Step>
   <Step title="Add other activity data">
-    Add any activity that doesn't come from invoices, such as fleet fuel or refrigerants, on the **Activity data** tab.
+    Add any activity that doesn't come from invoices, such as fleet fuel or refrigerants, on the **Activity data** tab. Click **New activity record** to add one, or **Import from file** to load many.
   </Step>
   <Step title="Prepare the data">
     Click **Prepare data**. It imports electricity, gas and LPG activity from your invoices, checks for gaps and recalculates. Results appear on the **Calculations** tab once the run finishes and the period moves to **In review** (or back to **Submitted** if the customer has signed it off).
@@ -168,17 +168,17 @@ The **Reports** tab also has an **Exports** panel with two Excel downloads:
 
 ## Reference data
 
-Click **Reference data** in the header of any ESG tab (`/esg/reference-data`). This page holds the shared definitions your calculations draw on. Use the **Reference data type** control in the grid toolbar to switch between types; the create button changes to match.
+Click **Reference data** at the end of the tab row on any ESG tab (`/esg/reference-data`). This page holds the shared definitions your calculations draw on. Use the **Reference data type** control in the grid toolbar to switch between types; the create button changes to match.
 
 | Type                  | What it holds                                                        | Create button            |
 | --------------------- | -------------------------------------------------------------------- | ------------------------ |
-| **Factor Sets**       | Named sets of emission factors, with source, reporting year and effective dates. **Kind** is **Activity** (factors per unit of activity) or **Spend** (factors per unit of spend, for spend-based Scope 3). A spend set also has a **Currency**, a **Price base year** and a sector **Classification**. | **New Factor Set** |
-| **Emission Factors**  | Individual factors by scope, category and region. You add them inside a factor set. | **New Factor Set** |
-| **Equipment**         | Equipment, with type, fuel type and refrigerant type                 | **New Equipment**        |
-| **Instruments**       | Environmental instruments (for example certificates) with quantities and vintage year | **New Instrument** |
-| **Intensity Metrics** | Denominators used to normalise emissions. A metric reads its denominator from a site data type, such as floor area or production, or takes a value entered by hand, such as revenue or FTE. | **New Intensity Metric** |
-| **Value Chain Partners** | Each customer's suppliers and other partners, with **ABN**, **Sector** and **Contact email**. Spend uploads add them. | **New Partner** |
-| **Sector Crosswalk**  | Maps each **Spend category** in customers' spend uploads to a **Sector** of your spend factor set and a **Scope 3 category**. A mapping for one customer overrides the one for **All customers**. | **New Mapping** |
+| **Factor sets**       | Named sets of emission factors, with source, reporting year and effective dates. **Kind** is **Activity** (factors per unit of activity) or **Spend** (factors per unit of spend, for spend-based Scope 3). A spend set also has a **Currency**, a **Price base year** and a sector **Classification**. | **New factor set** |
+| **Emission factors**  | Individual factors by scope, category and region. You add them inside a factor set. | **New factor set** |
+| **Equipment**         | Equipment, with type, fuel type and refrigerant type                 | **New equipment**        |
+| **Instruments**       | Environmental instruments (for example certificates) with quantities and vintage year | **New instrument** |
+| **Intensity metrics** | Denominators used to normalise emissions. A metric reads its denominator from a site data type, such as floor area or production, or takes a value entered by hand, such as revenue or FTE. | **New intensity metric** |
+| **Value chain partners** | Each customer's suppliers and other partners, with **ABN**, **Sector** and **Contact email**. Spend uploads add them. | **New partner** |
+| **Sector crosswalk**  | Maps each **Spend category** in customers' spend uploads to a **Sector** of your spend factor set and a **Scope 3 category**. A mapping for one customer overrides the one for **All customers**. | **New mapping** |
 
 ## Related
 
