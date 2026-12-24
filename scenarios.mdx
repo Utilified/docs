@@ -12,7 +12,7 @@ ums_routes:
 
 Scenarios is where you model what a site or retail account could save. A tariff review re-prices usage on alternative tariffs. A solar and battery study sizes new solar, batteries, generators and EV charging against interval data. You can run both together and draft a [proposal](/proposals) from the results.
 
-Find it in the sidebar under **Commercial** › **Scenarios**. If Scenarios isn't on your organisation's plan, the item shows locked and opens an upgrade prompt.
+Find it in the sidebar under **Commercial** › **Scenarios**. If Scenarios isn't on your organisation's plan, the item shows locked and opens an upgrade prompt. Some plans have a shorter menu that leaves **Scenarios** out instead of showing it locked.
 
 ## Hub tabs
 
@@ -61,7 +61,12 @@ The list shows each scenario's name, status, type, **Scenarios modelled**, perio
 
 ## New scenario
 
-Click **New scenario** to open **Model opportunities**. You can also start it from a site's or retail account's **Model opportunities** action, which fills in the subject for you. You need create access to Modelling.
+Click **New scenario** to open the **New scenario** screen. You need create access to Modelling.
+
+You can also start with the site or retail account already filled in:
+
+- **From a site**: open its **Opportunities** tab and click **New study**. The site's **Model opportunities** header action opens the same tab.
+- **From a retail account**: click **New scenario** on its **Scenarios** card.
 
 ### Where
 
@@ -69,11 +74,11 @@ Choose **Site** or **Retail account**, then pick one. A site can run every measu
 
 ### What to explore
 
-Tick the measures to model, or use a **Quick start**: **Full site assessment**, **Cut demand charges**, **Go solar** or **Tariff check**.
+Tick the measures to model, or use a **Quick start**: **Full site assessment**, **Cut demand charges**, **Go solar** or **Tariff check**. A new scenario starts with every available measure ticked, except **EV charging**. A clone, or a link from another page such as an invoice, can start with fewer.
 
 | Group                | Measures                                                                     |
 | -------------------- | ---------------------------------------------------------------------------- |
-| **Tariffs and demand** | **Tariff optimisation**, **Power factor correction**, **Demand reset**     |
+| **Tariffs and demand** | **Tariff review**, **Power factor correction**, **Demand reset**           |
 | On-site energy       | **Solar PV**, **Battery storage**, **Generator**, **EV charging**             |
 
 A measure you can't pick shows why on its tile. Common reasons:
@@ -84,7 +89,7 @@ A measure you can't pick shows why on its tile. Common reasons:
 
 Where the site already has solar that is underperforming, **Solar PV** offers **Also model repowering**.
 
-With **Tariff optimisation** ticked, the **Tariffs to compare** panel says how many network tariffs are picked. Click **Choose tariffs** to change them. Each is costed against the current tariff over the last twelve months. You can compare up to 20 tariffs.
+With **Tariff review** ticked, the **Tariffs to compare** panel says how many network tariffs are picked. Click **Choose tariffs** to change them. Each is costed against the current tariff over the last twelve months. You can compare up to 20 tariffs.
 
 Tariffs are grouped by whether the site can use them:
 
@@ -102,7 +107,7 @@ When a fact about the site could change the list, the panel asks for it, such as
 
 A result that rests on an assumption says so. The scenario's **Overview** lists what to check under **Confirm before switching tariff**, and the exported report prints the same notes under its tariff table. A draft proposal lists assumptions with its other assumptions. If a tariff isn't confirmed for the site, the proposal shows a warning to acknowledge before it can be issued.
 
-With **Battery storage** ticked, **Battery goal** sets what the battery should prioritise. Every goal is still compared in the results.
+With **Battery storage** ticked, **Battery goal** sets what the battery should prioritise: **Cut the bill**, **Use my own solar**, **Shave peak demand** or **Earn from the market**. A goal that isn't available for the site says why. Every goal is still compared in the results.
 
 With an on-site measure ticked, two more panels appear:
 
@@ -125,7 +130,7 @@ With **Draft a proposal from the results** ticked, the run then drafts a [propos
 
 ### Other ways to start
 
-The header of **Model opportunities** has two more actions:
+The header of the **New scenario** screen has two more actions:
 
 - **Bulk tariff review** reviews many retail accounts across periods. See [Building and comparing scenarios](/guides/building-scenarios).
 - **Screen a portfolio** opens the **Portfolio** tab. It shows only with Solar & Battery Modelling access.
@@ -234,7 +239,7 @@ Hover over a status for the reason.
 
 Modelling existing equipment needs Modelling and Solar & Battery Modelling access. Proposals appear only when Proposals is also enabled for you. Assess a site's solar and battery options using its usage, tariffs and existing equipment. Joule can draft a proposal's narrative from the assessment for you to review and edit.
 
-Declare equipment in the **Energy assets** segment of the site's **Usage** tab. See [Energy assets](/sites#energy-assets). In **Model opportunities**, open **Solar and battery setup** with **Review** and select the equipment to model in **Existing equipment**. Selected existing generators use their declared rating, parallel approval and operating limits. Equipment you don't select remains part of the measured load.
+Declare equipment in the **Energy assets** segment of the site's **Usage** tab. See [Energy assets](/sites#energy-assets). On the **New scenario** screen, open **Solar and battery setup** with **Review** and select the equipment to model in **Existing equipment**. Selected existing generators use their declared rating, parallel approval and operating limits. Equipment you don't select remains part of the measured load.
 
 On the study's **Overview**, **Keep, extend or replace** compares keeping the equipment as it is with running it better, extending it with new solar or battery, repowering solar or replacing a battery. Every figure is against keeping the equipment as it is. **Existing generators** shows each generator's fuel, run hours, starts and Scope 1 emissions where the study inputs support it.
 
