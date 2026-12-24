@@ -1,6 +1,6 @@
 ---
 title: "Organisation settings"
-description: "Configure organisation-wide settings in UMS: general details and sign-in security, accounting, CRM and ticketing integrations, invoice autopilot and alert routing."
+description: "Configure organisation-wide settings in UMS: general details and sign-in security, usage analytics, API keys, accounting, CRM and ticketing integrations, invoice autopilot, alert routing and assessment autopilot."
 ums_routes: ["/settings"]
 ---
 
@@ -11,10 +11,13 @@ These [Settings](/settings) sections affect everyone in your organisation. Open 
 | [**General**](#general) | Organisation | Org admins |
 | [**Users**](#users) | Organisation | Users with access to the users module |
 | [**Plan & billing**](#billing) | Organisation | Org admins |
+| [**Usage analytics**](#usage-analytics) | Organisation | Org admins |
+| [**API keys**](#api-keys) | Access & integrations | Org admins |
 | [**Integrations**](#integrations) | Access & integrations | Org admins |
 | [**Invoice autopilot**](#invoice-autopilot) | Operations | Org admins |
 | [**Validation**](#validation) | Operations | Org admins |
 | [**Alert routing**](#alert-routing) | Operations | Everyone |
+| [**Assessment autopilot**](#assessment-autopilot) | Commercial | Users with solar and battery modelling access |
 
 For the customer portal and single sign-on, see [Portal & custom domain](/settings/portal-domain) and [Portal theme and single sign-on](/settings/white-label).
 
@@ -31,12 +34,13 @@ For the customer portal and single sign-on, see [Portal & custom domain](/settin
 | **Logo** | Choose a PNG or JPEG up to 5 MB and no more than 4096 pixels on either side. Around 400 × 200 px works well. Click **Upload logo**, or **Replace logo** if one is set. |
 | **Details** | **Name**, **Business Name**, **Tax ID** and **Country**. Click **Edit** to change them, then **Save**. **Country** sets the tax name and currency your organisation's figures default to. A site's own country takes priority, and a blank **Country** is treated as Australia. |
 | **Region** | Your **Timezone** (Australian timezones only), used for scheduling, reporting and data processing. |
-| **Sign-in security** | Who must use two-factor authentication, and whether Utilified support can open sessions. See [below](#sign-in-security). |
+| **Sign-in security** | Whether your team and your portal users must use two-factor authentication, and whether Utilified support can open sessions. See [below](#sign-in-security). |
 | **Reference** | Read-only **Organisation ID** (with a copy button) and **Parent organisation**. |
 
 ### Sign-in security
 
-- **Require two-factor authentication**: everyone who signs in with a password also needs a code from an authenticator app or their email. Anyone who hasn't set it up does so at their next sign-in to UMS. People who sign in with SSO use your identity provider's multi-factor authentication instead, and portal users aren't included. Turning the switch on or off asks you to confirm first: **Require two-factor authentication** to turn it on, or **Stop requiring it** to turn it off.
+- **Require two-factor authentication**: everyone who signs in with a password also needs a code from an authenticator app or their email. Anyone who hasn't set it up does so at their next sign-in to UMS. People who sign in with SSO use your identity provider's multi-factor authentication instead. Portal users have their own switch. Turning the switch on or off asks you to confirm first: **Require two-factor authentication** to turn it on, or **Stop requiring it** to turn it off.
+- **Portal users must use two-factor authentication**: the same rule for customers who sign in to your portal with a password. Anyone who hasn't set it up is asked to at their next sign-in, and can't open the portal until they do, so let them know first. Portal users who sign in with SSO use their identity provider's multi-factor authentication. Confirm with **Require it for portal users** to turn it on, or **Stop requiring it** to turn it off.
 - **Allow Utilified support sessions**: lets authorised Utilified staff view your organisation read-only, for up to an hour at a time, to help with support. Each session and its reason appear in **Settings** › **Audit log**. It is on unless you turn it off.
 
 ## Users
@@ -51,16 +55,40 @@ The **Plan & billing** section shows your plan and usage and is where you change
   ![The Plan & billing section showing the current plan and usage meters](/images/settings/billing.png)
 </Frame>
 
+## Usage analytics
+
+**Usage analytics** shows how your users are using UMS and the customer portal. Choose **7 days**, **30 days** or **90 days**, and **All**, **UMS** or **Portal**.
+
+| Part | What it shows |
+| --- | --- |
+| **Active users** | Users with any activity in the period, out of your total seats. Deactivated users and people who haven't accepted their invitation don't count as seats. |
+| **Seat utilisation** | The share of seats that were active. |
+| **Median days active** | The typical number of days an active user used the app in the period. |
+| **Never active** | Seats with no usage in the period. |
+| **Daily active users** | A chart of active users each day, with separate lines for UMS and the portal. |
+| **Users by days active** | How many users are **Occasional** (1–2 days), **Regular** (3–15 days) or **Power** (16 or more days). |
+| **Users by engagement** | A table of each user's **Role**, **App**, **Days active**, **Requests** and **Last active** date. Click a name to open that user's **Activity** tab. |
+
+An arrow beside a figure shows the change from the previous period. **Requests** includes background activity, so use **Days active** to judge engagement.
+
+## API keys
+
+**API keys** lets other systems use UMS without a person signing in. Your plan must include API access.
+
+Click **Create key**, enter a **Name** and choose a **Role**: **Viewer** (read-only, the default), **Member** or **Organisation admin**. Click **Create key** again. The key is shown in full only once, so click **Copy key** and store it safely. Tick the box to confirm you've stored it, then click **Done**. If you lose a key, create a new one.
+
+The table lists each key's **Name**, **Key** (its first characters), **Role**, **Created** date, **Last used** and **Status**. To revoke a key, click the revoke icon on its row, then **Revoke key**. It stops working immediately and can't be restored. It stays in the list as **Revoked**.
+
 ## Integrations
 
 **Integrations** connects accounting, CRM and ticketing systems, and sets up email-triggered imports.
 
-- **Xero**: click **Connect Xero** to create draft brokerage invoices in Xero. To remove the link, click **Disconnect**, then **Disconnect Xero** in the **Disconnect Xero?** confirmation. UMS stops creating draft invoices until you connect again.
+- **Xero**: appears if your plan includes brokerage, or if Xero is already connected. Click **Connect Xero** to create draft brokerage invoices in Xero. To remove the link, click **Disconnect**, then **Disconnect Xero** in the **Disconnect Xero?** confirmation. UMS stops creating draft invoices until you connect again.
 - **Invoice field mapping**: appears once Xero is connected. Choose how brokerage data maps into Xero invoice fields. See [Customising Xero brokerage invoicing](/guides/customising-xero-brokerage-invoicing).
-- **Import email addresses**: dedicated addresses for specific data types, such as accounts, sites or invoices. Files sent to them are processed as bulk imports. They aren't tied to an account, so they suit supplier data feeds.
+- **Import email addresses**: dedicated addresses for specific data types, such as accounts, sites or invoices. Files sent to them are processed as bulk imports. They aren't tied to an account, so they suit supplier data feeds. You can copy or delete an address here, but not add one.
 - **Account import emails**: an account can have its own address. Attachments sent to it become bulk uploads you can track in the inbox and import history.
 - **Recent email-triggered imports**: the latest imports that arrived by email. See [Imports](/imports).
-- **Need another accounting system?**: Xero is the accounting connection available today. Click **Tell us** to say which system you use.
+- **Need another accounting system?**: click **Tell us** to say which system you use. The title reads **Need an accounting system?** if your plan doesn't include brokerage. The panel appears only when [Contact Utilified](/help) is available to you.
 
 ### CRM
 
@@ -113,14 +141,14 @@ Open **Settings → Validation** to manage automatic checks, tariff derivation, 
 | **Use AI for tariff derivation** | Lets the model interpret rate structures the parser can't. Available only when **Derive tariffs from invoices** is on. |
 | **Require AI PASS recommendation** | The AI must also recommend PASS before an invoice passes automatically. |
 
-Turn on **Enable auto-pilot** in **Invoice autopilot** to use automatic validation. You can set namespaces and email notifications independently. Changes are held until you click **Save changes**. **Discard changes** goes back to the saved configuration.
+Turn on **Enable auto-pilot** in **Invoice autopilot** to use automatic validation. The other settings in this table also need **Auto-run validation after invoice creation** ticked, except **Smart validation namespaces**. You can set namespaces and email notifications at any time. Changes are held until you click **Save changes**. **Discard changes** goes back to the saved configuration.
 
 ### Email notifications
 
 Both options start off. Set one or both and select **Save changes**.
 
-- Enter a dollar amount to receive email when a failed invoice’s absolute error variance exceeds it. With a $50 threshold, a $60 undercharge or overcharge qualifies. A $50 difference does not. Clear the amount to turn these emails off.
-- Select **Weekly summary** to receive a count of invoices still awaiting review for each account with outstanding errors. The summary runs on Monday at 7 am in your organisation’s time zone.
+- **Email when absolute error variance exceeds this amount in the invoice currency**: enter an amount to receive an email for each failed invoice whose error variance exceeds it. With a threshold of 50, an undercharge or overcharge of 60 qualifies. A difference of 50 does not. Clear the amount to turn these emails off.
+- **Weekly summary of outstanding errors on Monday at 7 am (organisation time)**: tick to receive a count of invoices still awaiting review for each account with outstanding errors.
 
 Select **Manage alert recipients** and create a separate [alert routing](#alert-routing) rule for each event you want to receive. Use `validation.errors_found` for individual invoices and `validation.weekly_digest` for summaries. Only contacts on the affected account can receive its emails.
 
@@ -150,3 +178,16 @@ Select **Manage alert recipients** and create a separate [alert routing](#alert-
 Click the **Manage recipients** icon on a rule's row. Pick a contact in **Add contact** and click **Add**. Remove a recipient with the delete icon on their row.
 
 Use the **Edit rule** icon to change a rule, or the **Delete rule** icon to remove it along with its recipients. Deleting asks you to confirm: click **Delete rule**.
+
+## Assessment autopilot
+
+**Assessment autopilot** screens your sites and queues the promising ones on **Scenarios** › **Opportunities**. Only org admins can change it. A person always issues the proposal.
+
+| Setting | What it does |
+| --- | --- |
+| **Mode** | **Off** does nothing automatically. **Assist** screens sites as their interval data arrives, runs a full solar and battery study for the promising ones and queues them for review. **Auto** can be selected only if Utilified has enabled it for your organisation. |
+| **Thresholds** | **Minimum NPV**, **Maximum payback (years)** and **Minimum annual import (kWh)** decide which sites get a full study. **Studies per day** caps how many start. The rest wait for the next day. |
+| **Tariff reviews** | Tick **Screen for tariff reviews** to also look for a cheaper network tariff, power factor correction and demand reset. It has its own **Minimum annual saving**, **Minimum annual spend** and **Tariff reviews per day**. |
+| **Scope** | Limits the autopilot to the **Accounts** and **Sites** you pick. An account includes the accounts beneath it. Leave both empty to cover every site. |
+
+Click **Save** to apply your changes.

@@ -9,7 +9,7 @@ The **Account** group of [Settings](/settings) holds the settings that apply onl
 | Section | What it covers |
 | --- | --- |
 | [**Profile**](#profile) | Your photo and personal details, and what your role lets you do |
-| [**Security**](#security) | Your password and two-factor authentication |
+| [**Security**](#security) | Your password, two-factor authentication, linked Claude sign-in and sessions |
 | [**Appearance**](#appearance) | The theme on this device, page tours and feedback prompts |
 | [**Notifications**](#notifications) | Desktop notifications and the notification types you receive |
 
@@ -36,19 +36,15 @@ The **Account** group of [Settings](/settings) holds the settings that apply onl
 
 Click **Change password**, enter your **Current password**, then a **New password** and **Confirm new password**. The new password needs at least 12 characters and must differ from the current one.
 
-### Sign in with Claude
-
-If you’ve linked a Claude account, **Settings** › **Security** shows its email address and when you last used it to sign in.
-
-To remove this sign-in method, click **Unlink**, then **Unlink Claude**. If Claude is your only way to sign in, click **Email me a password link** instead. Follow the link in the email to set a password. Setting the password unlinks Claude.
-
-Resetting your password also unlinks Claude. Your connected apps stay connected. Using Claude to sign in again with the same verified email address links the account again.
+Changing or resetting your password signs you out on every device, including the one you're using, and disconnects your connected apps. Sign in again with the new password, then reconnect the apps. Resetting it from an emailed link also unlinks [Claude](#sign-in-with-claude).
 
 ### Two-factor authentication
 
 The **Two-factor authentication** panel shows **On** or **Off** and lists each method you have set up. Two-factor authentication asks for a code from your phone or email as well as your password when you sign in.
 
-Your organisation may require it. If an org admin has turned on **Require two-factor authentication**, you set it up at your next sign-in. See [Organisation settings](/settings/organisation#sign-in-security).
+If you joined by invitation, email verification is already set up, so the panel starts as **On** and you enter an emailed code when you sign in with your password.
+
+Your organisation may require two-factor authentication. If an org admin has turned on **Require two-factor authentication** and you have no method set up, you add one at your next sign-in. See [Organisation settings](/settings/organisation#sign-in-security).
 
 <Steps>
   <Step title="Start setup">
@@ -71,19 +67,23 @@ Your organisation may require it. If an org admin has turned on **Require two-fa
 To manage a method, use the controls on its row:
 
 - **Regenerate**, on the backup codes row, asks for your password, then shows a new set. Your old codes stop working.
-- The **Remove device** icon asks for your password before it removes the method.
+- The **Remove device** icon asks for your password before it removes the method. Removing a method signs you out on your other devices and disconnects connected apps. If two-factor authentication is required for you, you can't remove your last authenticator app or email method until you add another. Backup codes don't count.
 
-If you lose your authenticator app and your backup codes, an org admin can reset your two-factor authentication from your user record. You then set it up again at your next sign-in.
+If you lose your authenticator app and your backup codes, an org admin can reset your two-factor authentication from your user record. This signs you out everywhere. If two-factor authentication is required for you, you set it up again at your next sign-in. Otherwise, turn it on again here in **Security**.
 
 ### Sign in with Claude
 
-If you've signed in with Claude, the **Sign in with Claude** panel shows the linked Claude email and when you last used it.
+If you've linked a Claude account, the **Sign in with Claude** panel shows its email address and when you last used it to sign in.
 
-Click **Unlink**, then **Unlink Claude**, to stop that Claude account signing you in. AI apps you've connected stay connected. Clicking **Continue with Claude** on the sign-in page again links it again.
+To remove this sign-in method, click **Unlink**, then **Unlink Claude**. Apps you've connected stay connected. Clicking **Continue with Claude** on the sign-in page again links it again.
 
-If you have no password, Claude is the only way you sign in, so the panel shows **Email me a password link** instead. Setting a password from that link also unlinks Claude.
+If Claude is your only way to sign in, the panel shows **Email me a password link** instead. Follow the link in the email to set a password. This unlinks Claude, and like any password reset it signs you out everywhere and disconnects your connected apps.
 
-Organisation admins see the same panel on another user's **Profile** tab. Unlinking there signs that user out everywhere. If the user has no password, deactivate them to stop their access.
+Org admins can unlink Claude for another user. See [Remove a member's Claude sign-in](/guides/setting-up-a-user#the-user-record).
+
+### Sessions
+
+If you've lost a device or are worried about access to your account, click **Sign out of all devices**, then **Sign out everywhere**. This ends your sessions on every device, including the one you're using, and disconnects connected apps. Some apps may keep access for a short time.
 
 ## Appearance
 
