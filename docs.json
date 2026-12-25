@@ -170,6 +170,7 @@
           "emp/tender-updates",
           "emp/history",
           "emp/messages",
+          "emp/joule",
           "emp/settings"
         ]
       },
