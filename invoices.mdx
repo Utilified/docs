@@ -131,7 +131,7 @@ Header actions depend on the record's state:
 | **Migrate to UMS** | Extraction has produced data. Creates the invoices. |
 | **Reprocess from inbox** | The file came from an email and isn't processing. Re-runs the whole email pipeline. Asks **Reprocess this email from the inbox?**, because it deletes the existing import records and OCR data. |
 | **Retry** (from scratch) | A directly uploaded file that failed or is in review. Retries processing from scratch. |
-| **Force process** | Shown alongside **Retry**. Bypasses the page-limit and validation gates. |
+| **Force process** | Shown alongside **Retry**. Bypasses the file size and page limits and the validation gates. See [Files over the size or page limit](/guides/utiliread-review#files-over-the-size-or-page-limit). |
 | **Re-run AI extraction** | A directly uploaded file with OCR output. Keeps the OCR data. |
 | **Re-run OCR** | Any directly uploaded file. Discards the extracted data, so it asks **Re-run OCR from scratch?** first. |
 | **Export CSV** | Extraction has produced data. Downloads `utiliread-<id>.csv`. |
