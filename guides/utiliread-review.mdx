@@ -19,6 +19,8 @@ Extraction records appear under **Invoices** › **Uploads** (see [Invoices](/in
 
 A UtiliRead record moves from **Queued** to **In progress** to **Success**, or to **Failed** if processing breaks. When extraction succeeds but confidence is low on key fields, the record lands in **Needs review** and waits for a person. A record can also show **Duplicate**, or **Plan limit reached** when your organisation's plan didn't allow it to be extracted (see [Upload queue](/invoices#upload-queue)).
 
+A PDF over 15 MB or 8 pages also lands in **Needs review**, before anything is extracted. See [Files over the size or page limit](#files-over-the-size-or-page-limit).
+
 <Note>
   Only records in **Needs review** (or with a past review) show a **Review** tab. A **Success** record needs no field resolution, so you can migrate it directly.
 </Note>
@@ -38,6 +40,17 @@ Go to **Invoices** › **Uploads**. The **Upload queue** strip counts records in
     The **Overview** tab shows the source document beside the extracted metadata. Use the zoom and rotate controls to read the original. Cross-check the values in the **Invoices**, **Connections**, **Line items** and **Raw output** tabs against the document. To correct a value before you migrate, double-click its cell on the **Invoices** or **Line items** tab. See [Editing extracted data](/invoices#editing-extracted-data).
   </Step>
 </Steps>
+
+## Files over the size or page limit
+
+UtiliRead doesn't extract a PDF over 15 MB or 8 pages by itself. It holds the record in **Needs review**, and the **Review Reason** reads *file too large* or *page limit exceeded*. There are no fields to resolve, because nothing has been read yet.
+
+Check the document, then choose what to do:
+
+- **Extract it anyway**: click **Force process**. This bypasses both limits. For a file that arrived by email, the button is on the email in the [Inbox](/inbox).
+- **Split it**: upload the file again as smaller PDFs. You must do this for a PDF over 100 pages, which **Force process** can't extract.
+
+**Retry** applies the same limits, so it holds the file again.
 
 ## Resolve the flagged fields
 
