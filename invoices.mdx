@@ -1,7 +1,7 @@
 ---
 title: "Invoices"
 description: "The Invoices hub in UMS: the invoice list, uploads and UtiliRead extraction, import batches, the review activity log, and each invoice's detail page."
-ums_routes: ["/invoices", "/invoices/uploads", "/invoices/uploads/[id]", "/import/batches/[id]", "/invoices/activity", "/invoices/[id]"]
+ums_routes: ["/invoices", "/invoices/my-work", "/invoices/uploads", "/invoices/uploads/[id]", "/import/batches/[id]", "/invoices/activity", "/invoices/[id]"]
 ---
 
 Open **Invoices** from the **Operations** group in the sidebar. It is the hub for every energy invoice in UMS, from upload and extraction through validation, exceptions and payment.
@@ -20,6 +20,14 @@ The sidebar link opens the **Overview** tab. Validation and exceptions have thei
 | **Activity** | A log of review actions taken on invoices, with revert. |
 
 All six tabs need the Invoices permission.
+
+## My work
+
+Click **My work** on the **Overview** tab to see what is waiting on you: open billing errors assigned to you and payment files awaiting your approval.
+
+Columns are **Work** (**Billing error** or **Approval**), **Record**, **Account** and **Status**. Click the record to open it. The list updates when you come back to the page, or click **Refresh**.
+
+You need access to invoices and validation to see this list. For billing errors, see [Dispute a billing error](/guides/invoice-validation#dispute-a-billing-error). For approvals, see [Payments](/payments).
 
 ## Invoices list
 
@@ -93,7 +101,9 @@ The status views sit at the start of the list's toolbar: **Needs review** (faile
 
 A file a customer uploaded through the white-label portal shows an **Uploaded by customer** chip in the **Type** column. Choose **Portal** under **Type** in **Quick filters** to see only those. Customers can upload only when **Invoice upload (opt-in)** is on for their account under **Details** › **Portal** (see [Accounts](/accounts#details-tab)).
 
-Row actions are **View details** (opens the upload's detail page), **View invoice** (opens the invoice it created) and **Retry** (for failed or in-review uploads with a linked UtiliRead record). Supplier template and spreadsheet imports without a UtiliRead record have no **Retry** action. To retry several at once, select them and click **Retry selected** on the selection bar above the list. It starts straight away, with no confirmation. Uploads without an extraction record, such as CSV imports, are skipped.
+Row actions are **View details** (opens the upload's detail page, or **Upload details** when there is no UtiliRead record), **View invoice** (opens the invoice it created) and **Retry** (for failed or in-review uploads with a linked UtiliRead record). Supplier template and spreadsheet imports without a UtiliRead record have no **Retry** action. To retry several at once, select them and click **Retry selected** on the selection bar above the list. It starts straight away, with no confirmation. Uploads without an extraction record, such as CSV imports, are skipped.
+
+**Upload details** shows the file, its status, when it was uploaded, how many invoices it is linked to, and why it was held or failed, with what to do next.
 
 Upload statuses: **In progress**, **Imported**, **Needs review**, **Duplicate**, **Failed**, **Passed**, **Success**, **Excluded**, **Merged** and **Plan limit reached**.
 
@@ -101,7 +111,7 @@ Upload statuses: **In progress**, **Imported**, **Needs review**, **Duplicate**,
 
 ### Upload detail
 
-Click a row to open its detail page, titled `Upload #id` with the file name underneath. Tabs:
+Click a row with a UtiliRead record to open its detail page, titled `Upload #id` with the file name underneath. Tabs:
 
 | Tab | What it shows |
 | --- | --- |
