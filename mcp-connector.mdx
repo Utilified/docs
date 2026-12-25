@@ -38,11 +38,12 @@ If the app registered itself with Utilified, the screen also shows **Unverified 
 
 Financial changes cover:
 
-- **Invoices**: creating, adjusting, reversing and bulk updating invoices and their charges, importing an invoice from a link, and reprocessing inbox emails in bulk. Editing an invoice's amounts, dates, number, supplier or retail account, making it inactive, or leaving it out of payment files also counts.
-- **Validation**: accepting, releasing and reopening validation results, any bulk validation action, resolving invoice exceptions, and recording or updating billing errors.
+- **Invoices**: creating, adjusting, reversing and bulk updating invoices and their charges, correcting, merging or deleting an invoice's connection records, importing an invoice from a link, and reprocessing inbox emails in bulk. Editing an invoice's amounts, dates, number, supplier or retail account, making it inactive, or leaving it out of payment files also counts.
+- **Validation**: accepting, releasing and reopening validation results, any bulk validation action, resolving invoice exceptions or snoozing them in bulk, and recording or updating billing errors.
 - **Payments**: creating, changing, approving and processing payment files, and changing payment groups.
 - **Suppliers and retail accounts**: creating and editing suppliers, including their bank details, creating a retail account, and linking one to an agreement. Changing a retail account's supplier, account, account number, payment terms, payment file, validation or balance settings also counts, as does making it active or inactive.
-- **Ledger records**: adding, changing and deleting retail account transactions, and moving a payment to another invoice.
+- **Ledger records**: adding, changing and deleting retail account transactions, deleting an invoice's ledger row, moving a payment to another invoice, and recording or reversing a supplier payment transfer between retail accounts.
+- **Imports**: bulk imports of invoices and their line items, retail accounts, retail account ledger transactions and payment file history.
 - **Service fees**: raising invoices for client service fees.
 - **Automation settings**: Joule's invoice review settings, which decide which invoices pass without a person, and the [assessment autopilot](/scenarios#opportunities-tab) settings.
 
@@ -113,8 +114,9 @@ A workflow gives your assistant instructions. It uses your existing access. Revi
 In assistants that support them, some answers come with an interactive view beside the text:
 
 - **An invoice**: its charges, GST, payment status and validation result.
+- **Open invoice exceptions**: each one's supplier, account and amount due.
 - **Usage for a site or connection**: daily or interval usage, split by time of use.
-- **Load and demand for a site or connection**: the average day, peak demand by month and an hour-by-hour heatmap.
+- **Load and demand for a site or connection**: the average weekday and weekend day, and peak demand by month. Ask for the hour-by-hour view to add it.
 
 The views only show data. Their buttons send a question to the chat or open UMS.
 
