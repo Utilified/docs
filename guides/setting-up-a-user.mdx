@@ -25,8 +25,8 @@ A row of counts sits above the users table. Click a count to filter the table to
 | --- | --- |
 | **All users** | Everyone in your organisation |
 | **Active** | Users who can sign in |
-| **Invited** | Users invited in the last 14 days who haven't registered yet |
-| **Invite expired** | Users invited more than 14 days ago who still haven't registered |
+| **Invited** | Users invited in the last 3 days who haven't registered yet |
+| **Invite expired** | Users invited more than 3 days ago who still haven't registered |
 | **Dormant** | Users who have been active before, but not in the last 30 days |
 | **Never active** | Users who have never signed in or used UMS |
 | **Deactivated** | Users whose access you have turned off |
@@ -52,7 +52,7 @@ A row of counts sits above the users table. Click a count to filter the table to
 </Steps>
 
 <Note>
-  The link in the email expires after 3 days, although the user still shows as **Invited** for 14 days. If the link has expired, use **Resend invitation** on the user's row. Resending stops the earlier link working.
+  The link in the email expires after 3 days, and the user then shows as **Invite expired**. If the link has expired, use **Resend invitation** on the user's row. Resending stops the earlier link working.
 </Note>
 
 New users start with email two-factor authentication on. When they sign in with their password, they enter a code sent to their email. They can add an authenticator app with **Add method** in [Security](/settings/personal#two-factor-authentication).
@@ -88,8 +88,8 @@ Tick several users to act on them together: **Resend invitations**, **Deactivate
 
 | Status | Meaning |
 | --- | --- |
-| **Invited** | Invited in the last 14 days, not yet registered. The emailed link works for only 3 days. |
-| **Invite expired** | Invited more than 14 days ago, not yet registered. Resend the invitation. |
+| **Invited** | Invited in the last 3 days, not yet registered |
+| **Invite expired** | Invited more than 3 days ago, not yet registered. The emailed link no longer works, so resend the invitation. |
 | **Active** | Registered and able to sign in |
 | **Deactivated** | Access turned off |
 
