@@ -13,7 +13,7 @@ ums_routes: ["/help", "/help/requests", "/help/requests/[id]", "/help/chat"]
 
 | Tab | What it shows | When it appears |
 | --- | --- | --- |
-| **Docs** | A **Documentation** link that opens this site in a new tab, a **My requests** link, and a **Contact Utilified** button | Always |
+| **Docs** | A **Documentation** link that opens this site in a new tab, and a **Contact Utilified** button | Always |
 | **My requests** | Your requests to Utilified. An org admin sees every request in the organisation. | Always |
 | **Chat** | Where your team answers chats from your customer portal users | Only when enabled for your organisation |
 
@@ -39,6 +39,8 @@ The panel opens on a chat. The assistant answers from these docs and your own re
 </Steps>
 
 The assistant never sends anything itself. A drafted request always goes to a review step first.
+
+Questions to the assistant count toward the same daily usage limit as [Joule](/joule#limits). If you've reached it, asking a question takes you to the review step, which says the assistant is unavailable. You can still send your request to Utilified from there.
 
 ## Review and send a request
 
