@@ -132,7 +132,7 @@ These are the placeholders you can use in the description template. They resolve
 
 These resolve once per invoice rather than per line:
 
-- **Reference** — the Xero invoice reference. Can use a group field (see below) or any per-revenue field, or **Literal value**. Choose **Use default** to keep the default.
+- **Reference** — the Xero invoice reference. Can use a group field (see below) or any per-revenue field, or **Literal value**. A per-revenue field takes its value from the invoice's first line. With **Use default**, the invoice has no reference.
 - **Invoice Date** — defaults to today.
 - **Due Date** — defaults to the Xero contact's payment terms.
 
@@ -169,7 +169,7 @@ Start a raise with **Raise invoice** on **Brokerage** › **Invoices & RCTIs** (
     Choose one or more suppliers whose unbilled revenue you want to bill. Each root supplier is raised as its own invoice. Description editing comes two steps later.
   </Step>
   <Step title="Unbilled revenue">
-    Select the revenue rows to include on the invoice.
+    Every row is already ticked. Untick any you don't want to bill.
   </Step>
   <Step title="Adjust fields">
     Override how brokerage data maps into invoice fields **for this raise only**.
@@ -199,7 +199,7 @@ When a field is set in more than one place, UMS resolves it in this order — la
     Whatever you saved in **Settings → Integrations**.
   </Step>
   <Step title="Per-raise override">
-    Anything you set in the wizard's **Adjust fields** step. For an invoice raised when you accept an RCTI, the supplier's **RCTI account code** under **Supplier billing** applies here instead, to every line.
+    Anything you set in the wizard's **Adjust fields** step. For an invoice raised when you accept an RCTI, the supplier's **RCTI account code** under **Supplier billing** applies here instead, to every line. The **Reference** on an invoice raised from an RCTI is always the RCTI number, whatever your mapping says.
   </Step>
   <Step title="Built-in fallbacks">
     If account code or tax type is still empty, UMS uses your **Default account code** / **Default tax type**, then the platform defaults `200` and `OUTPUT`. An empty description falls back to `<NMI/MIRN> — Brokerage for <period>`.
