@@ -96,6 +96,10 @@ If the email already produced invoices, reprocessing asks you to confirm **Delet
 
 Selecting a message opens its sender, recipient, date and linked account, the email body, its attachments and the pipeline result, including any duplicates detected and invoices created. Click the type chip to change the classification, or the status chip to change the status.
 
+In the split view, a message with the type **Rate Change Notice** also shows **Connections in this notice**. UMS searches the notice's stored PDF, CSV and XLSX files for NMIs and MIRNs, and lists the [connections](/connections) it finds. The [agreement](/agreements) shown is one whose dates for that connection cover the day the notice arrived, with the dates of the latest contract rate card loaded on it. None is shown if you can't open it. Below the list are identifiers that are not in UMS and a count of connections outside your access. A warning says when one of these files was not searched, or not in full. Prices are not read.
+
+A new message's files take a few minutes to be stored; click **Search again** to look for them. A file sent beside a bill is not kept. If an older message is marked **Skipped — non-invoice category**, has no bill and has none of its files stored, **Reprocess** can store its PDF, CSV and XLSX files.
+
 The toolbar has **Forward to me**, **Reprocess** (when the message can be reprocessed), **Mark excluded**, **Archive**, **Refresh** and **Close**.
 
 A message opened on its own page (`/inbox/[id]`) has two header actions: **Forward email** and **Reprocess with OCR**. Its **More actions** menu has **Archive email** and **Delete email**. Deleting is permanent and asks you to confirm.
