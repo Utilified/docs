@@ -16,7 +16,14 @@ Data feeds bring external data into UMS for an account. They are organised in th
 - **Data source** — where the feed's data comes from. A feed can have several sources.
 - **Data source file** — a file a source delivered, and how its processing went
 
-Depending on the file type and how its source is set up, a file is processed as an invoice or creates [site data](/site-data) records. A site data record created this way links back to its file.
+Data feeds process CSV and Excel files, but a source set to **Code map** reads CSV files only. Data feeds don't process PDFs. Send PDF invoices to the account's [inbox](/inbox) instead.
+
+What happens to a CSV or Excel file depends on its source's **Preprocess Function** setting:
+
+- **Standard** — UMS tries to read a file that arrives by SFTP, or that you upload, as an invoice. If it doesn't recognise the layout, no invoice is created. An emailed file is stored but not processed.
+- **Code map** — the file creates [site data](/site-data) records, and each record links back to the file. See [Feeds that use codes](#feeds-that-use-codes).
+
+Only Utilified can set a source to anything other than **Standard**.
 
 <Note>
   Data feeds need a plan that includes them. You also need access to the Accounts module; without it the **Data feeds** tab isn't shown.
@@ -61,6 +68,7 @@ The grid includes these columns:
 | **Data feed**   | The feed the source belongs to       |
 | **Origin**      | Where files come from: SFTP or Email |
 | **Source ID**   | The path or email tag for the source |
+| **Preprocess**  | The source's **Preprocess Function** |
 | **Active**      | An **Active** or **Inactive** chip   |
 
 UMS fetches new files from active SFTP sources once a day.
