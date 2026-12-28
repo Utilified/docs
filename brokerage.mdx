@@ -30,7 +30,7 @@ The Brokerage hub tracks the commission you earn on energy contracts. You record
 | --- | --- | --- | --- |
 | **Overview** | `/brokerage` | — | Month-end to-dos, headline tiles, billed and forecast chart, renewals and suppliers |
 | **Contracts** | `/brokerage/records` | **All**, **Active**, **Ended**, **Ready to close**, **Missing tariff**, **Pending**, **No revenue**, **Overlapping** | Brokerage contracts (records) |
-| **Revenue** | `/brokerage/revenue` | **Lines**, **Grouped**, **Coverage** | Revenue lines per connection and period |
+| **Revenue** | `/brokerage/revenue` | **Lines**, **Grouped**, **Coverage**, **Recoveries** | Revenue lines per connection and period |
 | **Runs** | `/brokerage/runs` | **All**, **Drafts**, **Awaiting approval**, **Committed**, **Failed** | Calculation runs |
 | **Invoices & RCTIs** | `/brokerage/invoices` | **Invoices**, **RCTIs**, **Service fees**, **Supplier billing** | Invoices you raised, supplier statements, portal service fees, and how each supplier pays |
 | **Analytics** | `/brokerage/analytics` | — | Value at risk, growth and performance |
@@ -45,10 +45,11 @@ The **Month end** panel lists what needs doing. Each item links to the view that
 - **Open gaps (last 3 months)**, with the value at risk
 - **Contracts ready to close**
 
-The tiles above it show **Billed this month** (recurring and once-off), **Forecast this month**, **Contracted balance** and **Outstanding receivables**, plus **Portal plans via brokerage** when there is data for it. Receivables count only invoices in your organisation's currency that UMS can match to the connected Xero organisation, with a balance checked in the last 48 hours. Below are the **Billed and forecast** chart (which also plots the contracted balance), **Renewals in the next 6 months** and **Suppliers** (billed over 12 months, unbilled, outstanding and RCTI variance per supplier).
+The tiles above it show **Billed this month** (recurring and once-off), **Forecast this month**, **Contracted balance**, **Portal plans via brokerage** and **Outstanding receivables**. Receivables count only invoices in your organisation's currency that UMS can match to the connected Xero organisation, with a balance checked in the last 48 hours. Below are the **Billed and forecast** chart (which also plots the contracted balance), **Renewals in the next 6 months** and **Suppliers** (billed over 12 months, unbilled, outstanding and RCTI variance per supplier).
 
 ### Contracts
 
+{/* screenshot-stale */}
 <Frame>
   ![Brokerage contracts list](/images/brokerage/brokerage-list.png)
 </Frame>
@@ -57,7 +58,7 @@ The tiles above it show **Billed this month** (recurring and once-off), **Foreca
 | --- | --- |
 | **Agreement** | The agreement the contract earns commission on |
 | **External ID** | The contract's opportunity ID |
-| **Lifecycle** | Pending, Active, Ended, Closed or Merged, with a chip for each problem: **Overlaps**, **Missing rate**, **Past end** (uninvoiced revenue after the end date) or **No revenue** (none after 90 days). Hover for the reasons. |
+| **Lifecycle** | Pending, Active, Ended, Closed or Merged, with a chip for each problem: **Overlaps**, **Missing rate**, **Past end** (the contract has ended and still has uninvoiced revenue) or **No revenue** (none after 90 days). In the **Ready to close** view, each contract also has a **Ready to close** chip. Hover for the reasons. |
 | **Start** / **End** | The contract's dates |
 | **Supplier** / **Account** | The agreement's supplier and account |
 | **Rate type** / **Rate** | How commission is calculated |
@@ -69,9 +70,13 @@ An agreement can have only one open record (not Closed or Merged) for any date, 
 
 ### Revenue
 
-- **Lines**: one row per revenue line, with **Agreement**, **Connection**, **Rate**, **Start**, **End**, **Quantity**, **Revenue**, **Invoice ID**, **Status** and **Source**. Select rows to **Set invoice ID**, **Mark invoiced**, **Unmark invoiced**, **Mark actual**, **Unmark actual**, **Dismiss adjustments** or **Delete**. Calculated and draft lines are read-only. **Dismiss adjustments** applies only to unbilled adjustments that a committed run proposed. It needs brokerage admin access, and an approver if the run required approval.
+- **Lines**: one row per revenue line, with **Agreement**, **Connection**, **Rate**, **Start**, **End**, **Quantity**, **Revenue**, **Invoice ID**, **Status** and **Source**. Select rows to **Set invoice ID**, **Mark invoiced**, **Unmark invoiced**, **Mark actual**, **Unmark actual**, **Dismiss adjustments** or **Delete**. Calculated and draft lines are read-only, except that **Delete** also works on calculated lines. **Delete** refuses a selection that includes lines on an RCTI. It skips lines on a live invoice and lines with adjustments, along with those adjustments. A later run over the same periods calculates deleted calculated lines again. **Delete** needs brokerage admin access. **Dismiss adjustments** applies only to unbilled adjustments that a committed run proposed. It needs brokerage admin access, and an approver if the run required approval.
 - **Grouped**: revenue grouped by external invoice ID, with total, actual and invoiced amounts and counts per invoice.
 - **Coverage**: each connection by month, filtered by **From**, **To**, **Supplier**, **Status** and **Reason**. Click a cell to open its **Revenue lines**, **Invoices** or **Meter reads**. On a gap you can also **Assign follow-up** to give it an owner and a date, or **Record install date** if it's not installed. See [Gaps](/guides/brokerage-revenue-and-invoicing#gaps). When new data has landed for billed periods, **Rerun N backfilled periods** appears.
+- **Recoveries**: the coverage gaps someone was assigned, and what proves each one was recovered. A gap appears here once you assign it a follow-up in **Coverage**. The columns are **Connection**, **Contract**, **Supplier**, **Month**, **Status**, **Owner**, **Follow-up**, **Estimated exposure**, **Verified recovery** and **Proven by**. Three tiles sum them up:
+  - **Estimated exposure**: the value of gaps still open, at each contract's run rate.
+  - **Verified recovery**: the value of gaps fully on an accepted RCTI or an invoice paid in Xero.
+  - **Awaiting proof**: the number of gaps covered by revenue that isn't yet accepted or paid. They count in neither value.
 
 Open a line to correct it with **Adjust or override** or **Move to another opportunity ID**. See [Correcting revenue](/guides/brokerage-revenue-and-invoicing#correcting-revenue).
 
@@ -146,6 +151,8 @@ Open an RCTI from **Invoices & RCTIs** › **RCTIs**. Its tabs are **Overview** 
 | **Uploaded** | **Accept**; **Delete** (in the **More** menu) |
 | **Accepted** | **Raise invoice in Xero**, if the RCTI was accepted without an external invoice number |
 
+If the RCTI was accepted without Xero and without an external invoice number, its rows are marked as billed under the RCTI number. **Raise invoice in Xero** then warns you, and you must tick **Take these rows back and bill them in Xero** before you can raise. Only do this if the supplier hasn't already been invoiced for them.
+
 **Delete** asks **Delete this RCTI?**; click **Delete RCTI** to go ahead. Deleting an RCTI returns its rows to the calculated figures and removes rows it added. UMS refuses if a supplier file split one of the RCTI's rows out of a longer calculated period, because it can't put the calculated revenue back. Keep the RCTI and record any correction as an adjustment on a later statement.
 
 ## Import
@@ -171,6 +178,7 @@ Scheduled runs always wait for approval. Manual and backfill runs wait only when
 | Contract lifecycle | Pending, Active, Ended, Closed, Merged |
 | Revenue line | Calculated, Invoiced (Xero), Invoiced (RCTI), Invoiced externally, Paid |
 | Coverage cell | Billed, Calculated, RCTI, Gap, Excluded |
+| Tracked gap | Open, Awaiting proof, Recovered, No longer expected |
 | Run state | Draft, Awaiting approval, Committed, Invoiced, Discarded, Failed |
 | Invoice | Pending, Draft, Authorised, Paid, Voided, Error |
 | RCTI | Uploaded, Accepted |

@@ -53,13 +53,13 @@ You can see and change each supplier's method under **Invoices & RCTIs** → **S
     - Without approval rules, click **Commit run**.
     - When the run needs approval, click **Submit for approval**. An approver reviews the **Approval** tab and clicks **Approve** (or **Reject**). See [Approvals](#approvals) for when a run needs one.
 
-    Approving a run raises invoices for every recipient that isn't held or paid by RCTI. On the **Approval** tab you can **Hold** a recipient to keep it out of this invoice, and **Release hold** later.
+    Approving a run raises invoices for every recipient that isn't held or paid by RCTI. On the **Approval** tab you can **Hold** a recipient to keep it out of this invoice, and **Release hold** later. If you release it after the run is approved, UMS raises that recipient's invoice automatically. Lines that need review, or that are waiting on a supplier's RCTI, aren't invoiced.
   </Step>
   <Step title="Raise the invoice">
     If invoices weren't raised on approval, open the committed run and click **Raise invoice** (or start from **Invoices & RCTIs**). The **Raise invoice from unbilled revenue** wizard walks through:
 
     1. **Select suppliers** (skipped when you start from a run, or the supplier is already chosen)
-    2. **Unbilled revenue** — tick the lines to bill
+    2. **Unbilled revenue** — every line is already ticked, so untick any you don't want to bill
     3. **Adjust fields** — override the description, account code, tax type or reference for this invoice only
     4. **Billing contact** — the Xero contact to bill (skipped when the recipient's linked contact is found, or there are several recipients)
     5. **Preview & raise** — check the lines and totals, then click **Raise invoice — $X across N line items**
@@ -90,7 +90,7 @@ The wizard has two steps:
 
 <Steps>
   <Step title="Records">
-    Narrow the list with the filters: **Root Supplier**, **Root Account**, **Connection**, **External ID**, **Status**, **Rate Type**, **Start Date (From)** and **End Date (To)**, then click **Apply Filters**. Add a contract with **Add to Selection** on its row, or tick several and click **Add Selected (N)**. **Select All (N)** adds every contract the filters found. **Selected Records** shows what you've picked, with counts by status.
+    No contracts are listed until you apply the filters. Open the **Filters** panel, which starts collapsed, and narrow the list by **Root Supplier**, **Root Account**, **Connection**, **External ID**, **Status**, **Rate Type**, **Start Date (From)** and **End Date (To)**. **Status** starts on **Open** and **Pending**. Then click **Apply Filters**. Add a contract with **Add to Selection** on its row, or tick several and click **Add Selected (N)**. **Select All (N)** adds every contract the filters found. **Selected Records** shows what you've picked, with counts by status.
   </Step>
   <Step title="Review">
     Check the totals, then set the options:
@@ -155,6 +155,7 @@ When a supplier sends you a statement of what it is paying (a recipient-created 
     When the import finishes, click **Open RCTI**. The RCTI opens with the **Accept RCTI** dialog already showing:
 
     - **Raise invoice in Xero** starts on or off from the supplier's **Raise RCTI invoice in Xero** setting under **Supplier billing**. With it on, the whole statement is billed to that supplier on one invoice, whatever each contract's recipient. Rows that need review or are held are listed and left off unless you clear them (see [Rows that need review or are held](#rows-that-need-review-or-are-held)).
+    - With it on, you can also choose a **Xero contact (optional)**. UMS bills that contact and links it to the supplier for future invoices. Leave it blank to use the supplier's linked contact. If none is linked, UMS matches or creates one by the supplier's name.
     - Every line of that invoice uses the supplier's **RCTI account code** from **Supplier billing**, if one is set. Leave it blank to use your saved invoice field mapping. A supplier with no setting of its own uses its parent supplier's.
     - With it off, the lines are marked as invoiced against the RCTI number, or the **External invoice number (optional)** you enter.
     - If the supplier has adjustments waiting for a statement, **Also bill N adjustments waiting for a statement** (with their total) bills them with this RCTI. It's ticked by default.
@@ -179,11 +180,11 @@ Some revenue rows wait for a person before they're billed. A row is flagged **Ne
   - The invoice's usage isn't split by register, so UMS can't tell how much belongs to the rate.
   - The line is a percentage of tariff-calculated charges, and the usage behind them needs review.
 
-Released rows that overlap, and lines a run flagged, are also marked as not actual: **Based on actual data** is off. Clearing **Needs review** alone doesn't make them billable, and you can't change **Based on actual data** on a committed calculated line. For a line a run flagged, fix the cause, then rerun the period. Open a released line and follow **current copy** to compare the two amounts. Choose **Use released copy** or **Keep current copy**, then confirm. Only the chosen line stays available for billing. Both must be unclaimed calculated lines covering exactly the same period. If the choice is unavailable, check the periods, holds, adjustments and invoice or RCTI claims before proceeding.
+Released rows that overlap, and lines a run flagged, are also marked as not actual: **Based on actual data** is off. You can't change **Based on actual data** on a committed calculated line. For a line a run flagged, clearing **Needs review** alone doesn't make it billable: fix the cause, then rerun the period. On a released calculated line that conflicts with a later run's copy, you can't clear **Needs review** at all. You choose which copy to bill instead. Open the released line and follow **current copy** to compare the two amounts. Choose **Use released copy** or **Keep current copy**, then confirm. Only the chosen line stays available for billing. Both must be unclaimed calculated lines covering exactly the same period. If the choice is unavailable, check the periods, holds, adjustments and invoice or RCTI claims before proceeding.
 
 Evergreen matches on **metering** agreements aren't flagged: metering providers keep paying after the agreement's term ends, so that's expected. The preview says "Evergreen: paid past the metering agreement's end" and the row bills normally.
 
-A row is **held** when its recipient was held on a run's **Approval** tab. It stays unbilled until the hold is released.
+A row is **held** when its recipient was held on a run's **Approval** tab. It stays unbilled until the hold is released. If the run is already approved, releasing the hold raises the recipient's invoice automatically. Rows that need review aren't invoiced, and rows waiting on a supplier's RCTI keep waiting for the statement.
 
 When you accept an RCTI with **Raise invoice in Xero** on, or raise its invoice later, the dialog warns you if any of its rows are flagged or held, for example: "3 rows need review or are held ($1,234.00), so the Xero invoice leaves them off. Where a row below offers "Clear review flag and include", tick it to bill the row now. Rows left off can be billed later with Raise invoice in Xero." It lists them under **Rows left off the Xero invoice**, each with its reason:
 
@@ -212,7 +213,7 @@ If a row only needs review, you can also clear its flag before you accept. Open 
 
 ## Correcting revenue
 
-Calculated revenue is read-only once a run is committed, so the original figure is always kept. Corrections are recorded as adjustment lines. Open a line from the **Revenue** tab. **Adjust or override** and **Move to another opportunity ID** don't appear on a draft run's lines, and an adjustment line has no **Move**.
+Calculated revenue is read-only once a run is committed, so corrections don't overwrite the original figure. Corrections are recorded as adjustment lines. Open a line from the **Revenue** tab. **Adjust or override** and **Move to another opportunity ID** don't appear on a draft run's lines, and an adjustment line has no **Move**.
 
 **Adjust or override** opens **Adjust revenue**. Choose **Corrected total** or **Difference**, enter the **Amount** and a **Reason** (**Save** stays disabled until there's a reason), and tick **Once-off** to count the correction as once-off rather than recurring revenue. **Move to another opportunity ID** also needs a **Reason** before you can click **Move**.
 
@@ -222,7 +223,7 @@ Calculated revenue is read-only once a run is committed, so the original figure 
 | Cancel a line (already paid, duplicate) | **Adjust or override** → **Corrected total** of `0` | The line nets to zero and won't be billed again. |
 | Add or remove a set amount | **Adjust or override** → **Difference** | Negative reduces, positive adds. |
 | Put a line on the right contract | **Move to another opportunity ID** (enter the **New opportunity ID**) | The amount, and any invoice or payment, stay as they are. |
-| Remove a line that shouldn't exist | **More** → **Delete**, then **Delete record** to confirm | Only lines not on a live invoice or RCTI. |
+| Remove a line that shouldn't exist | **More** → **Delete**, then **Delete record** to confirm | Needs brokerage admin access. Only lines not on a live invoice or RCTI, and with no adjustments. |
 
 <Warning>
   If you move a line but the old opportunity ID still covers that NMI for the period, UMS asks you to confirm. End or remove the NMI on the old opportunity ID's agreement afterwards, or a later run will bill the period there again.
@@ -241,7 +242,9 @@ A run that doesn't go through approval has no **Approval** tab. After you commit
 
 ### Gaps
 
-The **Revenue** tab's **Coverage** view shows each connection by month as **Billed**, **Calculated**, **RCTI**, **Gap** or **Excluded**, with the reason for each gap: not installed, no invoice, no meter data, missing tariff rate, account inactive, or not yet run. Fix the cause, then rerun.
+The **Revenue** tab's **Coverage** view shows each connection by month as **Billed**, **Calculated**, **RCTI**, **Gap** or **Excluded**, with the reason for each gap: not installed, no invoice, no meter data, missing tariff rate, or not yet run. Fix the cause, then rerun.
+
+**Excluded** means no revenue is expected for that month, for example because the retail account wasn't active. To list connections with months excluded for that reason, set the **Reason** filter to **Account inactive**.
 
 With brokerage edit access, you can give a gap an owner and a date to chase it:
 
@@ -256,7 +259,9 @@ With brokerage edit access, you can give a gap an owner and a date to chase it:
 
 The cell then adds "assigned" to its reason, for example **No invoice · assigned**. Hover over it to see the owner and date. To change them, click the cell and choose **Edit follow-up**.
 
-A **Not installed** gap means no install date is recorded, and metering revenue starts at install. Click the cell and choose **Record install date**, then enter the date in the **In service** field of the agreement connection.
+The **Recoveries** view shows whether assigned gaps were recovered. **Recovered** means every day still expected of the month is on an accepted RCTI, or on an invoice that Xero shows as paid in full, for the total UMS raised, with no credit. If that proof lapses, for example because the invoice is later credited, the gap stops counting as recovered.
+
+A **Not installed** gap means no install date is recorded, and metering revenue starts at install. Click the cell and choose **Record install date**, then enter the date in the **In service** field of the agreement connection. If a metering connection has no install date when you accept an RCTI, UMS sets it to the start of the earliest period the RCTI pays for.
 
 ## When a supplier disputes an invoice
 
@@ -265,12 +270,12 @@ A **Not installed** gap means no install date is recorded, and metering revenue 
     On **Invoices & RCTIs**, click **View & reconcile** on the invoice.
   </Step>
   <Step title="Choose the fix">
-    - **Wrong amounts on a draft or unpaid invoice:** select the affected rows and click **Release selected**, then confirm with **Release rows**. This returns them to unbilled without voiding the invoice or changing Xero. Remove those lines from the invoice in Xero before you raise the rows again, or you may bill them twice. Correct them with **Adjust or override**, then raise them again.
+    - **Wrong amounts on a draft or unpaid invoice:** select the affected rows and click **Release selected**, then confirm with **Release rows**. This returns them to unbilled without voiding the invoice or changing Xero. Remove those lines from the invoice in Xero before you raise the rows again, or you may bill them twice. Correct them with **Adjust or override**, then raise them again. If you've already removed lines from the invoice in Xero, click **Refresh from Xero** first. Lines no longer on the Xero invoice are marked **Not on invoice**, and **Select them** selects them for you to release.
     - **The whole invoice is wrong:** use **Void invoice** (**Void credit note** for a credit note) from the row menu and confirm in the **Void invoice?** or **Void credit note?** dialog. This cancels it in Xero and releases every line. Only draft and authorised invoices can be voided. A Pending or Error invoice shows **Force release** in **View & reconcile** instead: enter a **Reason** to free its lines without contacting Xero.
     - **The invoice is paid:** lines can't be released. Raise a credit or a corrected line on the next invoice instead.
   </Step>
   <Step title="Tie corrected lines back to the original invoice (optional)">
-    If you've already corrected a draft or authorised invoice directly in Xero, don't release its lines. Open the line from the **Revenue** tab and click **Adjust or override**. Enter the correction, tick **Already corrected on this invoice in Xero (n)**, where n is the invoice number, add a **Reason** and click **Save**. The adjustment joins that invoice, so it isn't raised again. The checkbox appears on **Invoiced (Xero)** lines.
+    If you've already corrected the amounts on a draft or authorised invoice directly in Xero, and its lines are still there, don't release them. Open the line from the **Revenue** tab and click **Adjust or override**. Enter the correction, tick **Already corrected on this invoice in Xero (n)**, where n is the invoice number, add a **Reason** and click **Save**. The adjustment joins that invoice, so it isn't raised again. The checkbox appears on **Invoiced (Xero)** lines.
   </Step>
 </Steps>
 
