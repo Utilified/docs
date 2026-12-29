@@ -5,6 +5,101 @@ description: "Full release history for earlier UMS versions, from the initial la
 
 Browse the release notes for earlier versions of UMS.
 
+<Update label="v4.136.0" description="2026-12-26">
+  ## UMS on your phone, Joule on Home and safer handling of rejected payments
+
+  This release covers everything since v4.118.0.
+
+  ### On your phone
+
+  - **Add UMS to your Home Screen** — Install UMS from **Install the app** in the menu and open it like any other app, with steps shown for iPhone and iPad.
+  - **Phone navigation** — Swipe right for the menu, read your lists as cards, and use one compact header on every page.
+  - **Forms** — Save stays in reach, the field you're typing in stays above the keyboard, and amounts open a number pad.
+  - **Maps and Home** — Maps move smoothly and let one finger scroll past them, and Home fits a single column.
+
+  ### Joule
+
+  - **Ask Joule from Home** — When your plan includes Joule, ask a question at the top of Home, read the answer there, and move the conversation to the side panel at any point.
+  - **Links in answers** — Following a link in a Joule answer no longer reloads the app, and on wide screens the conversation stays open beside the page.
+
+  ### Invoices and validation
+
+  - **Bills with no Connection** — A newly imported bill that can't be matched to a Connection appears in the review queue, where you can link it to the right one without holding up its payment.
+  - **My work** — See the open billing errors assigned to you and the payment files awaiting your approval in one list.
+  - **Import history** — See portfolio imports, invoice uploads and inbox messages together in History, and add data directly from All invoices or History.
+  - **Exceptions queue** — Each exception shows its Invoice number, supplier and amount due, and the list switches to compact cards while one is open.
+  - **Bulk tags and snoozes** — Preview Account and Connection tags or non-blocking exception snoozes before you apply them, review your batches, and undo changes for up to 12 months.
+  - **GST on billed rates** — The validation review says whether each billed rate includes GST, where the Invoice line records it.
+  - **Validation accuracy** — Contract rates are priced on the Invoice's GST basis, and a daily charge printed with a quantity of 1 is checked against the days it covers.
+  - **Held imports** — View details on a supplier template or spreadsheet import shows why it was held or failed, and what to do next.
+  - **Large files** — Bills over 15 MB wait for manual review instead of being read automatically.
+  - **Bill reading** — Bills that don't clearly label their NMI or MIRN are matched to the right Connection more often, Origin solar feed-in credits include the exported kWh, and bills you reject stay rejected.
+  - **Invoice list** — The list shows amount due, due date and payment status first.
+
+  ### Inbox
+
+  - **Rate-change notices** — Open a rate-change notice to see which of your Connections it names, with each one's Agreement and whether contract rates are loaded.
+  - **Bills in rate-change emails** — Bills attached to a rate-change email are imported instead of being skipped.
+
+  ### Payments
+
+  - **Part-rejected files** — When only some lines of a payment file are rejected, the file stays Sent so its other Invoices can't be paid twice.
+  - **Late rejections** — Recording a rejection after a file is marked as paid reverses that payment, so the Invoice shows as owing and can be paid again.
+  - **Supplier credits** — Reissue rejected lines that used a supplier credit, sending each credit note again only if your ERP didn't accept it.
+  - **Overdue flags** — Sent and paid files show as overdue only for the lines that were rejected.
+  - **Payment review** — Check payment details in one consistent dialog before you approve or hold a file, and see Send only once the file is approved.
+
+  ### Accounts and Retail Accounts
+
+  - **Estimated annual cost** — The estimate on an Account counts every Connection.
+  - **Merge recommendations** — See the recommended Retail Accounts, then merge them or close the previous one separately.
+
+  ### Tariffs, scenarios and proposals
+
+  - **Calculate a draft** — Calculate a draft tariff review, including one you cloned, from the scenario page.
+  - **Estimate demand** — Estimate demand in the tariff review wizard fills in demand from your annual consumption.
+  - **Saved comparisons** — Delete the offer comparisons you saved, both drafts and reports.
+  - **WA capacity estimate** — Solar and battery studies can show a separate annual capacity estimate for a verified WA capacity contract.
+  - **Solar and battery studies** — Studies account for network demand charges measured over 15 minutes, and say when a Site is outside Australia or the solar data service is offline.
+  - **Document templates** — Choose a saved document template while you edit a proposal, and see current templates first in Document settings.
+
+  ### Dashboards and reports
+
+  - **Report links** — Download links in scheduled report emails work for 7 days, and you can revoke them from the Schedules page.
+  - **Scheduled dashboard PDFs** — PDFs can be sent only to users who can see the whole Account and to contacts recorded on it or its sub-accounts.
+  - **Report schedules** — Schedules offer only the formats each report supports, show the name of the dashboard or custom report they send, and run with relative start and end dates.
+
+  ### ESG
+
+  These items appear only when ESG is enabled for your organisation.
+
+  - **Scope 3 in totals** — Total emissions and the emissions trend include Scope 3.
+
+  ### Brokerage
+
+  - **Recoveries** — The Revenue page has a Recoveries view showing which tracked revenue gaps have been recovered, and the accepted RCTI or paid invoice that proves each one.
+  - **Sub-accounts in reports** — Brokerage Revenue, Brokerage Revenue Forecast, Contracted Revenue Detail, Brokerage Revenue Position and Brokerage Go-Live include sub-accounts, so totals for a parent Account can be higher than before.
+  - **Pick by name** — Choose the Account or supplier by name when you generate or schedule a brokerage report, instead of entering an ID.
+  - **Delete Uninvoiced** — Rows with adjustments are kept, and UMS tells you how many.
+  - **Downloads** — Exporting brokerage revenue and downloading brokerage invoice extracts and report history files work again.
+
+  ### Settings and sign-in
+
+  - **Remember me** — Ticking Remember me keeps you signed in for up to 30 days between visits.
+  - **Choose your SSO provider** — If your organisation has both Microsoft and Google connected, an admin can choose which one people sign in with.
+  - **Expired invitations** — An invitation shows as expired as soon as its link stops working.
+  - **Alert routing contacts** — Search all your contacts when you choose who receives an alert.
+  - **User management** — Actions appear only to people who can use them.
+
+  ### Other improvements
+
+  - **Unsaved changes** — Forms and the proposal editor ask before you lose changes that haven't been saved.
+  - **Failed loads** — Lists, counts and settings say when they couldn't load and let you retry, instead of looking empty or switched off.
+  - **Open in a new tab** — More buttons that open a page can be opened in a new tab.
+  - **Unavailable records** — Pickers show Unavailable record when a saved record was deleted or is outside your access, so you can clear or replace it.
+  - **Accessibility** — Search works with screen readers, and wide tables can be scrolled with the keyboard.
+</Update>
+
 <Update label="v4.118.0" description="2026-12-18">
   ## Agreement discounts, validation emails and payment files that match your finance system
 
