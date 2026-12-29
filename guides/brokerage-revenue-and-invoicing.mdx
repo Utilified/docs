@@ -66,7 +66,7 @@ You can see and change each supplier's method under **Invoices & RCTIs** → **S
 
     The invoice is created as a draft in Xero. A negative total is raised as a credit note.
 
-    **Raise invoice** in a run's row menu on the **Runs** tab skips the wizard. It queues draft invoices for all the run's eligible lines straight away.
+    **Raise invoice** in a run's row menu on the **Runs** tab skips the wizard. It queues draft invoices for all the run's eligible lines straight away. Lines on an RCTI are left out. If those are the only lines left to bill, UMS opens the RCTI instead, and the button on the run's page reads **Bill from RCTI**.
   </Step>
   <Step title="Send and reconcile">
     Approve and send the invoice in Xero. Under **Invoices & RCTIs**, open **View & reconcile** on an invoice and use **Refresh from Xero** to pick up its status and payment. UMS also checks draft and authorised invoices against Xero each day while Xero is connected. If you have several hundred open, some may wait for a later day. If one was voided or deleted in Xero, UMS then releases its lines.
@@ -74,7 +74,7 @@ You can see and change each supplier's method under **Invoices & RCTIs** → **S
 </Steps>
 
 <Tip>
-  The **Unbilled revenue** step only lists lines that can be raised. Lines waiting on a supplier's RCTI aren't listed — the step tells you how many there are and to import the supplier's statement instead.
+  The **Unbilled revenue** step only lists lines that can be raised. Lines waiting on a supplier's RCTI aren't listed — the step tells you how many there are and to import the supplier's statement instead. Lines already on an RCTI aren't listed either, because they are billed only from that RCTI. The step tells you how many there are, with a button to open it.
 </Tip>
 
 To see how the month landed against forecast, and what's at risk next, open the [Analytics](/brokerage#analytics) tab.
@@ -282,7 +282,7 @@ A **Not installed** gap means no install date is recorded, and metering revenue 
 </Steps>
 
 <Warning>
-  Void invoices from UMS, not by voiding or deleting them in Xero. Voiding in UMS releases the lines straight away so they can be raised again. After a change in Xero, the lines stay billed until UMS next checks the invoice, either in the daily check or when you click **Refresh from Xero**.
+  Void invoices from UMS, not by voiding or deleting them in Xero. Voiding in UMS releases the lines straight away so they can be raised again. Lines on an RCTI are raised again from the RCTI, with **Raise invoice in Xero**. After a change in Xero, the lines stay billed until UMS next checks the invoice, either in the daily check or when you click **Refresh from Xero**.
 </Warning>
 
 ## Troubleshooting
@@ -290,7 +290,8 @@ A **Not installed** gap means no install date is recorded, and metering revenue 
 | Message or symptom | Cause | Fix |
 | --- | --- | --- |
 | "Some revenue rows are not eligible (already billed, not actual, or not visible)" | The selection includes lines that can't be raised: already billed, placeholders, flagged for review, on hold, or waiting on an RCTI | Untick them. For an RCTI supplier, import its statement instead. |
-| **Raise invoice** offers nothing for a supplier | The supplier pays by RCTI | Import its statement under **Upload RCTI** and accept it. |
+| **Raise invoice** offers nothing for a supplier | The supplier pays by RCTI, or its unbilled lines are already on an RCTI | Import its statement under **Upload RCTI** and accept it. If the lines are already on one, open that RCTI: accept it, or choose **Raise invoice in Xero** if it's already accepted. |
+| "… unbilled revenue rows are on RCTIs … and can only be billed from there" | The selection, run or supplier includes lines on an RCTI | Open the RCTI and accept it, or choose **Raise invoice in Xero** if it's already accepted. |
 | "No contract with … covers … on … – …" (RCTI preview) | No contract with that supplier covers the NMI and period | Check the contract's agreement includes the NMI for those dates, or that it's under the right supplier. |
 | "Overlaps existing revenue … for this connection" (revenue import) | The period is already covered | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row. |
 | "… is already invoiced for this connection", "… is already on a statement …" or "… only partly overlaps …" (RCTI preview) | The row clashes with billed, statement or calculated revenue | If **Adjustment** is offered, tick it to record the difference. Otherwise exclude the row, or correct the file and upload it again. |

@@ -82,7 +82,7 @@ Open a line to correct it with **Adjust or override** or **Move to another oppor
 
 ### Runs
 
-Columns include **State**, **Trigger**, **From**, **To**, **Started**, **Ended** and **Invoice status**. A finished Committed or Invoiced run has **Raise invoice** in its row menu. This queues draft invoices for the run's eligible lines straight away, with no wizard or preview. To check the lines first, open a committed run and click **Raise invoice** there. Users limited to assigned accounts don't see the row action.
+Columns include **State**, **Trigger**, **From**, **To**, **Started**, **Ended** and **Invoice status**. A finished Committed or Invoiced run has **Raise invoice** in its row menu. This queues draft invoices for the run's eligible lines straight away, with no wizard or preview. Lines on an RCTI are left out, because they are billed only from the RCTI. To check the lines first, open a committed run and click **Raise invoice** there. Users limited to assigned accounts don't see the row action.
 
 ### Invoices & RCTIs
 
@@ -135,7 +135,7 @@ A run's page shows its calculation status (**Raised**, **In progress**, **Comple
 | --- | --- |
 | **Draft** | **Commit run**, or **Submit for approval** when the run needs approval; **Discard** (in the **More** menu) |
 | **Awaiting approval** | **Approve** (approvers); **Reject** (approvers, or whoever started or submitted the run) |
-| **Committed** | **Raise invoice** |
+| **Committed** | **Raise invoice**, or **Bill from RCTI** when only lines on an RCTI are left to bill |
 | **Invoiced** | **View invoices** |
 
 **Retry calculation** appears on every run that isn't in progress, whatever its state. It starts a new draft over the same contracts and dates and opens it. A draft, waiting or failed original is discarded; a committed one stays as it is.
