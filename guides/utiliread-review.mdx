@@ -58,7 +58,7 @@ Open the **Review** tab. A warning banner shows the **Review Reason**, and each 
 
 <Steps>
   <Step title="Pick the correct value">
-    Each field offers the candidate values UtiliRead produced — **AI primary**, **AI secondary**, **Tiebreaker**, and the **Source** value read from the document. Click the one that matches the original, or choose **Manual Entry** and type the correct value yourself.
+    Each field shows the candidate values UtiliRead produced. Click **AI primary**, **AI secondary** or **Tiebreaker** if one matches the original. Otherwise, choose **Manual Entry** and type the correct value yourself. **Source** shows the value read from the document, for comparison. To use it, type it in **Manual Entry**.
   </Step>
   <Step title="Add notes (optional)">
     Record why you chose a value in the notes box — useful when the document is ambiguous.
@@ -76,10 +76,12 @@ Open the **Review** tab. A warning banner shows the **Review Reason**, and each 
 
 The **Review Decision** bar at the top of the tab shows only while the record is in **Needs review**. Resolving the last field approves the record and the bar disappears, so you rarely need **Approve**. It stays disabled while any field is unresolved.
 
+A record in review can have no flagged fields. Check the extracted data against the document, then click **Approve** or **Reject**. Approving moves the record to **Success**, ready to migrate. For a file that hasn't been extracted yet, see [Files over the size or page limit](#files-over-the-size-or-page-limit) instead.
+
 If the extraction is unusable — wrong document, unreadable scan — click **Reject**. You can reject at any point while the record is in review, even with fields outstanding. Rejecting sets the record to **Failed**.
 
 <Warning>
-  For records that arrived by email, reprocessing must go through the **Inbox**, not the OCR record in isolation. The detail header shows **Reprocess from inbox** for these — it re-runs the whole email pipeline so the inbox, import records, and invoices stay consistent. Direct uploads instead offer **Retry** (processes it again from scratch), **Force process**, **Re-run AI extraction** (keeps the OCR data) and **Re-run OCR** (starts again from scratch and discards extracted data).
+  For records that arrived by email, reprocessing must go through the **Inbox**, not the OCR record in isolation. The detail header shows **Reprocess from inbox** for these — it re-runs the whole email pipeline so the inbox, import records, and invoices stay consistent. Direct uploads instead offer **Retry** (processes it again from scratch), **Force process**, **Re-run AI extraction** (for failed or in-review records; keeps the OCR data) and **Re-run OCR** (starts again from scratch and discards extracted data).
 </Warning>
 
 ## Turn the approved extraction into an invoice
