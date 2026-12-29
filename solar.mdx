@@ -30,7 +30,7 @@ The tiles above the list cover every system you can see, whatever tab or filter 
 | **Today**                 | Generation so far today, on each site's local day                           |
 | **Last 30 days**          | Generation over the last 30 days, with the fleet's specific yield in kWh/kWp |
 | **Vs expected**           | Output as a share of expected, weighted by system size, over completed days only. The caption says how many systems were scored |
-| **Needs attention**       | How many systems are underperforming or not reporting. Click either count to filter the list to it |
+| **Needs attention**       | How many systems are underperforming or not reporting, leaving out snoozed systems. Click either count to filter the list by that health status. On **All systems**, the filtered list includes snoozed systems |
 | **Est. saved this month** | Savings so far this month, estimated. The caption gives the GST basis and how many systems were priced out of the total, for example `estimated, inc GST, 3 of 4 systems`. It counts systems, not sites, so a site with two systems counts twice |
 
 **Vs expected** and **Needs attention** need health findings. **Est. saved this month** is shown only to users who can see the whole organisation. Users limited to assigned accounts don't see it.
@@ -183,7 +183,7 @@ The same energy flow appears elsewhere in UMS. It always shows a reading's time 
 | -------------------------------------- | -------------------------------------------------------------------- |
 | A site's **Usage** tab, **Solar** view | The site's full flow beside its 3-day chart, then its benefit over 12 months, then a card for each system that links to its system page. **3 days** is the default period; you can also choose **Today**, **12 months**, **3 months** or **30 days**. See [Sites](/sites#usage-segments) |
 | A site's **Overview** tab              | A **Solar** card with the last complete day's flow in kWh: solar, site use and the grid, exported or imported. **View solar** opens the site's **Solar** view. Shown for sites with a monitored system, when you have access to analytics |
-| An account's **Overview** tab          | A **Solar** card with the flow summed over the account's sites with solar, for the last complete day they all have data for. When some sites' data stops earlier, it says how many sites are included, for example `3 of 4 sites, data to 1 Dec`. **View solar** opens the **Solar** page |
+| An account's **Overview** tab          | A **Solar** card with the flow summed over the account's sites with solar, for the last complete day they all have data for. When some sites' data stops earlier, it says how many sites are included, for example `3 of 4 sites, data to 1 Dec`. **View solar** opens the **Solar** page. Shown when you have access to analytics |
 
 In the customer portal, a site with solar shows a compact flow for the last whole day with grid data and a chart of the last 3 days in half-hours, when **Solar (opt-in)** is on. Portal users don't see health findings or **Vs expected**. See [Portal & custom domain](/settings/portal-domain).
 

@@ -58,6 +58,16 @@ To keep a set of columns, sorting and filters, click **Views** › **Save curren
 
 To follow up metering opportunities in more depth, see [Tracking metering coverage](/guides/tracking-metering-coverage).
 
+### Tag connections in bulk
+
+If you can edit utilities, you can add one tag to up to 500 connections at a time.
+
+1. Select the connections in the grid, then click **Preview tag** in the bar above it.
+2. Enter the **Tag to add** and click **Preview**. The preview shows the current and proposed tags for each connection that would change. It also counts the connections it would leave unchanged or exclude. Inactive connections are excluded.
+3. Click **Apply to N**, where N is the number of connections that would change.
+
+To reverse it straight away, click **Undo batch N** in the same dialog, where N is the batch's number in the list. You can undo your own batches for up to 12 months. Select any connection, click **Preview tag**, then **Load recent batches**. The list is renumbered from the newest batch, so check the changes before you undo one. Undo skips any connection that has changed since.
+
 ### New connection
 
 Click **New connection** to open the **New connection** drawer. The form is grouped into sections: **Connection Information** (identifier, address, utility and namespace; all but the address are required), **Hierarchy**, **Loss Factors**, **Annual Usage**, **Dates** and **Additional Data**. The drawer doesn't ask for a site. Link one afterwards with **Add to site** on the connection's page.
@@ -104,7 +114,7 @@ Click a connection's ID to open it. The header shows the connection ID and an **
 | Tab          | What it's for                                                                      |
 | ------------ | ---------------------------------------------------------------------------------- |
 | **Overview** | Consumption chart, details, sites and location                                     |
-| **Metering** | Meters, sub-connections, reads, data feeds and usage analytics                     |
+| **Metering** | Meters, sub-connections, reads, data feeds, streetlights and usage analytics       |
 | **Invoices** | Invoices billed against the connection, and billing completeness                   |
 | **Accounts** | Retail accounts and agreements for the connection                                  |
 | **Budgets**  | Budgets set for the connection                                                     |
@@ -132,7 +142,7 @@ Actions show their labels, except the documentation link, which is an icon with 
 - **Sites**: the sites the connection is linked to. Click **Add to site** on the panel to link another. A sub-connection doesn't show this panel.
 - **Location**: the site on a map.
 
-With site analytics enabled for your organisation and access to analytics, the tab also shows a 12-month summary band and **Contract** and **Data and billing** panels. A connection with no reads then shows **Spend and usage** from its invoices in place of the chart.
+If you have access to analytics, the tab also shows a 12-month summary band and **Contract** and **Data and billing** panels. A connection with no reads then shows **Spend and usage** from its invoices in place of the chart.
 
 ### Metering
 
@@ -144,9 +154,12 @@ Pick a segment with the switch at the top of the tab.
 | **Sub-connections** | Submeters beneath this connection, such as a tenant or a generation asset. To add one, use the **Add sub-connection** header action, or the **Add sub-connection** button shown while there are none yet |
 | **Reads**           | A report of the connection's reads. Choose a date range, time aggregation, **Units** and **TOU**, then click **Get Report**. A parent can turn on **Include sub-connections**. Click **Export** to open **Export connection data**: pick a **From** and **To** date, a time aggregation, **Units**, **Time of use** and a **Scope** (**This connection only**, **Connection + sub-connections** when it has sub-connections, **All connections on this site** or **All connections on this account**). Then choose a **Format**: **ZIP (one CSV per fuel)** or **XLSX (one sheet per fuel)**. The export runs in the background and downloads when it's ready |
 | **Data feeds**      | Metering feeds connected to this connection. See [Metering data feeds](#metering-data-feeds)                                      |
+| **Streetlights**    | The lights on the connection, and their expected use against what was billed. Only shown on some electricity connections (see below) |
 | **Usage analytics** | How the connection uses its utility and what drives its cost                                                                     |
 
-**Usage analytics** only appears when it's enabled for your organisation and you have access to analytics. The **Data feeds** segment also shows **SolisCloud access**, **Sungrow iSolarCloud access** and **Enphase access** panels to users who can view inverter sign-ins. Adding a sign-in with **Connect SolisCloud**, **Connect Sungrow iSolarCloud** or **Connect Enphase** needs permission to create them. An **Active** Enphase sign-in has **Connect feed** rather than **Add plant**: it opens **Connect Enphase feed**, where you enter the **System ID**.
+**Streetlights** appears on an electricity connection that has lights recorded, or whose **Customer Class** under **Settings** › **Eligibility criteria** is **Unmetered** or **Street Lighting**. It compares expected with billed use by month and by bill, and lists lights that can't be calculated because a value is missing. The comparison needs access to Invoices. If you can edit utilities, click **Add lights** or **Upload lights** to record lights. See [Check streetlight charges](/council-tools#check-streetlight-charges).
+
+**Usage analytics** only appears when you have access to analytics. The **Data feeds** segment also shows **SolisCloud access**, **Sungrow iSolarCloud access** and **Enphase access** panels to users who can view inverter sign-ins. Adding a sign-in with **Connect SolisCloud**, **Connect Sungrow iSolarCloud** or **Connect Enphase** needs permission to create them. An **Active** Enphase sign-in has **Connect feed** rather than **Add plant**: it opens **Connect Enphase feed**, where you enter the **System ID**.
 
 #### Metering data feeds
 
