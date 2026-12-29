@@ -36,8 +36,6 @@ The list is sorted by record date, newest first.
 | **End**         | The end of the period the value covers              |
 | **Record date** | The date the value was recorded                     |
 
-**Data feed** and **Source file** are hidden by default; add them from the column chooser.
-
 A record's detail page is titled with its data type and value. It shows:
 
 - **Data value** — **Value**, **Data type**, and **Status** (**Active** or **Inactive**)
@@ -56,13 +54,10 @@ Click **New data type** to add a data type.
 | ----------------- | ------------------------------------------------------------------ |
 | **Name**          | The data type name. Click it to open the data type.                |
 | **Customer**      | The account the type belongs to. Blank shows **Organisation-wide**. |
-| **Description**   | What the data type records                                          |
 | **Type**          | How values are interpreted over time (see below)                    |
 | **Display units** | The units values display in                                         |
-| **Base units**    | The data type's base units                                       |
-| **Status**        | **Active** or **Inactive**                                          |
 
-A data type's page has two tabs:
+Open a data type to see its description and status. Its page has two tabs:
 
 - **Overview** — a **Data type** panel (**Name**, **Description**, **Type**), a **Units** panel (**Display units**), and a **Dates** panel (**Date added**, **Date modified**)
 - **Data records** — every site data record that uses this type
@@ -75,7 +70,7 @@ The **Type** sets how values are interpreted over time:
 | ------------------------ | -------------------- | ------------------------------------------ |
 | **Constant over Period** | `PERIOD_CONSTANT`    | The value holds steady across the period   |
 | **Total over Period**    | `PERIOD_TOTAL`       | The value is a total for the period        |
-| **Accumulation Total**   | `ACCUMULATION_TOTAL` | The value is a running, accumulating total |
+| **Accumulation Total**   | `ACCUMULATION_TOTAL` | The value is a running, accumulating total. Existing data types can have this type, but you can't choose it in the drawer. |
 
 The data type's page shows the code.
 

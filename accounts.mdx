@@ -1,10 +1,12 @@
 ---
 title: "Accounts"
-description: "Manage the businesses you supply energy for. Accounts are the top-level container for sites, connections, agreements, invoices, and contacts."
+description: "Set up and maintain the businesses you manage energy for. Accounts are the top-level container for sites, connections, agreements, invoices, and contacts."
 ums_routes: ["/accounts", "/accounts/[id]"]
 ---
 
-Go to **Accounts** in the sidebar. The **Accounts** hub has tabs for **Accounts**, **Sites**, **Retail accounts**, **Contacts** and **Suppliers**; this page covers the **Accounts** tab. The **Retail accounts** tab only appears when your plan includes retail accounts and your role can view **Validation**, and the **Suppliers** tab only when it can view **Suppliers**.
+Go to **Accounts** in the sidebar. The **Accounts** hub has tabs for **Accounts**, **Sites**, **Retail accounts**, **Contacts** and **Suppliers**; this page covers the **Accounts** tab. The **Retail accounts** tab only appears when your role can view **Validation**, and the **Suppliers** tab only when it can view **Suppliers**. Opening **Retail accounts** also needs a plan that includes retail accounts.
+
+On plans for councils, the sidebar item is named **Sites** and opens on the **Sites** tab; on plans for solar providers, it's named **Sites** and has only sites.
 
 Accounts represent the businesses or entities you manage energy for. Each account is the top-level container for its sites, connections, agreements, invoices and contacts. An account can have associated (child) accounts, for example the entities in a group.
 
@@ -41,6 +43,10 @@ The grid shows the **Account** column by default. Add other columns from the gri
 
 See [Creating accounts](/guides/creating-accounts).
 
+### Tag accounts in bulk
+
+If you can edit accounts, you can add one tag to up to 500 accounts at a time. Select the accounts in the grid, then click **Preview tag** in the bar above it. The steps are the same as for [tagging connections in bulk](/connections#tag-connections-in-bulk). Inactive accounts and the [sample client](#the-sample-client) are excluded.
+
 ## Account detail page
 
 <Frame>
@@ -72,7 +78,7 @@ The **Opportunities** tab only appears when your role can view Solar & Battery M
 
 ### Overview tab
 
-A stats row runs across the top: **Annual utility cost**, **Active sites**, **Connections**, **Agreements**, **Retail accounts** and **Unread inbox**. Click a count to open the tab that lists it; **Unread inbox** opens only when the account has an inbox email address. Below the counts is a data coverage score with **Site**, **Retail** and **Tariff** percentages. Aim for a score of 75 or more.
+A stats row runs across the top: **Estimated annual cost**, **Active sites**, **Connections**, **Agreements**, **Retail accounts** and **Unread inbox**. **Estimated annual cost** is the sum of the annual cost estimates on active connections, including those of associated accounts. It isn't billed spend. Click a count to open the tab that lists it; **Unread inbox** opens only when the account has an inbox email address. Below the counts is a data coverage score with **Site**, **Retail** and **Tariff** percentages. Aim for a score of 75 or more.
 
 The main column shows:
 
@@ -118,7 +124,7 @@ The **Details** tab holds the account's own record and its configuration, split 
 | **Portal**           | **Portal access**                            | Manage **Portal users** and choose which portal features and sites they can reach. Opt-in features include **Invoice upload (opt-in)**, which lets portal users upload PDF bills for the account. Their uploads join your [upload queue](/invoices#upload-queue) marked **Uploaded by customer**, and count towards your plan's extraction allowance. **ESG reporting (opt-in)**, **ESG data entry (opt-in)** and **ESG supplier data (opt-in)** open the account's emissions in the portal; see [Customer ESG data](/esg-customer-data#turning-on-esg-in-the-portal) |
 | **Validation**       | **Gap check settings**                       | Turn on **Default gap check for new retail accounts**, or click **Enable for all associated accounts** or **Disable for all associated accounts**. Set **Retail accounts opened from** first to change only retail accounts opened on or after that date. |
 | **Advanced**         | **Onboarding tools**                         | Click **Launch Onboarding with Joule** to open guided onboarding |
-|                      | **Danger zone**                              | **Archive account** (set it inactive) or **Delete account** (permanent) |
+|                      | **Danger zone**                              | **Archive account** (set it inactive) or **Delete account** (permanent). You can't delete an account while it has certain related records, such as associated accounts, sites, contacts or agreements; UMS says which to remove first, or you can archive it instead. The [sample client](#the-sample-client) is deleted with its records. |
 
 <Note>
   This tab was called **Settings**. Links to it still work.
@@ -126,7 +132,7 @@ The **Details** tab holds the account's own record and its configuration, split 
 
 ### Retail offer comparisons
 
-When your organisation has access, **Details** › **Portal** › **Portal access** includes **Retail offer comparisons (opt-in)**. Leave it off during validation. Before enabling it, check the account’s analytics and invoice access and its permitted sites.
+**Details** › **Portal** › **Portal access** includes **Retail offer comparisons (opt-in)**, unless the account is on a portal plan, which sets its features instead. The comparison only works when published offers are turned on in the portal for your organisation. This is separate from having **Compare published offers** in UMS. Leave it off during validation. Before enabling it, check the account’s analytics and invoice access and its permitted sites.
 
 The comparison covers published electricity offers for a site with one eligible electricity connection and a complete year of usage. Verify the postcode, distributor, customer class and standard supply details first. Sites with solar exports, controlled loads or embedded networks need adviser review. Clients see estimates including GST. Drafts, uploads and tariff imports remain in [Tariffs](/tariffs#compare-published-offers).
 
