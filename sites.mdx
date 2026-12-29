@@ -4,7 +4,7 @@ description: "Manage the physical locations linked to your accounts — offices,
 ums_routes: ["/sites", "/sites/[id]"]
 ---
 
-Go to **Accounts** in the sidebar, then the **Sites** tab.
+Go to **Accounts** in the sidebar, then the **Sites** tab. On plans for councils, the sidebar item is named **Sites** and opens on the **Sites** tab; on plans for solar providers, it's named **Sites** and has only sites.
 
 Sites represent the physical locations associated with your accounts: offices, warehouses, retail stores, or any premises with energy connections. Each site sits under an [account](/accounts) and holds the [connections](/connections) at that location.
 
@@ -24,7 +24,7 @@ Tiles above the grid show **Active sites**, **Inactive**, **New, last 30 days** 
 | Column        | Description                             |
 | ------------- | --------------------------------------- |
 | **Site**      | The site name. Click it to open the site. |
-| **Address** | The first street address line. **Address line 2** and **Address line 3** are hidden by default; add them from the column chooser |
+| **Address** | The first street address line. **Address line 2** is hidden by default; add it from the column chooser |
 | **State**     | State code                              |
 | **Account**   | The parent account                      |
 | **Status**    | **Active** or **Inactive**              |
@@ -84,7 +84,7 @@ Below the charts is a card for each monitored system at the site. Each card show
 | **Add connection**                           | Opens the **Add connection** drawer to link a connection to this site |
 | **Model opportunities**                      | Opens the **Opportunities** tab, where you prepare the site to model tariff, power factor, solar, battery and generator options. Shown for active sites when you can create modelling records. |
 | **Tender this**                              | Opens **Ready to tender** in the Utilified tender product in a new tab, with the site's connections selected. Only shown when your organisation runs energy tenders as a broker. It may sit under **More**. |
-| **Deactivate site**                          | Deactivates the site. Only shown while the site is active.           |
+| **Deactivate site**                          | Opens a dialog that asks for a **Deactivation date** (required), then marks the site inactive with that date. If the site has active retail accounts, tick **Also deactivate associated retail accounts** and choose which ones to mark pending inactive with the same close date. Only shown while the site is active. |
 
 To change the site's address and map pin, use **Edit location** in the **Location** section of the **Details** tab.
 
@@ -102,7 +102,7 @@ This tab was called **Settings**.
 | **Custom fields**      | Store organisation-defined fields against the site                                      |
 | **Additional details** | View the site's other recorded fields                                                   |
 | **Change history**     | Who changed this site's details, and when                                               |
-| **Danger zone**        | **Archive site** (set it inactive) or **Delete site** (permanent)                        |
+| **Danger zone**        | **Archive site** (set it inactive) or **Delete site** (permanent). You can't delete a site while certain related records exist, such as proposals; UMS says which to remove first, or you can archive it instead. |
 
 ### Components
 
