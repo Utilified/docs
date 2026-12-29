@@ -1,7 +1,7 @@
 ---
 title: "Dashboards"
 description: "Build dashboards from KPI, chart, map, table, ranking, notes and text blocks, publish them to your customers' portal, and email them as PDFs on a schedule."
-ums_routes: ["/dashboards", "/dashboards/[id]", "/dashboards/measures", "/dashboards/allocation-rules"]
+ums_routes: ["/dashboards", "/dashboards/[id]", "/dashboards/measures", "/dashboards/allocation-rules", "/dashboards/reporting-calendars"]
 ---
 
 Select **Reports** in the **Insights** group of the sidebar, then the **Dashboards** tab (`/dashboards`).
@@ -187,6 +187,32 @@ How rules apply:
 If the rules for a period add up to more than the source site's metered consumption, the source's remainder shows as a negative figure and the block shows a data warning.
 
 Only staff manage allocation rules, and only with permission to update dashboards. Portal users don't see the list of rules, but the dashboards published to them show consumption with the rules applied.
+
+## Reporting calendars
+
+Some customers report on their own weeks, months or years, such as a 4-4-5 calendar. A reporting calendar holds those dates. When you choose one for a dashboard, its years, quarters, months and weeks replace the standard ones on every block.
+
+Click **Reporting calendars** at the top of the dashboards list to open them (`/dashboards/reporting-calendars`). The grid shows each calendar's **Name**, **Account** (or **Whole organisation**), **First day**, **Last day** and number of **Days**.
+
+<Steps>
+  <Step title="Add the calendar">
+    Click **New calendar**, enter a **Name** and choose an **Account**, or leave the account blank for the whole organisation.
+  </Step>
+  <Step title="Import its days">
+    Use the calendar's **Import days** row action and choose a CSV with one row per day and the columns `date`, `year`, `quarter`, `month` and `week`. Write dates as `YYYY-MM-DD` and leave no gaps between them. If any row is wrong, UMS says which and imports nothing.
+  </Step>
+  <Step title="Use it on a dashboard">
+    Open the dashboard, click **Settings** and choose the **Reporting calendar**. Choose **None** to go back to standard dates. If the dashboard is published, click **Publish changes** for customers to see it.
+  </Step>
+</Steps>
+
+Good to know:
+
+- **A new import replaces every day the calendar holds**, so include all the days you need, not only the new ones.
+- **Some measures only exist by calendar month**, such as **Spend**. A block that uses one can't run on a reporting calendar, and **Settings** shows why the change wasn't saved. Financial years aren't available either.
+- **A calendar can't be renamed.** Add a new one and choose it instead.
+- **Deleting a calendar** leaves the dashboards that use it, published ones included, showing an error in place of their figures. Choose another calendar or **None** in their settings, then publish them again.
+- **You can only save a dashboard whose calendar you can see.** If your access is limited to certain accounts and **Settings** shows **Unavailable calendar**, ask someone with access to the whole organisation to edit it.
 
 ## Custom measures
 
