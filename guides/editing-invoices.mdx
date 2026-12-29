@@ -24,6 +24,8 @@ The detail page has six tabs: **Overview**, **Line items**, **Ledger**, **Review
 
 Open the **Details** tab (it was called **Settings**). **Invoice details** holds **Invoice number**, **Date issued**, **Date due**, **Account number**, **Account name**, **Tax ID**, **Retail account** and **Supplier**. **Financials** holds **Amount due**, **Current charges**, **Tax**, **Previous balance**, **Payments**, **Other charges/credits** and **Starting balance**. Click **Edit** on a section to change its fields, then **Save** (or **Cancel**). **Current charges** here is the figure as stored; the **Overview** tile shows it including GST, with the ex-GST figure underneath, and the **GST** tile shows the tax. When no GST was recorded, the **GST** tile reads *GST not available*.
 
+If the invoice has no retail account, click **Assign** beside **Retail account** in the **Related** card on **Overview**. When an invoice can't be validated without one, its **Review** tab also shows **Assign retail account**.
+
 To change one field across many invoices, select them on the **All invoices** tab and click **Edit selected** on the selection bar above the list. It's also under the toolbar's bulk actions icon (tooltip **Bulk actions**).
 
 ## Edit line items
@@ -32,7 +34,7 @@ To change one field across many invoices, select them on the **All invoices** ta
   ![Line items tab showing electricity and supply charges](/images/invoices/invoice-lines-tab.png)
 </Frame>
 
-The **Line items** tab opens on **All lines**. Columns are **#**, **Description**, **Category**, **Type**, **Connection**, **Rate**, **Amount**, **Factors** and **Quantities**. Switch to **By connection** to see the connection records the lines belong to.
+The **Line items** tab opens on **All lines**. Columns are **#**, **Description**, **Category**, **Type**, **Connection**, **Amount**, **Factors** and **Quantities**. **Rate** is hidden by default. To add it, open the menu on any column header and click **Manage columns**. Switch to **By connection** to see the connection records the lines belong to.
 
 - Quick edit: double-click **#**, **Description**, **Category**, **Type** or **Amount** to change it in the grid.
 - Full edit: open the row's actions menu and click **Edit** to change every field in a drawer.
@@ -45,7 +47,7 @@ After you change or delete a line, a warning can appear above the grid for each 
 
 <Steps>
   <Step title="Start a new line">
-    Click **Add Line Item**. The invoice needs at least one connection record first.
+    Click **Add Line Item**. The invoice needs at least one connection record first. To add one, switch to **By connection** and click **Add Connection**.
   </Step>
   <Step title="Fill in the line">
     Enter the description, category, charge type and amount. If the invoice has more than one connection record, pick the connection.
@@ -65,7 +67,7 @@ The **Corrections** panel on **Overview**, and the **Danger zone** on **Details*
 
 The **More** menu beside **Reverse** and **Adjust** has more corrections:
 
-- **Record payment** records a payment against the invoice.
+- **Record payment** records a payment against the invoice. To record more than is owed, tick **Allow paying more than the outstanding balance**.
 - **Apply supplier credit** applies a credit from the supplier.
 - **Not an invoice** marks the document as not an invoice. Only organisation admins see it.
 

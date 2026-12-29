@@ -66,11 +66,19 @@ The drawer lists the tariff's rates with **Billed**, **Derived** and **Corrected
 
 ## Overview dashboard
 
+{/* screenshot-stale */}
 <Frame>
   ![UMS validation dashboard showing pass rates and quality stats](/images/validation/validation-dashboard.png)
 </Frame>
 
-The **Overview** tab is the Invoices landing page. Tiles link to the tab that holds the work they count.
+The **Overview** tab is the Invoices landing page. Most tiles open the work they count:
+
+- **Validations** tab: every **Validation quality** tile.
+- **Exceptions** tab: **Unresolved issues**, **Invoice gaps**, **Duplicates & overlaps**, **Needs review** and **Auto-Pilot exceptions**.
+- **Uploads** tab: **Extraction success**, **In queue** and **Failed**, under **Upload performance**.
+- **Incomplete invoices** opens a list of those invoices, when there are any.
+
+The **Accuracy and recovery** tiles and **Auto-Pilot processed** aren't links.
 
 | Section | What it shows |
 | --- | --- |
@@ -87,7 +95,7 @@ Open a run from **Validation runs** on an invoice's **Review** tab. The page tit
 
 | Tab | What it shows |
 | --- | --- |
-| **Overview** | The run's status and review state, with **Pass**, **Fail** and (once reviewed) **Edit Review**, plus the invoice PDF. **Pass** and **Fail** open a dialog where you add **Review comments**, then click **Confirm Pass** or **Confirm Fail**. |
+| **Overview** | The run's status and review state, with **Pass**, **Fail** and (once reviewed) **Edit Review**, plus the invoice PDF. **Pass** and **Fail** open a dialog where you add **Review comments**, then click **Confirm Pass** or **Confirm Fail**. This records your review and comments; it doesn't change the run's status. To accept a failed or needs-review run, click **Accept as billed** in the header. |
 | **Line items** | The saved comparison: expected, invoiced and variance for each finding. |
 | **AI analysis** | **Run AI Analysis**, **Re-run with Fresh Data** and **Error Analysis**, with the result and its confidence score. |
 | **Dispute** | **Billing errors** recorded against the invoice, and **Generate Dispute Letter** to draft a letter you can edit, copy or download. Available for failed or needs-review runs. |

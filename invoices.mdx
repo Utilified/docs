@@ -31,11 +31,12 @@ You need access to invoices and validation to see this list. For billing errors,
 
 ## Invoices list
 
+{/* screenshot-stale */}
 <Frame>
   ![UMS Invoices list showing invoices in a data grid](/images/invoices/invoices-list.png)
 </Frame>
 
-The **All invoices** tab lists every invoice. The invoice number links to the invoice's detail page, and the **See details** row action opens it too. Visible columns include the invoice number, **Supplier account**, **Supplier**, **Account**, **Issued**, **Due**, **Charges (inc GST)**, **GST**, the previous and starting balances, payments, other charges and credits, **Amount due** and **Tags**. **Charges (inc GST)** shows the current charges including GST, as billed; a dash means the figure including GST isn't known. **Custom fields** is hidden by default; add it from the column picker.
+The **All invoices** tab lists every invoice. The invoice number links to the invoice's detail page, and the **See details** row action opens it too. Visible columns include the invoice number, **Supplier**, **Account**, **Amount due**, **Due**, **Payment status**, **Supplier account**, **Issued**, **Charges (inc GST)**, **GST**, the previous and starting balances, payments, other charges and credits, and **Tags**. **Payment status** is **Unpaid**, **Overdue**, **Scheduled for payment**, **Paid**, **Not in payment runs** or **Nothing to pay**. It's blank when no amount due is recorded and the invoice isn't in a payment file. **Charges (inc GST)** shows the current charges including GST, as billed; a dash means the figure including GST isn't known. **Custom fields** is hidden by default; add it from the column picker.
 
 ### Views
 
@@ -51,8 +52,9 @@ The **All invoices** tab lists every invoice. The invoice number links to the in
 
 ### Actions
 
-- **Edit selected**: select rows, then click it on the selection bar above the list (or from the toolbar's bulk actions icon, tooltip **Bulk actions**) to set one field across them. You can change **Retail account**, **Due date**, **Issue date**, **Exclude from payment files** (with a reason) or **Payment exclusion reason**, then click **Apply to** the selected count. The list refreshes in place.
-- **Auto-link retail accounts**: asks **Auto-link retail accounts?**, then matches unlinked invoices to retail accounts, reports how many it linked and refreshes the list.
+- **Add data**: opens a menu of ways to bring data in: **Invoices**, **Inbox**, **Portfolio data** and **Brokerage revenue**. You see only the options your plan and permissions allow.
+- **Edit selected**: select rows, then click it on the selection bar above the list (or from the toolbar's bulk actions icon, tooltip **Bulk actions**) to set one field across them. You can change **Retail account**, **Due date**, **Issue date**, **Exclude from payment files** (with a reason) or **Payment exclusion reason**, then click **Apply to** the selected count. For **Retail account**, enter the retail account's id, not its account number. It must belong to the same client as the invoices. The list refreshes in place.
+- **Auto-link retail accounts**: links invoices that have no retail account to the retail account of their connection, across your whole organisation. It asks **Auto-link retail accounts?** first. Click **Link retail accounts** to go ahead. An invoice is linked only when it has a single connection record. That connection's retail account must also have been open for the whole billing period. The list then refreshes.
 - **Validation queue**: goes to the **Validations** tab.
 - The documentation icon (tooltip **View documentation**) opens this page.
 
@@ -132,7 +134,7 @@ Header actions depend on the record's state:
 | **Reprocess from inbox** | The file came from an email and isn't processing. Re-runs the whole email pipeline. Asks **Reprocess this email from the inbox?**, because it deletes the existing import records and OCR data. |
 | **Retry** (from scratch) | A directly uploaded file that failed or is in review. Retries processing from scratch. |
 | **Force process** | Shown alongside **Retry**. Bypasses the file size and page limits and the validation gates. See [Files over the size or page limit](/guides/utiliread-review#files-over-the-size-or-page-limit). |
-| **Re-run AI extraction** | A directly uploaded file with OCR output. Keeps the OCR data. |
+| **Re-run AI extraction** | A directly uploaded file with OCR output. Works on failed or in-review records only. Keeps the OCR data. |
 | **Re-run OCR** | Any directly uploaded file. Discards the extracted data, so it asks **Re-run OCR from scratch?** first. |
 | **Export CSV** | Extraction has produced data. Downloads `utiliread-<id>.csv`. |
 | **Reload** | Always. Reloads the record. |
@@ -162,7 +164,7 @@ The **Activity** tab lists review actions taken on invoices, including actions J
   ![Invoice detail page in UMS](/images/invoices/invoice-detail.png)
 </Frame>
 
-The page title is `Invoice #` and the invoice number. The supplier and account number sit underneath, with the payment status beside the title.
+The page title is `Invoice #` and the invoice number. The supplier and account number sit underneath, with the payment status beside the title. A **Blocked from payment** chip can show above the tab's content when an unresolved exception stops the invoice being paid. Click **Open in Joule** beside it to open the exception.
 
 | Tab | What it shows |
 | --- | --- |

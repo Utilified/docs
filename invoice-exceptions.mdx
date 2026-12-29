@@ -21,7 +21,7 @@ The **Exceptions** strip counts open exceptions, the accounts they span and the 
 | **All** | Every type except legacy reviews. |
 | **Gaps** | Missing invoices for a period. |
 | **Variance** | Validation variances. |
-| **No match** | No retail account or connection match, or a low-confidence retail account match. Low-confidence connection matches show only under **All**. |
+| **No match** | No retail account or connection match, no connection linked, or a low-confidence retail account match. Low-confidence connection matches show only under **All**. |
 | **Duplicate** | Suspected duplicates. |
 | **Low confidence** | Low-confidence extraction. |
 | **Over threshold** | Amounts over your threshold. |
@@ -36,7 +36,7 @@ When you arrive from a supplier, a retail account or a billing gap, the queue is
 
 The **Views** rail on the left holds saved views, and below them the suppliers with the most open gaps. Click a supplier to scope the queue to it.
 
-The full queue shows **Exception** (the type, and why it was queued), **Age** and **Severity** (**Info**, **Warning** or **Blocker**). While an exception is open beside the queue, the list narrows to the **Exception** column alone.
+The full queue shows **Exception** (the type, and why it was queued), **Invoice** (the number, with the supplier underneath), **Amount due**, **Age** and **Severity** (**Info**, **Warning** or **Blocker**). While an exception is open beside the queue, the list narrows to the **Exception** column alone.
 
 ### Age and snoozed
 
@@ -48,7 +48,9 @@ When invoices have open exceptions for lines read with GST included while a GST 
 
 ### Resolving an exception
 
-Click a row to open it beside the queue. The detail shows why it was queued and a layout for that type, with the resolve buttons at the bottom. The buttons depend on the type, for example **Accept**, **Dismiss**, **Merge**, **Upload invoice**, **Not expected**, **Snooze**, **Correct tariff**, **Dispute** or **Post to ledger**. **Dismiss** means the check is never raised on that invoice again.
+Click a row to open it beside the queue. The detail shows why it was queued and a layout for that type, with the resolve buttons at the bottom. The buttons depend on the type, for example **Accept**, **Dismiss**, **Merge**, **Upload missing invoice**, **Not expected**, **Snooze**, **Correct tariff**, **Dispute**, **Post payment to ledger** or **Apply credit to ledger**. **Dismiss** means the check is never raised on that invoice again.
+
+If you've fixed the invoice elsewhere, click **Re-check** at the top of the detail. For many exception types, such as suspected duplicates and invoices with no retail account match, UMS checks the invoice again and closes the exception if it no longer applies. Resolve other types, such as **Variance**, with the buttons at the bottom.
 
 A **Variance** exception's detail includes the invoice's billing errors, where you can record one, and its resolve buttons are **Accept** and **Dismiss**. Recording a billing error resolves the exception.
 
@@ -68,7 +70,7 @@ Related links at the end of the tab row:
 - **Billing gaps**: opens [Billing gaps](#billing-gaps), grouped by account.
 - **Gap report**: opens the invoice gap report.
 
-An invoice's own exceptions also appear in the **Exceptions** section of its **Review** tab, with a link to each one here.
+An invoice's own exceptions also appear in the **Exceptions** section of its **Review** tab. Expand one to resolve it there, or click **Open in Workbench** to open this queue.
 
 ### GST treatment and missing invoice numbers
 
