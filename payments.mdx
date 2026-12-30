@@ -14,7 +14,7 @@ ums_routes:
 The Payments module turns validated [invoices](/invoices) into payment files. You set up payment groups that decide which invoices are paid together, then generate, review and approve a payment file for each run.
 
 <Note>
-  Payments only appears for users with access to the Validation module, and only when your plan includes payments. If you can't see it in the sidebar, ask an organisation admin. Creating payment groups and generating payment files also need a plan that includes payment files.
+  Payments only appears for users with access to the Validation module. If you can't see it in the sidebar, ask an organisation admin. If Payments isn't on your organisation's plan, the item shows locked and opens an upgrade prompt. Some plans have a shorter menu that leaves **Payments** out instead of showing it locked. Creating payment groups and generating payment files also need a plan that includes payment files.
 </Note>
 
 ## Payments tabs
@@ -29,7 +29,7 @@ The Payments page has three tabs:
 
 ### Overview
 
-**Your approvals** lists payment files waiting on your approval, with your role on each: **Primary**, **Secondary**, or **Any** when the group has no named approver. Click **Approve** on a row to open **Approve payment file?**, which states the amount and how many invoices the file covers. Add a comment in **Approval comment (optional)** if you want, then click **Approve**. Every row also has **Review**, which opens the file. A **Secondary** row has only **Review**.
+**Your approvals** lists payment files waiting on your approval, with your role on each: **Primary**, **Secondary**, or **Any** when the group has no named approver. Click **Approve** on a row to open **Approve payment file?**, which states the amount and how many invoices the file covers. Add a comment in **Approval comment (optional)** if you want, then click the confirm button, which reads **Approve** followed by the amount. Every row also has **Review**, which opens the file. A **Secondary** row has only **Review**.
 
 **Runs** counts your **Groups**, the **Overdue** runs and the runs **Awaiting approval**, then lists your active payment groups.
 
@@ -50,11 +50,11 @@ Open a group to see its tabs:
 | **Overview** | The group's eligible invoices and the generate flow           |
 | **Invoices** | Invoices already batched on this group's payment files. Invoices the group is eligible to pay show on **Coverage** until a file batches them |
 | **Files**    | Payment files generated from this group                       |
-| **Coverage** | Every unpaid invoice on this group's account, including invoices issued outside the current run window, with **Eligible**, **Batched**, **Blocked**, **Excluded** and **Paid** counts. Select any count except **Paid** to filter the list. Select it again to clear it. Under **Quick filters**, select **Needs attention** to see unresolved exceptions within that selection. The counts cover the whole account |
+| **Coverage** | Every unpaid invoice on this group's account, including invoices issued outside the current run window, with **Eligible**, **Batched**, **Blocked**, **Excluded** and **Paid** counts. Select any count except **Paid** to filter the list. Select it again to clear it. Under **Quick filters**, select **Needs attention** to see unresolved exceptions within that selection. **Paid** counts settled invoices issued in the group's current run window. The other counts aren't limited to that window |
 | **Settings** | Group configuration, including code assignments and approvals (see below) |
 
 <Warning>
-  Unsaved code assignment changes on the **Settings** tab are discarded if you leave the tab. UMS asks you to confirm first.
+  Unsaved code assignment and file column changes on the **Settings** tab are discarded if you leave the tab. UMS asks you to confirm first.
 </Warning>
 
 Approval settings on the group's **Settings** tab include the **Primary approver**, **Secondary approver** and **Dual approval threshold**, plus:
@@ -63,6 +63,17 @@ Approval settings on the group's **Settings** tab include the **Primary approver
 - **Escalate after (days)** and **Escalation approver**: after this many days, the escalation approver can approve the file instead. Leave it blank to turn escalation off.
 - **Require separate approver**: whoever generated or submitted a file can't approve it, unless they are the primary approver. New groups start with it on.
 - **Portal approvals**: lets client portal users action approvals. Leave it off unless Utilified asks you to turn it on.
+
+The **Settings** tab also holds these payment timing, email and file options:
+
+| Setting | What it does |
+| ------- | ------------ |
+| **Payment timing** | **Pay on sight** batches every eligible invoice. **Pay when due** holds invoices until the run before their due date. **Pay when due within a horizon** batches invoices falling due within the days you set, plus any overdue ones |
+| **Recipients** and **Reply-To** | Who the approved file is emailed to, and where their replies go |
+| **Email subject** and **Email body** | The wording of that email. Leave them blank to use the default |
+| **Email includes** | The payment file is always attached. Tick **Invoice PDFs (zip)** to attach the invoices too. **Portal link** adds a link to the default email body, so it has no effect if you write your own |
+| **Invoice document filename** | How the invoice PDFs are named |
+| **File columns** | The columns in the file. Shown only for the **Custom (configure fields)** template |
 
 ## Generating a payment file
 
@@ -91,9 +102,18 @@ On **Line items**, open **Line filters** to combine **Overdue**, **Short paid**,
 - Use a row's icons to edit the instructed amount or remove the line from the file.
 - Tick lines and click **Short-pay selected**.
 
-At any stage, a row's payment icon records a payment made outside UMS, and **Record rejections** records lines whose payment was rejected.
+At any stage, a row's payment icon records a payment made outside UMS. **Record rejections** records lines whose payment was rejected. It works only once the file is **Sent**, **Payment rejected** or **Payment made**.
 
 On **Review**, select a **Fail**, **Warn** or **Pass** count to filter by status. Select the same count again to clear it. Open **Quick filters** and choose a **Check** to narrow the results further. Switch on **Check source documents** to also read each invoice's source document. This can take a minute on a large file.
+
+Expand a line to see its checks. Some checks offer a fix:
+
+- **Apply supplier credit** lowers the invoice's balance when the bill's amount due is less than its charges, because the supplier holds a credit.
+- **Short-pay to** the printed amount due pays only what the bill asks for.
+- **Remove from file** takes off an invoice whose bill shows nothing to pay.
+- **Open overlap exception** opens the exception for an overlapping billing period.
+
+The short-pay and remove buttons are hidden once the file goes for approval.
 
 ### Payment file statuses
 
@@ -107,8 +127,8 @@ On **Review**, select a **Fail**, **Warn** or **Pass** count to filter by status
 | **Review passed**              | The review is complete                          |
 | **Release ready**              | The file is ready for release                   |
 | **On hold**                    | The file is held manually                       |
-| **Approval pending**           | Waiting on the primary approver                 |
-| **Secondary approval pending** | Waiting on the secondary approver               |
+| **Awaiting approval**          | Waiting on the primary approver                 |
+| **Awaiting second approval**   | Waiting on the secondary approver               |
 | **Approved**                   | All approvals are complete                      |
 | **Sent**                       | The file has been sent for payment              |
 | **Payment made**               | Payment is confirmed                            |
