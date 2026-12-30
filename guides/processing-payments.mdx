@@ -24,6 +24,7 @@ This guide walks through paying invoices in UMS, from setting up a payment group
 
 Open **Payments** in the **Operations** group of the sidebar (`/payments`). It has three tabs: **Overview**, **Groups** and **Files**. Payments only appears for users with access to the Validation module.
 
+{/* screenshot-stale */}
 <Frame>
   ![The Payments Overview tab with the approvals queue and upcoming runs](/images/batches/payments-overview.png)
 </Frame>
@@ -111,6 +112,7 @@ Templates include **Xero bills CSV**, **MYOB service purchases**, **NetSuite ven
       If the file total exceeds the group's dual-approval threshold, or it's an ABA file in which a payee's bank details changed recently (whatever the amount), click **Escalate to secondary approval**. The secondary approver clicks **Grant secondary approval**, then the primary approver clicks **Final approve**. The secondary approver can't be anyone who created, submitted or changed the file, nor the group's approver, and whoever gave secondary approval can't give **Final approve**. Each approval records the approver and time.
     </Warning>
 
+    {/* screenshot-stale */}
     <Frame>
       ![A payment file pending approval, showing the progress stepper and approval actions](/images/batches/approval.png)
     </Frame>
@@ -129,7 +131,7 @@ Templates include **Xero bills CSV**, **MYOB service purchases**, **NetSuite ven
 
     If only some lines are rejected, click **Record rejections** and list them. The file stays **Sent**, so its other lines aren't paid again by a later run. Click **Mark payment made** once those lines are paid; the rejected ones are left out. **Reissue rejected lines** creates a new file containing only the rejected invoices. A file with rejected lines can't be approved or sent again.
 
-    If your bank or ERP rejects a line after you've clicked **Mark payment made**, click **Record rejections** in the same way. UMS reverses that line's payment, so the invoice is owing again, and the file stays marked as paid. If the payment has since been transferred to another account, reverse the transfer first.
+    If your bank or ERP rejects a line after you've clicked **Mark payment made**, open the file's **Line items** tab and click **Record rejections** there. UMS reverses that line's payment, so the invoice is owing again, and the file stays marked as paid. If the payment has since been transferred to another account, reverse the transfer first.
 
     When rejected lines used supplier credit notes that were sent to your ERP, **Reissue rejected lines** asks whether the ERP accepted each credit note. Choose **Yes** if it did, and UMS won't send it again. Choose **No** if it didn't, and UMS sends it with the new file. Either way the new file pays the same amount as before.
 

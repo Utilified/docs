@@ -1,6 +1,6 @@
 ---
 title: "Imports"
-description: "Bulk-import accounts, sites, connections, tariffs, meter reads, and more into UMS from CSV or Excel files or by email, then monitor and review each import."
+description: "Bulk-import accounts, sites, connections, tariffs, meter reads, and more into UMS from CSV files, or Excel for some templates, or by email, then monitor and review each import."
 ums_routes:
   - "/import"
   - "/import/history"
@@ -19,7 +19,7 @@ Open the account menu at the bottom of the sidebar (your name and organisation) 
 | Tab | What it shows |
 | --- | --- |
 | **New import** | Asks what you're importing and opens the matching flow: **Invoices** opens the [Uploads](/invoices#uploads) tab of Invoices, **Inbox** opens the [Inbox](/inbox) to review invoices received by email (only when your plan includes the email inbox), **Portfolio data** opens the bulk upload wizard, and **Brokerage revenue** opens the [brokerage import](/brokerage). Plans for councils don't offer **Brokerage revenue**. |
-| **History** | Past imports, in two views: **Portfolio data** for bulk imports and **Invoice PDFs** for [import batches](/invoices#import-batches) of uploaded invoices. Click a batch to see each file's status. **Add data** in the header offers the same choices as **New import**. |
+| **History** | Past imports, in three views. **Portfolio data** lists bulk imports. **Invoice PDFs** lists [import batches](/invoices#import-batches) of uploaded invoices; click a batch to see each file's status. **Combined history** lists bulk imports, invoice imports and, if your plan includes the email inbox, inbox emails together, newest first. **Add data** in the header offers the same choices as **New import**. |
 
 <Note>
   Everyone sees **Import** in the account menu. The options on **New import** and the views on **History** depend on your permissions.
@@ -42,6 +42,7 @@ On the **History** tab, the **Portfolio data** view lists your bulk imports, mos
 | **Status**    | The current processing state (see below)              |
 | **Started**   | When processing began                                 |
 | **Ended**     | When processing finished                              |
+| **Added by**  | Who started the import                                |
 | **Succeeded** | Rows imported successfully                            |
 | **Errors**    | Rows that failed                                      |
 
@@ -80,7 +81,7 @@ Each row has a menu for reviewing the outcome:
 | **Re-run import** | Re-runs the whole import: clears its counts and exceptions and processes the file again. Confirm in the **Re-run import** dialog |
 
 <Warning>
-  **Re-run import** works only on an import that is **Failed**, **Success**, **Partly imported**, **Validation failed** or **Rolled back**, or one stuck **In progress**. Because it processes the whole file again, rows the import already created may be duplicated or overwritten. Use it only on an import that failed or is stuck.
+  **Re-run import** appears on any import that is **Failed**, **Validation failed** or **Rolled back**, or stuck **In progress**. On a **Success** or **Partly imported** import, it appears only for types UMS can match to existing records: accounts, sites, agreements, invoices, meter reads and tariffs. Because it processes the whole file again, rows the import already created may be duplicated or overwritten. Use it only on an import that failed or is stuck.
 </Warning>
 
 <Note>

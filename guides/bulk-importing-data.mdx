@@ -1,6 +1,6 @@
 ---
 title: "Bulk Importing Data"
-description: "Import accounts, sites, connections, tariffs, meter reads, brokerage records and more into UMS in bulk from CSV or Excel files, then review the results."
+description: "Import accounts, sites, connections, tariffs, meter reads, brokerage records and more into UMS in bulk from CSV files, or Excel for some templates, then review the results."
 keywords: ["bulk import", "csv upload", "bulk upload wizard", "import template", "data import", "column mapping"]
 ums_routes:
   - "/import"
@@ -28,7 +28,7 @@ The import options you see depend on your permissions. For a reference of the Im
     </Frame>
   </Step>
   <Step title="Start a new import">
-    Open the **New import** tab and choose **Portfolio data** to open the **Bulk upload** wizard.
+    Open the **New import** tab and choose **Portfolio data** to open the bulk upload wizard. Its page is titled **Import portfolio data**.
   </Step>
 </Steps>
 
@@ -36,6 +36,7 @@ The import options you see depend on your permissions. For a reference of the Im
 
 The first step, **Template**, lists the **Recommended Templates**. Each card shows how many fields the template has and how many are required. Use **Search templates...** to find one quickly.
 
+{/* screenshot-stale */}
 <Frame>
   ![Bulk Upload Wizard on the Select Template step showing template cards for meter reads, invoices, site data, and more](/images/imports/select-template.png)
 </Frame>
@@ -75,6 +76,7 @@ Every template except those listed under [Import with a preview](#import-with-a-
   <Step title="Method">
     Choose **Upload CSV** or **Manual Entry** (an editable grid).
 
+    {/* screenshot-stale */}
     <Frame>
       ![Choose Input Method step with Upload CSV and Manual Entry options](/images/imports/choose-input-method.png)
     </Frame>
@@ -82,6 +84,7 @@ Every template except those listed under [Import with a preview](#import-with-a-
   <Step title="Data">
     For **Upload CSV**, click **Download Template with Sample Data** to get a correctly formatted CSV with example rows. Fill it in, then drop one or more files onto the upload area. Each file can be up to 50&nbsp;MB.
 
+    {/* screenshot-stale */}
     <Frame>
       ![Provide Data step showing the template download button and the CSV drag-and-drop area](/images/imports/provide-data.png)
     </Frame>
@@ -117,7 +120,7 @@ The **Site Data Upload** template has an optional **Component** column (`activit
     For **Emissions Activity Upload**, an **Activity** step comes first: choose the **Type of activity** and, if the file is for one customer, the **Customer (optional)**.
   </Step>
   <Step title="File">
-    Drop the file, or click **Download CSV template** to start from the template. For a workbook, choose the **Sheet**; set the **Header row** if the column headings aren't on the first row.
+    Drop the file. For the two brokerage templates, you can click **Download CSV template** to start from the template. For a workbook, choose the **Sheet**; set the **Header row** if the column headings aren't on the first row.
   </Step>
   <Step title="Map columns">
     Match the file's columns to the fields being imported. For revenue, map the NMI/MIRN for new rows, or the revenue ID for existing rows.
@@ -125,7 +128,12 @@ The **Site Data Upload** template has an optional **Component** column (`activit
   <Step title="Preview">
     UMS checks every row and shows what each will do, with a **Result**, **Agreement match** and **Message** per row. Use **Errors only** to focus on problems.
 
-    For **Brokerage Revenue Upload**, you can tick **Exclude** on a row that has an error or an evergreen match, and **Evergreen only** shows just the evergreen matches and excluded rows. After changing your choices, click **Re-check** (for example **Re-check 2 changes**) to update the preview before importing.
+    For **Brokerage Revenue Upload**, you can tick **Exclude** on a row that has an error or an evergreen match, and **Evergreen only** shows just the evergreen matches and excluded rows. Two more columns appear for brokerage revenue:
+
+    - **Adjustment**: tick it to record a row as the retailer's difference to revenue it overlaps. If several rows overlap, click **Mark N overlaps as adjustments** (for example **Mark 3 overlaps as adjustments**) to tick them all. Don't mark them if you have imported the same file before.
+    - **Contract**: choose the contract for a row whose NMI matches several on the row's dates.
+
+    After changing your choices, click **Re-check** (for example **Re-check 2 changes**) to update the preview before importing.
   </Step>
   <Step title="Import">
     Click the import button, for example **Import 120 rows**. Rows with errors are skipped and counted in the label.
@@ -176,7 +184,7 @@ Back on the **History** tab, each import has a row menu:
 - **Download**: the original file you uploaded.
 - **Exceptions**: prepares a CSV of the rows that failed, with the reason for each, and shows a download link in a pop-up message at the bottom left of the screen.
 - **Result Data**: a CSV with every row's outcome.
-- **Re-run import**: re-runs the whole import, clearing its counts and exceptions, after you confirm. Rows the import already created may be duplicated or overwritten, so use it only on an import that failed or is stuck.
+- **Re-run import**: re-runs the whole import, clearing its counts and exceptions, after you confirm. Rows the import already created may be duplicated or overwritten, so use it only on an import that failed or is stuck. On a **Success** or **Partly imported** import, it appears only for accounts, sites, agreements, invoices, meter reads and tariffs.
 
 <Note>
   Invalid files are skipped during upload rather than blocking the rest. Review the **Exceptions** report to see which rows were rejected and why, then fix and re-import just those rows.

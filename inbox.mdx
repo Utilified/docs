@@ -13,7 +13,7 @@ The **Inbox** is where emails sent by energy retailers land. Each account has it
 Click **Inbox** in the unlabelled group at the top of the sidebar, under **Home**.
 
 <Note>
-  **Inbox** only appears when your plan includes the email inbox.
+  If the email inbox isn't on your organisation's plan, **Inbox** shows locked and opens an upgrade prompt. Some plans have a shorter menu that leaves **Inbox** out instead of showing it locked.
 </Note>
 
 <Frame>
@@ -34,8 +34,8 @@ Click **Inbox** in the unlabelled group at the top of the sidebar, under **Home*
 
     - **Invoice**, **Credit Note**, **Data File**, **Meter Data**, **Account Data Feed File**, **Bulk Upload Source File** and **Other** are processed.
     - A **Payment Receipt** is recorded on the ledger.
-    - An **Overdue Notice** that attaches the bill it chases is processed too.
-    - Every other type (such as **Statement**, **General Notice**, **Rate Change Notice** or **Welcome Pack**) is marked **Skipped — non-invoice category**. To process one anyway, change its type and reprocess it.
+    - An **Overdue Notice** or **Rate Change Notice** that attaches a bill is processed too.
+    - Every other type (such as **Statement**, **General Notice** or **Welcome Pack**), and a notice with no bill attached, is marked **Skipped — non-invoice category**. To process one anyway, change its type and reprocess it.
 
     A message with no type, the type **Other**, or the status **Skipped — non-invoice category** shows **Classification needed** with a **Re-classify** button, which runs the classification again.
   </Step>
@@ -62,13 +62,13 @@ The Inbox is a split view: a filterable list on the left, the selected message o
 | **Archived**     | Archived and excluded messages                                        |
 | **All**          | Every message                                                         |
 
-Beside the status views, **Filters** holds **Account** and **Type** and shows how many are set; **Clear** resets them. **Search** looks through subjects and senders.
+Beside the status views, **Filters** holds **Account** and **Type** and shows how many are set; **Clear** resets them. **Search** looks through subjects, senders and account names.
 
 On a phone the list fills the screen. Tap a message to open it, and **Back to emails** to return to the list where you left it.
 
 Each row shows the subject (bold when unread), sender, received date and chips for the type, status and pipeline outcome, for example `2 invoices`, `OCR failed` or `OCR review`. Tick rows to **Exclude** or **Archive** them in bulk. The list refreshes every 30 seconds; click **Refresh** in the page header to refresh it now. **Load more** pages through older messages.
 
-Keyboard shortcuts: `j`/`k` (or the arrow keys) move through the list, `a` archives, `x` excludes, `r` reprocesses, and `Enter` marks the selected message read. `r` works only on a message that can be reprocessed (**Received**, **Failed**, **No data match**, **Processed with errors** or **Skipped — non-invoice category**) and asks **Reprocess this email?** first.
+Keyboard shortcuts: `j`/`k` (or the arrow keys) move through the list, `a` archives, `x` excludes, `r` reprocesses, and `Enter` marks the selected message read. `r` works only on a message that can be reprocessed (**Received**, **Failed**, **No data match**, **Processed with errors** or **Skipped — non-invoice category**, or stuck in **Processing** for 10 minutes or more). It asks **Reprocess this email?** first.
 
 If the email already produced invoices, reprocessing asks you to confirm **Delete and reprocess**: its invoices are deleted and created again from the new run.
 
