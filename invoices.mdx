@@ -130,7 +130,6 @@ Header actions depend on the record's state:
 | --- | --- |
 | **Upgrade** | The plan limit was reached. Disabled if you can't change the plan. |
 | **Retry** (after upgrading) | A directly uploaded file that reached the plan limit. Extracts it once you've upgraded. |
-| **Migrate to UMS** | Extraction has produced data. Creates the invoices. |
 | **Reprocess from inbox** | The file came from an email and isn't processing. Re-runs the whole email pipeline. Asks **Reprocess this email from the inbox?**, because it deletes the existing import records and OCR data. |
 | **Retry** (from scratch) | A directly uploaded file that failed or is in review. Retries processing from scratch. |
 | **Force process** | Shown alongside **Retry**. Bypasses the file size and page limits and the validation gates. See [Files over the size or page limit](/guides/utiliread-review#files-over-the-size-or-page-limit). |
@@ -141,12 +140,12 @@ Header actions depend on the record's state:
 
 #### Editing extracted data
 
-Before you migrate, you can correct what UtiliRead extracted. Double-click a cell to edit it, and the change saves straight away.
+UMS creates the invoice when UtiliRead finishes reading the file. You can still correct what UtiliRead extracted: double-click a cell to edit it, and the change saves straight away. These edits don't change an invoice that already exists. To correct the bill, edit the invoice.
 
 - **Invoices** tab: **Supplier**, **Invoice number**, **Account number**, **Account name**, **Amount due** and **Tax**.
 - **Line items** tab: **Order**, **Charge description**, **Amount** and **Type**.
 
-To resolve flagged fields and migrate the result, see [Reviewing OCR-extracted invoices](/guides/utiliread-review).
+To resolve flagged fields, see [Reviewing OCR-extracted invoices](/guides/utiliread-review).
 
 ## Import batches
 
