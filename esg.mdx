@@ -43,7 +43,7 @@ Every tab also has three related links at the end of its tab row:
 
 The **Overview** tab shows one reporting period at a time, starting with the newest one that has calculations. If none has, it shows the newest period. It opens with KPI cards:
 
-- **Total emissions**: the period's emissions in tCO2-e, using Scope 2 (location-based)
+- **Total emissions**: the period's Scope 1, Scope 2 (location-based) and Scope 3 emissions added together, in tCO2-e
 - **Open periods**: reporting periods that aren't **Locked**, with a link showing how many you have in total
 - **Active sites**: the active sites you have access to
 - **Open review items**: the period's review items that are still open
@@ -85,7 +85,7 @@ Estimated activity comes from the connection's forecast or its billing history, 
 
 ### Statuses
 
-A reporting period moves through **Open**, **Collecting data**, **Calculating**, **In review**, **Submitted** and **Locked**. A period shows **Calculating** while **Prepare data** runs. When it finishes, a period the customer has already signed off returns to **Submitted**; any other period moves to **In review**. If a run fails, the period returns to its previous status. **Review items** usually shows which step failed. **Locked** is final: the period's data is frozen until you unlock it.
+A reporting period moves through **Open**, **Collecting data**, **Calculating**, **In review**, **Submitted** and **Locked**. A period shows **Calculating** while **Prepare data** runs. When it finishes, a period the customer has already signed off returns to **Submitted**; any other period moves to **In review**. If a run fails, the period returns to its previous status. **Review items** usually shows a high-severity item that names the step that failed. **Locked** is final: the period's data is frozen until you unlock it.
 
 A customer's own period can also be signed off by the customer: their portal admin submits it from **In review** and it moves to **Submitted**. A submitted period takes no more data from the customer and its Scope 3 screening is frozen, but you can still run **Prepare data** on it. Lock it to finalise it. See [Period sign-off](/esg-customer-data#period-sign-off).
 
@@ -153,7 +153,7 @@ The **Reports** tab also has an **Exports** panel with two Excel downloads:
     Click **Prepare data**. It imports electricity, gas and LPG activity from your invoices, checks for gaps and recalculates. Results appear on the **Calculations** tab once the run finishes and the period moves to **In review** (or back to **Submitted** if the customer has signed it off).
   </Step>
   <Step title="Work through review items">
-    Resolve the data gaps and other issues on the **Review items** tab. Click **Prepare data** again after you fix source data.
+    Resolve the data gaps and other issues on the **Review items** tab. Click **Prepare data** again after you fix source data. From 1 September each year, an item on your latest open period warns you if no Australian emission factors are loaded for the current financial year.
   </Step>
   <Step title="Check readiness">
     Open the **Reports** tab and clear any failed checks for the frameworks you report against.

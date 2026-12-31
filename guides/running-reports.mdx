@@ -30,7 +30,9 @@ This guide covers running a report from the **Library**, finding its output in *
     Click **Run** on the report's card. A **Parameters required** chip means you must fill in filters first.
   </Step>
   <Step title="Fill in the parameters">
-    Depending on the report, either a full page or a dialog opens with its filters, such as dates, accounts and connections.
+    Depending on the report, either a full page or a dialog opens with its filters, such as dates, accounts and connections. Most full-page forms start with their date ranges set to the past 12 months, so check the dates before you run the report.
+
+    In most reports, choosing an account also includes every account beneath it. **Interval Consumption Sync Export** and **Invoice Sync Export** include only the accounts you list in **Account IDs**. The emissions reports with an **Account** field include only the account you choose.
 
     On the full page you can save the filters you use often: name the preset and click **Save preset**. Click a saved preset under **Saved presets** to apply it, or its delete icon to remove it. Each report keeps your 10 most recent presets.
   </Step>
@@ -71,14 +73,14 @@ This guide covers running a report from the **Library**, finding its output in *
     Enter a **Schedule name** and pick the **Report**.
   </Step>
   <Step title="Set the parameters">
-    Fill in **Report parameters**. For a date field, turn on **Use relative date** and pick a **Relative date** such as **Previous month** or **Since last successful run**. Relative dates suit **Monthly Spend Accrual Report** and the two sync exports. For any other report, check in **History** that the first run completes before you rely on the schedule.
+    Fill in **Report parameters**. For a date field, turn on **Use relative date** and pick a **Relative date** such as **Previous month** or **Since last successful run**. A start or from date takes the start of the period you choose, and an end or to date takes its end. To cover the whole period, choose the same option for both. For **Interval Consumption Sync Export** and **Invoice Sync Export**, choose **Since last successful run**. With the other options, changes made on the **Changed To** date aren't included. Until a run has succeeded, **Since last successful run** covers the last 7 days.
   </Step>
   <Step title="Choose the format and recipients">
-    Under **Output format**, pick the **Format** (**CSV**, **Excel (XLSX)** or **JSON**). **Interval Consumption Sync Export** always sends a CSV, and **Invoice Sync Export** always sends a ZIP. Under **Recipients**, enter the **Email addresses** to send to. Each successful run emails a link to the file. You are always emailed as the schedule's owner.
+    Under **Output format**, pick one of the formats the report supports. This section doesn't appear for a report with only one format. **Interval Consumption Sync Export** always sends a CSV, and **Invoice Sync Export** always sends a ZIP. Under **Recipients**, enter the **Email addresses** to send to. Each successful run emails a link to the file. You are always emailed as the schedule's owner.
   </Step>
   <Step title="Set when it runs">
     Choose the **Frequency** and **Time**, plus the **Day of week**, **Day of month** or **Month** where needed. Leave **Enable schedule** on, then click **Create schedule**.
   </Step>
 </Steps>
 
-Manage schedules on the **Schedules** tab: use the **Enabled** switch to pause one, or **Edit** and **Delete** in the **Actions** column. Only the schedule's owner or an organisation admin can change, pause or delete it. Scheduled runs also appear in **History**.
+Manage schedules on the **Schedules** tab: use the **Enabled** switch to pause one, or **Edit**, **Revoke emailed links** and **Delete** in the **Actions** column. **Revoke emailed links** stops the download links already emailed; later runs send new ones. Only the schedule's owner or an organisation admin can change, pause or delete it. For anyone else, the **Enabled** switch is disabled and the row has no actions. Scheduled runs also appear in **History**.
