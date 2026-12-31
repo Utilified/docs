@@ -1,6 +1,6 @@
 ---
 title: "Reviewing OCR-extracted invoices"
-description: "Review UtiliRead invoice extraction in UMS. Compare fields with the source document, resolve uncertain values, then approve and create the invoice."
+description: "Review UtiliRead invoice extraction in UMS. Compare fields with the source document, resolve uncertain values, then approve the record and correct the invoice."
 keywords:
   - utiliread
   - ocr review
@@ -11,7 +11,7 @@ keywords:
 ums_routes: ["/invoices/uploads", "/invoices/uploads/[id]"]
 ---
 
-When UtiliRead reads an uploaded document but isn't fully confident about one or more extracted fields, it flags the record for manual review instead of creating an invoice straight away. This guide walks through reviewing those records, resolving the flagged fields, and turning an approved extraction into a UMS invoice.
+When UtiliRead reads an uploaded document but isn't fully confident about one or more extracted fields, it flags the record for manual review. This guide walks through reviewing those records, resolving the flagged fields, and correcting the invoice.
 
 Extraction records appear under **Invoices** › **Uploads** (see [Invoices](/invoices)). Records that arrive by email are triaged first in the [Inbox](/inbox); once an extraction becomes an invoice, it flows into [Validation](/validation).
 
@@ -22,7 +22,7 @@ A UtiliRead record moves from **Queued** to **In progress** to **Success**, or t
 A PDF over 15 MB or 8 pages also lands in **Needs review**, before anything is extracted. See [Files over the size or page limit](#files-over-the-size-or-page-limit).
 
 <Note>
-  Only records in **Needs review** (or with a past review) show a **Review** tab. A **Success** record needs no field resolution, so you can migrate it directly.
+  Only records in **Needs review** (or with a past review) show a **Review** tab. A **Success** record needs no field resolution.
 </Note>
 
 ## Open the review queue
@@ -37,7 +37,7 @@ Go to **Invoices** › **Uploads**. The **Upload queue** strip counts records in
     Click the row. The detail page title reads `Upload #id`, with the file name underneath.
   </Step>
   <Step title="Compare extracted data to the source">
-    The **Overview** tab shows the source document beside the extracted metadata. Use the zoom and rotate controls to read the original. Cross-check the values in the **Invoices**, **Connections**, **Line items** and **Raw output** tabs against the document. To correct a value before you migrate, double-click its cell on the **Invoices** or **Line items** tab. See [Editing extracted data](/invoices#editing-extracted-data).
+    The **Overview** tab shows the source document beside the extracted metadata. Use the zoom and rotate controls to read the original. Cross-check the values in the **Invoices**, **Connections**, **Line items** and **Raw output** tabs against the document. To correct an extracted value, double-click its cell on the **Invoices** or **Line items** tab. See [Editing extracted data](/invoices#editing-extracted-data).
   </Step>
 </Steps>
 
@@ -76,7 +76,7 @@ Open the **Review** tab. A warning banner shows the **Review Reason**, and each 
 
 The **Review Decision** bar at the top of the tab shows only while the record is in **Needs review**. Resolving the last field approves the record and the bar disappears, so you rarely need **Approve**. It stays disabled while any field is unresolved.
 
-A record in review can have no flagged fields. Check the extracted data against the document, then click **Approve** or **Reject**. Approving moves the record to **Success**, ready to migrate. For a file that hasn't been extracted yet, see [Files over the size or page limit](#files-over-the-size-or-page-limit) instead.
+A record in review can have no flagged fields. Check the extracted data against the document, then click **Approve** or **Reject**. Approving moves the record to **Success**. For a file that hasn't been extracted yet, see [Files over the size or page limit](#files-over-the-size-or-page-limit) instead.
 
 If the extraction is unusable — wrong document, unreadable scan — click **Reject**. You can reject at any point while the record is in review, even with fields outstanding. Rejecting sets the record to **Failed**.
 
@@ -84,19 +84,18 @@ If the extraction is unusable — wrong document, unreadable scan — click **Re
   For records that arrived by email, reprocessing must go through the **Inbox**, not the OCR record in isolation. The detail header shows **Reprocess from inbox** for these — it re-runs the whole email pipeline so the inbox, import records, and invoices stay consistent. Direct uploads instead offer **Retry** (processes it again from scratch), **Force process**, **Re-run AI extraction** (for failed or in-review records; keeps the OCR data) and **Re-run OCR** (starts again from scratch and discards extracted data).
 </Warning>
 
-## Turn the approved extraction into an invoice
+## Find and correct the invoice
 
-Approval confirms the data; it does not yet create the invoice. To do that, migrate the result into UMS.
+There is nothing to click to create the invoice. UMS creates it when UtiliRead finishes reading the file, even when the record goes to **Needs review**. A file held for its size or page limit has no invoice until you extract it.
+
+Values you save on the **Review** tab don't change an invoice that already exists. When the upload has an invoice, the tab says so and links to it.
 
 <Steps>
-  <Step title="Start the migration">
-    Click **Migrate to UMS** (the primary action in the detail header). It appears once extraction has produced data.
+  <Step title="Open the invoice">
+    Click the invoice link on the **Review** tab, or click **View invoice** on the upload's row under **Invoices** › **Uploads**.
   </Step>
-  <Step title="Choose overwrite behaviour">
-    The **Migrate UtiliRead Result to UMS** dialog warns that this creates new invoices, and possibly new connections, retail accounts and suppliers. Toggle **Overwrite** only if you need to replace records already imported from this result.
-  </Step>
-  <Step title="Confirm">
-    Click **Migrate**. On success you return to **Invoices** › **Uploads**, where the new invoice continues through [validation](/validation).
+  <Step title="Correct the bill">
+    If a value on the invoice is wrong, edit it there. The invoice then continues through [validation](/validation).
   </Step>
 </Steps>
 
