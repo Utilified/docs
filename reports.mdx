@@ -24,7 +24,7 @@ Reports is where you run the standard report library, schedule reports for email
 
 | Tab                 | Route                  | What it holds                                                                         |
 | ------------------- | ---------------------- | ------------------------------------------------------------------------------------- |
-| **Library**         | `/reports`             | Every standard report you can run, as cards with **Run** and **Schedule**             |
+| **Library**         | `/reports`             | Every standard report you can run, as cards with **Run** and, for most, **Schedule**  |
 | **Schedules**       | `/reports/schedules`   | Recurring report schedules and their recipients                                        |
 | **History**         | `/reports/history`     | Recent report runs, with their status and file                                        |
 | **Custom reports**  | `/reports/custom`      | Tabular reports you design and publish to the portal                                   |
@@ -37,7 +37,7 @@ Reports is where you run the standard report library, schedule reports for email
 
 ## Library
 
-The **Library** tab lists the reports available to you under **Available reports**. Each card shows the report's name and description, a **Parameters required** chip if it needs filters, and **Run** and **Schedule** buttons.
+The **Library** tab lists the reports available to you under **Available reports**. Each card shows the report's name and description, a **Parameters required** chip if it needs filters, and **Run** and **Schedule** buttons. **Invoice Batch Export** can't be scheduled, so its card has only **Run**.
 
 <Frame>
   ![UMS Reports page listing available pre-built reports](/images/reports/reports-list.png)
@@ -159,7 +159,7 @@ The **Schedules** tab lists recurring schedules in a grid:
 | **Frequency**  | Daily, weekly, monthly or yearly                         |
 | **Next run**   | When it runs next                                        |
 | **Last run**   | When it last ran, or **Never**                           |
-| **Format**     | The file format chosen for the schedule                  |
+| **Format**     | The type of file it sends, such as CSV, XLSX or ZIP      |
 | **Recipients** | How many recipients; hover to see the addresses          |
 | **Enabled**    | A switch to pause or resume the schedule                 |
 | **Actions**    | **Edit**, **Revoke emailed links** and **Delete**        |
@@ -181,7 +181,7 @@ Click **Create schedule** to save it. Deleting a schedule asks **Delete this sch
 
 Clicking **Schedule** on a Library card opens the same form with the report already chosen. Scheduled runs of standard reports also land in **History**.
 
-Each successful run emails a link to the file, not an attachment. A failed run emails nobody. UMS users in your organisation get a link to **History** and a notification in UMS. Other recipients get a download link. For a custom report or dashboard, only the schedule's owner gets the **History** link; everyone else gets the download link. The owner is the person who created the schedule. They are always emailed, even if they aren't listed. **Network Tariff Review** goes only to the owner.
+Each successful run emails a link to the file, not an attachment. A failed run emails nobody. UMS users in your organisation get a notification in UMS and a link to **History**, or a download link if they can't see the run there, such as when their access is limited to certain accounts or their role can't open the report. Other recipients get a download link. For a custom report or dashboard, only the schedule's owner gets the **History** link; everyone else gets the download link. The owner is the person who created the schedule. They are always emailed, even if they aren't listed. **Network Tariff Review** goes only to the owner.
 
 A download link works for 7 days, and anyone who has it can download the file. It stops working sooner if the schedule's emailed links are revoked, the schedule is deleted or the recipient is removed from it. Pausing a schedule doesn't stop links already sent.
 
