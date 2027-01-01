@@ -155,22 +155,24 @@ The **Schedules** tab lists recurring schedules in a grid:
 | Column         | Shows                                                    |
 | -------------- | -------------------------------------------------------- |
 | **Name**       | The schedule's name                                      |
-| **Report**     | The report it runs                                       |
+| **Report**     | The report, custom report or dashboard it sends          |
 | **Frequency**  | Daily, weekly, monthly or yearly                         |
 | **Next run**   | When it runs next                                        |
 | **Last run**   | When it last ran, or **Never**                           |
 | **Format**     | The file format chosen for the schedule                  |
 | **Recipients** | How many recipients; hover to see the addresses          |
 | **Enabled**    | A switch to pause or resume the schedule                 |
-| **Actions**    | **Edit** and **Delete**                                  |
+| **Actions**    | **Edit**, **Revoke emailed links** and **Delete**        |
 
-The grid also lists schedules set up from a dashboard or a custom report. **Edit** on a dashboard schedule opens the dashboard. **Edit** on a custom report schedule opens a form where you can change its name, format, recipients and timing. Only the schedule's owner or an organisation admin can change, pause or delete it.
+The grid also lists schedules set up from a dashboard or a custom report. **Edit** on a dashboard schedule opens the dashboard. **Edit** on a custom report schedule opens a form where you can change its name, format, recipients and timing. Only the schedule's owner or an organisation admin can change, pause or delete it. For anyone else, the **Enabled** switch is disabled and the row has no actions.
+
+**Revoke emailed links** stops the download links already emailed for a schedule. Confirm with **Revoke links**. Later runs send new links.
 
 Click **New schedule** to add one. The form asks for:
 
 - **Schedule name** and **Report**
-- **Report parameters**, where any date field can **Use relative date** instead of a fixed date: **Since last successful run**, **Last 30 days**, **Last 60 days**, **Last 90 days**, **Previous month**, **Previous quarter**, **Current month** or **Year to date**. Relative dates suit **Monthly Spend Accrual Report**, **Interval Consumption Sync Export** and **Invoice Sync Export**. For any other report, check in **History** that the first run completes before you rely on the schedule
-- **Output format**: **CSV**, **Excel (XLSX)** or **JSON**. Two reports ignore this choice: **Interval Consumption Sync Export** is always a CSV, and **Invoice Sync Export** is always a ZIP of CSV files and the invoice documents
+- **Report parameters**, where any date field can **Use relative date** instead of a fixed date: **Since last successful run**, **Last 30 days**, **Last 60 days**, **Last 90 days**, **Previous month**, **Previous quarter**, **Current month** or **Year to date**. A start or from date takes the start of the period you choose, and an end or to date takes its end. To cover the whole period, choose the same option for both. For **Interval Consumption Sync Export** and **Invoice Sync Export**, choose **Since last successful run**. With the other options, changes made on the **Changed To** date aren't included. Until a run has succeeded, **Since last successful run** covers the last 7 days
+- **Output format**: the formats the report supports, such as **CSV**, **Excel (XLSX)** or **JSON**. This section doesn't appear for a report with only one format. **Interval Consumption Sync Export** is always a CSV, and **Invoice Sync Export** is always a ZIP of CSV files and the invoice documents
 - **Recipients**: the **Email addresses** to send to
 - **Schedule configuration**: **Frequency**, **Time**, and the **Day of week**, **Day of month** or **Month** the frequency needs
 - **Enable schedule**
@@ -179,7 +181,9 @@ Click **Create schedule** to save it. Deleting a schedule asks **Delete this sch
 
 Clicking **Schedule** on a Library card opens the same form with the report already chosen. Scheduled runs of standard reports also land in **History**.
 
-Each successful run emails a link to the file, not an attachment. A failed run emails nobody. UMS users in your organisation get a link to **History** and a notification in UMS. Other recipients get a download link, which expires after an hour. For a custom report or dashboard, only the schedule's owner gets the **History** link; everyone else gets the download link. The owner is the person who created the schedule. They are always emailed, even if they aren't listed. **Network Tariff Review** goes only to the owner.
+Each successful run emails a link to the file, not an attachment. A failed run emails nobody. UMS users in your organisation get a link to **History** and a notification in UMS. Other recipients get a download link. For a custom report or dashboard, only the schedule's owner gets the **History** link; everyone else gets the download link. The owner is the person who created the schedule. They are always emailed, even if they aren't listed. **Network Tariff Review** goes only to the owner.
+
+A download link works for 7 days, and anyone who has it can download the file. It stops working sooner if the schedule's emailed links are revoked, the schedule is deleted or the recipient is removed from it. Pausing a schedule doesn't stop links already sent.
 
 ## History
 

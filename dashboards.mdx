@@ -44,6 +44,10 @@ The grid shows each dashboard's **Name**, **Status**, **Audience** (how many acc
 
 Changes save automatically while you edit. If your latest changes can't be saved when you leave the page, UMS asks **Leave without saving?** so you can stay and try again.
 
+If a block's settings stop your changes from saving, the block is outlined and marked **Needs fixing**. Click **Edit block** to see the message and correct it.
+
+On a phone, blocks are stacked. You can edit or remove them, but not move or resize them.
+
 ## Block types
 
 | Block          | Use it for                                                    |
@@ -93,12 +97,13 @@ Click **Settings** to open the settings drawer:
 - **Name** and **Description**
 - **Audience**: the accounts the dashboard is published to
 - **Template (a starting point to duplicate for other accounts)**
+- **Reporting calendar**: the customer's own years, quarters, months and weeks, in place of the standard ones. See [Reporting calendars](#reporting-calendars)
 - **Dashboard filters**: filters applied to every block. **Components** affects site metrics only; its **Whole site** option is the site's own readings
 - **Filters viewers can change**: which of **Period**, **Account**, **Agreement**, **State**, **Site**, **Utility** and **Site tag** portal users can adjust
 
 ## Previewing and unpublishing
 
-Click **View as customer** to see the published dashboard as a portal user does. It's disabled until the dashboard is published. Click **Unpublish** to take it out of the portal; portal users stop seeing it straight away.
+Click **View as customer** to see the published version of the dashboard. It shows the figures your own access allows. Each portal user sees figures limited to their own accounts and sites. The button is disabled until the dashboard is published. Click **Unpublish** to take it out of the portal; portal users stop seeing it straight away.
 
 ## Exporting a PDF
 
@@ -110,7 +115,8 @@ The PDF is a report of the dashboard's figures, not a picture of the page:
 - Gauges, and line, area and bar charts, print as drawings. A chart with more than six series, or with measures in different units, prints as a table instead
 - Comparison tables and reading completeness blocks keep their own layouts
 - Every other block prints as a table
-- Blocks run in reading order, top to bottom and left to right
+- Blocks keep the dashboard's layout, on landscape A4 pages
+- The header shows the period and the filters applied, such as account, site and utility
 - If allocation rules affected the figures, an **Allocations applied** list prints last
 
 The PDF shows only what you are allowed to see. In a PDF you export yourself, a block that takes too long to load prints a message instead of its figures. Internal notes never appear in a PDF. If the dashboard has no **Notes** block, the period's client notes are printed after the blocks.
@@ -131,6 +137,8 @@ A schedule emails a link to a PDF of the published dashboard on a regular cadenc
   </Step>
   <Step title="Add recipients and timing">
     In **Email addresses**, type each address and press Enter. The format is always PDF. Under **Schedule configuration**, choose the **Frequency** (**Daily**, **Weekly**, **Monthly** or **Yearly**), the **Time**, and the **Day of week**, **Day of month** or **Month** where it applies. The person who created the schedule is always emailed too.
+
+    Each recipient must be a user in your organisation who can see the whole account, or a contact recorded on the account or one beneath it. A recipient who no longer qualifies when the schedule runs is skipped.
   </Step>
   <Step title="Save">
     Click **Schedule**. When you edit a schedule, the button is **Save schedule**.
@@ -139,7 +147,7 @@ A schedule emails a link to a PDF of the published dashboard on a regular cadenc
 
 Each run sends the dashboard as last published, so publish your changes for them to appear in the next email. The PDF is built with the access of the person who created the schedule.
 
-The schedules list shows each schedule's **Name**, **Frequency**, **Next run**, **Last run**, **Recipients** and whether it is **Enabled**. Use the switch to pause or resume a schedule, the edit icon to change its name, recipients or timing, and the delete icon to remove it. A schedule's account and period can't be changed once it is created; delete it and create another instead. Only the person who created a schedule or an organisation admin can change, pause or delete it.
+The schedules list shows each schedule's **Name**, **Frequency**, **Next run**, **Last run**, **Recipients** and whether it is **Enabled**. Use the switch to pause or resume a schedule, the edit icon to change its name, recipients or timing, and the delete icon to remove it. **Revoke emailed links** stops the download links already emailed; later runs send new ones. A schedule's account and period can't be changed once it is created; delete it and create another instead. Only the person who created a schedule or an organisation admin can change, pause or delete it. For anyone else, the **Enabled** switch is disabled and the row has no actions.
 
 A schedule stops sending if the dashboard is unpublished, its account is removed from the audience, or the person who created it loses access. A schedule whose account has left the audience shows the account as **(no longer in audience)** until you delete it. If a block takes too long to load, that run fails and nothing is sent; narrow the dashboard's blocks or period.
 
