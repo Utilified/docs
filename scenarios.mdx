@@ -19,7 +19,7 @@ Find it in the sidebar under **Commercial** › **Scenarios**. If Scenarios isn'
 | Tab               | What it's for                                                                   |
 | ----------------- | ------------------------------------------------------------------------------- |
 | **Scenarios**     | Every scenario run in your organisation, newest first                           |
-| **Opportunities** | The assessment autopilot's queue of sites it screened and studied for solar and battery |
+| **Opportunities** | The assessment autopilot's queue of solar, battery and tariff opportunities |
 | **Portfolio**     | A quick solar, battery and power factor screen across many sites                |
 
 **Opportunities** and **Portfolio** appear only with read access to Solar & Battery Modelling. They also need read access to Modelling. Opened without both, the tab says **Solar and battery modelling isn’t enabled for you**. **Portfolio** also needs Proposals on your organisation's plan.
@@ -83,8 +83,8 @@ Tick the measures to model, or use a **Quick start**: **Full site assessment**, 
 
 A measure you can't pick shows why on its tile. Common reasons:
 
-- On-site energy needs Solar & Battery Modelling access and a site, not a retail account.
-- The site needs a year of interval data and must be in a supported market.
+- On-site energy needs create access to Modelling and Solar & Battery Modelling, and a site, not a retail account.
+- The site needs interval data for at least half of a 12-month period, and must be in a supported market. The tile reads **Needs a year of interval data** when there isn't enough.
 - **Generator** needs a generator recorded in the site's [Energy assets](/sites#energy-assets). The tile links to **Record a generator**.
 
 Where the site already has solar that is underperforming, **Solar PV** offers **Also model repowering**.
@@ -112,7 +112,16 @@ With **Battery storage** ticked, **Battery goal** sets what the battery should p
 With an on-site measure ticked, two more panels appear:
 
 - **Solar and battery setup** shows how much of what the study needs was found automatically. Click **Review** to check the site's data, installation areas and existing equipment.
-- **Assumptions** says how many settings you've changed. Click **Change assumptions** to set the **Assumption preset** the study starts from, and **Optimise for**, which option is recommended. Click **Customise** to change engineering settings.
+- **Assumptions** says how many settings you've changed. Click **Change assumptions** to set the **Assumption preset** the study starts from, and **Optimise for**, which option is recommended. Click **Customise** to change engineering settings. The panel also shows how many configurations the run has against the limit, for example **120 of up to 300 configurations**.
+
+A run applies one export limit to every connection. If you enter an **Export limit** in **Solar and battery setup**, don't give connections different values.
+
+For a New Zealand site:
+
+- **Generator** and **EV charging** aren't modelled yet.
+- Choose a **Pricing node** for each connection in **Solar and battery setup**.
+- There are no cost defaults. If **Assumptions** shows **Enter costs**, click it and fill in the missing costs before you run.
+- Existing equipment isn't modelled yet. Its effect stays in the metered load.
 
 For a WA connection, you can enter a verified capacity contract during site setup. Check that the contract uses the median demand across the 12 SWIS peak intervals. Enter the **Contract reference**, **Summer start year** (the December year) and **Effective capacity rate** in AUD per kW per year. Leave the option off if you cannot confirm the basis or rate.
 
@@ -133,7 +142,7 @@ With **Draft a proposal from the results** ticked, the run then drafts a [propos
 The header of the **New scenario** screen has two more actions:
 
 - **Bulk tariff review** reviews many retail accounts across periods. See [Building and comparing scenarios](/guides/building-scenarios).
-- **Screen a portfolio** opens the **Portfolio** tab. It shows only with Solar & Battery Modelling access.
+- **Screen a portfolio** opens the **Portfolio** tab. It shows only with create access to Modelling and Solar & Battery Modelling.
 
 ## Opportunities tab
 
@@ -141,26 +150,27 @@ The assessment autopilot screens your sites, studies or reviews the promising on
 
 - **Solar & battery**: a solar and battery study of the site.
 - **Tariff review**: a cheaper network tariff, power factor correction or demand reset. Tariff reviews only run when **Screen for tariff reviews** is on in [Settings](/settings).
+- **Published retail offer**, if your organisation has access: a published electricity plan that costs less than a residential or small business site's bills for the same year. It also needs **Screen for tariff reviews** on, and the saving must reach your **Minimum annual saving**. See [Compare published offers](/tariffs#compare-published-offers).
 
-The autopilot screens on interval data where a site has it, and on validated invoices otherwise. It prefers 12 months of data and accepts 6. A **Limited data** chip marks an opportunity screened on less than a full year, so its figures are approximate. Hover over it, or open the detail, for why.
+Solar and battery screening needs interval data for at least half of the last 12 complete months. Tariff reviews use interval data where a site has it, and validated invoices otherwise. Without interval data, a tariff review needs about six months of invoices. A **Limited data** chip marks an opportunity screened on less than a full year, so its figures are approximate. Hover over it, or open the detail, for why.
 
 Click a row to open the opportunity's detail. Each account's opportunities also appear on its [account page](/accounts#opportunities-tab).
 
 The list is sorted by **Found**, newest first. By default it shows open opportunities: **New** or **Reviewed**, and not **Below threshold**. Clear the filters to see the rest. Click **Worth checking** in the header to list tariff reviews with a network tariff the site may qualify for once something is confirmed, whatever their stage, and **All opportunities** to go back. Click **Autopilot settings** to change the autopilot's thresholds, budget and scope in Settings.
 
-Figures show inc GST by default. Click **Show ex GST** in the header to see them ex GST, and **Show inc GST** to switch back. **Annual saving** names its basis in its heading. **NPV (ex GST)** and a solar and battery study's first-year saving always stay ex GST.
+Figures show inc GST by default. Click **Show ex GST** in the header to see them ex GST, and **Show inc GST** to switch back. **Annual saving** names its basis in its heading. **NPV (ex GST)**, a solar and battery study's first-year saving and a published retail offer's saving always stay ex GST.
 
 | Column           | Description                                               |
 | ---------------- | --------------------------------------------------------- |
 | **Site**         | The site studied                                          |
 | **Account**      | The site's account                                        |
-| **Kind**         | The kind of opportunity, such as **Solar & battery** or **Tariff review** |
+| **Kind**         | The kind of opportunity, such as **Solar & battery**, **Tariff review** or **Published retail offer** |
 | **Stage**        | How far the autopilot has got (below)                     |
 | **Status**       | How far your team has got (below)                         |
 | **Best option**  | The recommended system, or the review's best option       |
 | **NPV (ex GST)** | Net present value of the best system (solar and battery)  |
 | **Payback (yrs)**| Simple payback                                            |
-| **Annual saving**| Solar and battery: the first year's saving, always ex GST. Tariff review: the best option's annual saving, on the page's GST basis. |
+| **Annual saving**| Solar and battery: the first year's saving, always ex GST. Tariff review: the best option's annual saving, on the page's GST basis. Published retail offer: the saving against the site's bills, always ex GST. |
 | **Why**          | Why the site was picked                                   |
 | **Found**        | When the opportunity was found                            |
 
@@ -195,6 +205,7 @@ From a row's menu or the detail:
 - **Defer** hides the opportunity for **30 days**, **90 days**, **180 days** or **Until a date**, up to a year ahead. It comes back as **New** on that day.
 - **Close** keeps it for history, and the autopilot won't raise it again. Pick **Not viable**, **Client declined**, **Already done** or **Other**. **Other** needs a note.
 - **Open scenario** or **Open review**, and **Open proposal**, open what the autopilot produced.
+- **Create project**, on the row's menu only, opens a **New project** form filled in from the opportunity. Save it to [measure its savings](/council-tools#measure-project-savings) once the project is complete. It needs create access to Budgets, which covers projects. It isn't shown for a published retail offer.
 - **Mark reviewed** and **Move back to new** change the status.
 
 For a tariff review, the detail shows the annual saving and spend, what it was **Based on** (**Interval data** or **Invoices**), and the **Review options** it compared.
@@ -229,7 +240,7 @@ The list shows each site's rank, **Site**, **NMI**, **Status**, **Best measure**
 | **Screening…**       | Still running                              |
 | **No interval data** | The site has no interval data to screen    |
 | **No location**      | The site needs a location                  |
-| **Outside the NEM**  | The site's market isn't supported          |
+| **Market not supported** | The screen doesn't cover the site's market, such as a New Zealand site |
 | **No tariff**        | No tariff to price the site against        |
 | **Failed**           | The screen failed                          |
 

@@ -15,6 +15,8 @@ The list shows each proposal's **Title**, **Site**, **Status**, **Issued** date,
 
 <Note>
   Without read access to Proposals, the sidebar item is hidden. Creating a proposal also needs create access to both Modelling and Proposals. Without it, the **New proposal** button is hidden. Ask an organisation admin.
+
+  Editing, acknowledging warnings, drafting with Joule and issuing need edit access to Proposals. Deleting a draft needs admin access to Proposals.
 </Note>
 
 ## Creating a proposal
@@ -50,9 +52,13 @@ Click a row in the list to open the proposal editor. The editor has three panes:
 - **Preview**: the proposal as it will read. Switch between **Fit width** and **Actual size**.
 - The section inspector: the selected section's settings. Turn **Include in this proposal** on or off, review its warnings, and write its **Introduction**. The cover section also holds the **Proposal title**, **Template**, **Preparer name** and **ABN**.
 
+A proposal can have these sections: **Cover**, **Executive summary**, **Current position**, **Tariff options**, **Power factor and demand**, **Solar and battery**, **Before and after bill**, **Risks**, **Environmental impact**, **Assumptions and method** and **Next steps**. You can't switch off **Current position** or **Assumptions and method**.
+
+A proposal drafted from a solar and battery study alone adds **Your site today** and **How your site will run**, and leaves out **Tariff options** and **Power factor and demand**. **Risks** starts switched off. **Current position** has nothing to show, so it's left out of the document.
+
 On narrower screens the panes become tabs: **Sections**, **Preview** and **Edit section**.
 
-In **Sections**, a lock marks a section you can't switch off here: one that is **Always included**, or your own section, which you change in the proposal designer. A section turned off in the template stays off. Edit the template to include it.
+In **Sections**, a lock marks a section you can't switch off here: one that is **Always included**, or your own section, which you change in the proposal designer. To open the designer, go to [**Settings**](/settings) › **Documents** and click **Design proposal**. A section turned off in the template stays off. Edit the template to include it.
 
 Some sections list their **Charts and tables** in the section inspector. Switch one off to leave it out of the document. A section with nothing to show yet is left out of the document, even when it's switched on, and the inspector says why.
 
@@ -62,7 +68,7 @@ Some figures always stay ex GST and say so beside inc GST costs: the year-1 savi
 
 Changes save automatically. The readiness bar shows **Saving** or **Saved**. If a save fails, it shows the error. Click **Retry**.
 
-Joule can draft narrative text from the proposal's figures. Select a section and click **Draft with Joule**. Once Joule has drafted a section, the button reads **Regenerate with Joule**. To draft every section at once, click **Draft all with Joule** in the readiness bar. Wait for the analysis to finish before you ask it to draft. If you have already written text in a section, UMS asks **Replace your text?** first. Click **Replace with Joule draft** to go ahead. You can't undo it. A section Joule drafted shows **Drafted by Joule**, or **Edited after Joule draft** once you change it.
+Joule can draft narrative text from the proposal's figures for **Executive summary**, **Tariff options**, **Power factor and demand**, **Solar and battery**, **Risks** and **Next steps**. Select one of these sections and click **Draft with Joule**. Once Joule has drafted a section, the button reads **Regenerate with Joule**. To draft all of them that are included and have figures, click **Draft all with Joule** in the readiness bar. Wait for the analysis to finish before you ask it to draft. Editing pauses while Joule drafts. If you have already written text in a section, UMS asks **Replace your text?** first. Click **Replace with Joule draft** to go ahead. You can't undo it. A section Joule drafted shows **Drafted by Joule**, or **Edited after Joule draft** once you change it.
 
 If the figures change after Joule drafted a section, a warning in the section inspector says so. Click **Regenerate** to redraft the text, or check every figure before issuing.
 
@@ -74,9 +80,16 @@ When the study records equipment already on site, **Solar and battery** includes
 
 The readiness bar shows **Ready to issue** once the proposal is complete. Otherwise it shows one button that counts the warnings, for example **2 to resolve**. Click it to open the list of warnings.
 
-Click a warning in the list to open its section. Some warnings can be acknowledged instead of fixed. Clicking one of those also opens the acknowledge dialog, or click **Acknowledge** on it in the section inspector. Enter a **Note** explaining why it's acceptable, then click **Acknowledge**. The note is printed in the proposal's assumptions section. Acknowledging doesn't change the figures. Other warnings must be fixed.
+Click a warning in the list to open its section, if it has one. Some warnings can be acknowledged instead of fixed. Clicking one of those also opens the acknowledge dialog, or click **Acknowledge** on it in the section inspector. Enter a **Note** explaining why it's acceptable, then click **Acknowledge**. The note is printed in the proposal's assumptions section. Acknowledging doesn't change the figures.
+
+Two warnings can't be acknowledged and don't open a section:
+
+- **Analysis still calculating**: a scenario the proposal uses hasn't completed. Wait for it to finish, or open the scenario and calculate it.
+- **Analysis covers another site**: the tariff review includes a connection that isn't on this site. Click **New assessment** to start again for this site.
 
 Once every warning is resolved, click **Issue proposal**. The **Issue proposal?** dialog summarises the proposal. Click **Issue proposal** to confirm. Issuing freezes the document as previewed. An issued proposal can't be edited or deleted.
+
+To delete a draft, select its row in the proposals list, click **Bulk actions** in the toolbar, then **Delete rows**. Confirm with **Delete 1 row**. You can't undo it.
 
 An issued proposal opens for people in your organisation who can view Proposals and the site's account. The readiness bar shows when it was issued and by whom, and **Snapshot** followed by the first eight characters of the frozen document's fingerprint. Hover over it to see the full **SHA-256** fingerprint, or click the copy button beside it to copy the fingerprint.
 

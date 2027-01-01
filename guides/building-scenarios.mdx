@@ -44,7 +44,7 @@ Go to **Commercial** › **Scenarios**, click **New scenario**, then **Bulk tari
     Select **Current** and **Proposed** tariffs for every retail account. Click **Use assigned current tariffs** to fill in what each account is on today. See [Managing tariffs](/guides/managing-tariffs) for how tariffs are built.
 
     - **Apply to All** uses the same tariffs for every connection. **Per Connection** lets you set them one connection at a time.
-    - Where a tariff group has more than one version, the version overrides let you pin one. The latest is used by default.
+    - Where a tariff group you pick has more than one version, the version overrides let you pin one. Leave it on **Latest (default)** to use the latest version in force during the period being costed.
   </Step>
   <Step title="Assumptions (optional)">
     UMS checks for quantities it can't source from meter data.
@@ -52,7 +52,7 @@ Go to **Commercial** › **Scenarios**, click **New scenario**, then **Bulk tari
     - **Compare with existing equipment (optional)**: include declared generators or batteries. See [Tariff reviews with existing equipment](/scenarios#tariff-reviews-with-existing-equipment).
     - **Power factor correction**: set a **Target power factor** and an optional **Install cost (optional)**. **Demand reset** needs no inputs.
     - **Load Profiles (Optional)**: assign a **Load Profile** and **Annual Consumption (kWh)** to generate interval data where there are no meter reads.
-    - Values marked **No data** need a figure for those charges to be included. For a demand quantity, choose the account's **Load Profile** and enter its **Annual Consumption (kWh)** under **Load Profiles (Optional)**, then click the calculator icon to estimate it. The icon doesn't show for energy (kWh) quantities.
+    - Values marked **No data** need a figure for those charges to be included.
     - **Quantity Overrides (Optional)**: override calculated demand values.
 
     If the missing-data check fails, click **Retry check**.
@@ -107,6 +107,7 @@ Lists each costed item: its **Type**, **Opportunity**, **Tariff group**, **Categ
 | Action            | When it shows                        | What it does                                   |
 | ----------------- | ------------------------------------ | ---------------------------------------------- |
 | **Show ex GST**   | Completed                            | Switches figures to ex GST. Reads **Show inc GST** while they're ex GST. See [How GST is shown](#how-gst-is-shown) |
+| **Create project** | Completed, with create access to Budgets, which covers projects | Opens a **New project** form started from this review. Add its connections and save it to [measure its savings](/council-tools#measure-project-savings) once the project is complete |
 | **Export report** | Completed                            | Downloads a branded PDF report                 |
 | **Calculate**     | Draft                                | Starts the calculation                         |
 | **Clone**         | Completed                            | Copies the review as a new draft               |
@@ -125,7 +126,7 @@ A solar and battery study, run from the **New scenario** screen, opens with thes
 
 | Tab             | What it's for                                                                 |
 | --------------- | ----------------------------------------------------------------------------- |
-| **Overview**    | The recommended system: its **Solar** and **Battery** (when the system has them), **Annual bill saving** (or **Year-1 saving** when the study has no bill saving figure), **Realised NPV**, **Payback** and **IRR**. Below them, **Your goal vs alternatives** compares the battery's goals and **Roof** maps the installation areas, where the study has them. A study of more than one connection or tariff set adds **Results by connection and tariff set**. Then come **Why this system**, **Baseline vs recommended**, **Cumulative cash flow**, **Energy in year 1** (with **Self-sufficiency**) and the **Shortlist** of other systems (with **Simple payback**). Existing equipment results appear here too |
+| **Overview**    | The recommended system: its **Solar** and **Battery** (when the system has them), **Annual bill saving** (or **Year-1 saving** when the study has no bill saving figure), **Realised NPV**, **Payback** and **IRR**. Below them, **Your goal vs alternatives** compares the battery's goals and **Roof** maps the installation areas, where the study has them. A study of more than one connection or tariff set adds **Results by connection and tariff set**. Then come **Why this system**, **Baseline vs recommended**, **Cumulative cash flow**, **Where the savings come from** (the year-1 saving by bill category), **Energy in year 1** (with **Self-sufficiency**), **EV charging** when the study models it, the **Shortlist** of other systems (with **Simple payback**) and **Alternatives**, the other systems costed in full. Existing equipment results appear here too |
 | **Explore**     | Every configuration evaluated, as a **Scatter**, **Grid** or **Table**        |
 | **Energy**      | Where the energy goes: solar used on site, exported and curtailed, battery charge and discharge, grid import, month by month |
 | **Financials**  | **Bills** before and after, and the **Cash flow**                             |
@@ -140,16 +141,17 @@ For eligible WA connections, **Explore** → **Table** shows a separate annual *
 - **Refine with Joule** (Overview): opens Joule and asks it to suggest one or two changes that could improve the result, and to check with you before it copies the study. Shown when Joule is enabled for you.
 - **Download RFQ pack** (Overview): downloads a request-for-quote pack for the recommended system.
 - **Record installation** (Overview): records the system that was installed so its savings can be tracked.
-- **Pin** (Overview): keeps a system when the study is recalculated. A pinned system shows **Pinned**.
+- **Pin** (Overview, and **Explore** › **Table**): keeps a system when you click **Recalculate**. A pinned system shows **Pinned**. In a configuration's details in Explore, **Analyse in depth** also pins it. Saving **Edit assumptions** removes pins.
 - **Compare** (Overview, and a configuration's details in Explore): adds a system to the compare tray, up to four. With two or more in the tray, click **Compare side by side** to open **Compare systems**. In the **Shortlist**, **Compare** instead shows or hides the system in the table under its cards.
-- **Edit assumptions** and **Save as preset** (Assumptions): change the study's inputs, or save them for later studies.
+- **Edit assumptions** and **Save as preset** (Assumptions): change the study's inputs, or save them for later studies. In **Edit assumptions**, click **Save and recalculate**, then **Replace and recalculate** to confirm. This replaces the study's results, pinned systems included. Draft proposals that use the study show the recalculated recommended system. Issued proposals don't change.
 - **Clone to edit** (header and Assumptions): starts a new study from these settings.
+- **Create project** (header, when completed): opens a **New project** form started from the study. Add its connections and save it to [measure its savings](/council-tools#measure-project-savings) once the project is complete. It needs create access to Budgets, which covers projects.
 - **Recalculate** (header) and **Run again** (header, when failed).
 - **Show ex GST** or **Show inc GST** (header, when completed): switches the GST basis of the figures. See [How GST is shown](#how-gst-is-shown).
 
 **Download RFQ pack** and **Record installation** also appear on the card of each pinned alternative system.
 
-**Edit assumptions**, **Refine with Joule**, **Record installation** and the header's **Clone to edit**, **Recalculate** and **Run again** need edit access to Modelling and Solar & Battery Modelling. **Save as preset** needs edit access to Modelling and create access to Solar & Battery Modelling.
+**Pin**, **Analyse in depth**, **Edit assumptions**, **Refine with Joule**, **Record installation** and the header's **Clone to edit**, **Recalculate** and **Run again** need edit access to Modelling and Solar & Battery Modelling. **Save as preset** needs edit access to Modelling and create access to Solar & Battery Modelling.
 
 Once a proposal that uses the study is issued, **Edit assumptions** is disabled. Click **Clone to edit** to try other assumptions in a new study.
 
