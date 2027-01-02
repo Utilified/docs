@@ -55,7 +55,6 @@ The first step, **Template**, lists the **Recommended Templates**. Each card sho
 | **Quantity Values Upload**         | Quantity values                                               |
 | **Site Data Upload**               | Site data                                                     |
 | **Invoices Upload**                | Invoices and their line items                                 |
-| **Payment File History Upload**    | Past payment files                                            |
 | **Brokerage Records Upload**       | Brokerage records (contracts)                                 |
 | **Brokerage Revenue Upload**       | Brokerage revenue                                             |
 | **Onboarding Upload**              | A whole hierarchy from one file (see below)                   |
@@ -65,6 +64,8 @@ The first step, **Template**, lists the **Recommended Templates**. Each card sho
 | **Lamp Load Table Upload**         | The watts each lamp type draws, from a published load table   |
 
 Plans for councils don't offer the brokerage templates.
+
+**Account Upload**, **Site Upload** and **Agreements Upload** only add records. A row that matches one already in UMS is skipped, not updated.
 
 The steps that follow depend on the template.
 
@@ -82,7 +83,7 @@ Every template except those listed under [Import with a preview](#import-with-a-
     </Frame>
   </Step>
   <Step title="Data">
-    For **Upload CSV**, click **Download Template with Sample Data** to get a correctly formatted CSV with example rows. Fill it in, then drop one or more files onto the upload area. Each file can be up to 50&nbsp;MB.
+    For **Upload CSV**, click **Download Template with Sample Data** to get a correctly formatted file with example rows. Fill it in, then drop one or more files onto the upload area. Each file can be up to 50&nbsp;MB. **Onboarding Upload** also takes an Excel workbook (`.xlsx`) of up to 20&nbsp;MB.
 
     {/* screenshot-stale */}
     <Frame>
@@ -146,9 +147,11 @@ The **Site Data Upload** template has an optional **Component** column (`activit
 
 ## Onboarding upload (all-in-one)
 
-When you're setting up a new portfolio, the **Onboarding Upload** template creates your whole hierarchy (accounts, sites, connections, retail accounts and agreements) from a *single* CSV. You don't need a separate file for each entity in dependency order. It's the file behind the [guided onboarding wizard](/getting-started/getting-set-up).
+When you're setting up a new portfolio, the **Onboarding Upload** template creates your whole hierarchy (accounts, sites, connections, retail accounts and agreements) from a *single* CSV or Excel file. You don't need a separate file for each entity in dependency order. It's the file behind the [guided onboarding wizard](/getting-started/getting-set-up).
 
-It's one row per connection (meter). Account, site and agreement values repeat down the rows and are de-duplicated automatically on a natural key, so you list each account or site once across many connections.
+It's one row per connection (meter). Account, site and agreement values repeat down the rows and are de-duplicated automatically on a natural key, so they don't create duplicates across many connections.
+
+Accounts, sites, connections and retail accounts that are already in UMS are updated from the file. Agreements that are already in UMS are left as they are.
 
 <Warning>
   The onboarding upload is all-or-nothing. If any row fails validation, nothing is created. Fix the file and re-submit. You never end up with a half-built hierarchy.
@@ -158,6 +161,7 @@ It's one row per connection (meter). Account, site and agreement values repeat d
 
 - Suppliers and utilities must already exist. They're referenced by name and only looked up. An unknown name is a validation error, so set them up first.
 - Values that repeat must be consistent. Two rows with the same `account_name` but a different `account_parent_name` are rejected (no last-write-wins).
+- One retail account can cover several connections. Repeat its supplier and account number on a row for each connection. The first connection in the file is the one stored on the retail account.
 
 ### Columns
 
