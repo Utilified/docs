@@ -4,6 +4,7 @@ description: "Track energy contracts between your accounts and suppliers: contra
 ums_routes:
   - "/agreements"
   - "/agreements/pipeline"
+  - "/agreements/tenders"
   - "/agreements/merge"
   - "/agreements/[id]"
 ---
@@ -12,7 +13,7 @@ Agreements are the energy contracts between your accounts and suppliers. They ho
 
 ## Where to find it
 
-Open **Agreements** in the **Commercial** group of the sidebar. The page has two tabs: **Agreements** and **Pipeline**.
+Open **Agreements** in the **Commercial** group of the sidebar. The page has two tabs, **Agreements** and **Pipeline**, and a third, **Tenders**, if your organisation runs energy tenders as a broker.
 
 <Note>
   If Agreements isn't on your organisation's plan, the item shows locked and opens an upgrade prompt. Some plans have a shorter menu that leaves **Agreements** out instead of showing it locked.
@@ -85,6 +86,24 @@ A connection is flagged **Overdue** when it misses one of these rules:
 - No brokerage revenue 60 days after data or in service. This only applies when the agreement has an active brokerage record.
 
 A connection is never overdue while it is **Unsigned** or **Live**, or once its agreement connection has expired or been cancelled.
+
+## Tenders tab
+
+The **Tenders** tab lists the energy tenders your organisation runs, so you can follow them without leaving UMS. You need access to brokerage to see it. The view switch shows **All**, **Open** or **Closed** tenders. A tender stays open until it is decided, even after offers close.
+
+| Column                | Description                                                       |
+| --------------------- | ----------------------------------------------------------------- |
+| **Tender**            | The tender's title. Click it to open the tender in a new tab      |
+| **Account**           | The lead account the tender is for                                |
+| **Status**            | Where the tender is up to, such as **Open for offers** or **Reviewing offers**, or how it ended, such as **Awarded** or **No award** |
+| **Awarded to**        | The suppliers that won                                            |
+| **Offers close**      | When offers are due                                               |
+| **Suppliers invited** | How many suppliers were asked for an offer                        |
+| **Award per year**    | What the winning offers cost a year                               |
+| **Saving per year**   | The saving against what the sites pay today. Blank when a site's current cost isn't complete |
+| **Agreement**         | The agreement made from the award                                 |
+
+If you can only see some accounts, the tab lists only tenders led by those accounts. To see one account's tenders, open the account's **Agreements** tab and choose **Tenders**.
 
 ## Agreement types
 

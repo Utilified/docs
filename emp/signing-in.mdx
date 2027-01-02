@@ -1,12 +1,12 @@
 ---
 title: "Signing in"
-description: "Open a tender invitation from your email link, sign in to the Energy Marketplace with your work email, and what to do if a link stops working."
+description: "Open a tender invitation from your email link, sign in to the Energy Marketplace with a code we email you, and what to do if a link stops working."
 emp_routes:
   - "/invite/[token]"
   - "/login"
 ---
 
-You can reach EMP in two ways: from the link in a broker's invitation email, or by signing in with your work email.
+You can reach EMP in two ways: from the link in a broker's invitation email, or by signing in with a code sent to your work email. You don't need a password for either.
 
 ## From an invitation email
 
@@ -19,7 +19,7 @@ You can reach EMP in two ways: from the link in a broker's invitation email, or 
   </Step>
 </Steps>
 
-While you're signed in from an invitation link, a banner says so. That session reaches only the one invitation. To see all your organisation's tenders, click **Set a password** in the banner, then sign in with your email and password.
+While you're signed in from an invitation link, a banner says so. That session reaches only the one invitation. To see all your organisation's tenders, click **Email me a code** in the banner and [sign in with a code](#with-a-code-by-email).
 
 If this browser is already signed in to EMP, the page asks first. Click **Sign out and continue** to open the invitation, or **Stay signed in** to keep your current session.
 
@@ -27,11 +27,37 @@ If this browser is already signed in to EMP, the page asks first. Click **Sign o
 
 | What you see | What it means |
 | --- | --- |
-| **This link is no longer active** | Invitation links stop working when the tender closes or the broker changes who is invited. Ask the broker for a new link, or sign in if you have a password. |
+| **This link is no longer active** | Invitation links stop working when the tender closes or the broker changes who is invited. Click **Email me a sign-in code** to sign in without the link, or ask the broker for a new one. |
 | **Sign in with your organisation's SSO** | Your organisation requires single sign-on, so the link can't sign you in. Click **Sign in with SSO** and use your work account. |
 | **We couldn't open this invitation** | The email address the invitation was sent to already has an account with another organisation. Ask the broker to invite a different contact, or contact Utilified support. |
 
-## With your work email
+## With a code by email
+
+Use the email address the broker invited.
+
+<Steps>
+  <Step title="Ask for a code">
+    On the sign-in page, enter your work email and click **Email me a sign-in code**. If you came to the page another way, the button reads **Retailers: email me a sign-in code**.
+  </Step>
+  <Step title="Enter the code">
+    Type the 6-digit code from the email and click **Sign in**. The code works once, for 10 minutes.
+  </Step>
+</Steps>
+
+If your organisation uses single sign-on, EMP sends you to your identity provider instead.
+
+### If no code arrives
+
+EMP shows the same page whether or not the address can sign in with a code. Check that:
+
+- the email isn't in your spam folder
+- you entered the address the broker invited. If you're not sure which one it was, ask the broker
+
+You can ask for another code after a minute. If you ask too many times, EMP asks you to wait. Only the newest code works.
+
+## With a password
+
+If you have a password, you can keep using it.
 
 <Steps>
   <Step title="Enter your email">
@@ -45,26 +71,7 @@ If this browser is already signed in to EMP, the page asks first. Click **Sign o
   </Step>
 </Steps>
 
-After signing in you land on **Opportunities**.
-
-## If you've never set a password
-
-If you've only ever used invitation links, you don't have a password yet, so you can't sign in with your work email. Use your invitation link, or set a password:
-
-<Steps>
-  <Step title="Open your invitation link">
-    Open the link in a broker's invitation email and click **Continue to your invitation**.
-  </Step>
-  <Step title="Request a password link">
-    In the banner, click **Set a password**. Enter your email address and submit. We email you a link to set your password.
-  </Step>
-  <Step title="Set your password">
-    Open the emailed link and enter a new password of at least 12 characters, twice.
-  </Step>
-  <Step title="Sign in">
-    Sign in [with your work email](#with-your-work-email) and your new password. Enter a verification code if asked.
-  </Step>
-</Steps>
+After signing in you land on **Opportunities**, or on the page you were opening.
 
 <Note>
 If EMP says **You don't have access to the Energy Marketplace**, ask an admin in your organisation for access, or sign in with a different account.
